@@ -1,10 +1,10 @@
 # PROJECT_STATUS — Rescue Works
 
-- Updated UTC: 2026-12-19 08:40 UTC（本机 2026-12-19 00:40 PST）
+- Updated UTC: 2026-12-19 08:13 UTC（本机 2026-12-19 00:13 PST）
 - Engine / version / platform: Unity 6000.3.30f1 LTS（arm64 macOS）/ URP 17.3.0 / 目标平台 WebGL（IL2CPP、Brotli）；产品版本 0.1.0
 - Stable branch / SHA: `main` / `d08315a0324b1b2fb24ba0029031f7ff76282697`（基线标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`；其后 `main` 上只有记录状态用的提交）
-- Working branch / SHA: `work/t01-audit` / 分支最新提交见 `git log work/t01-audit -1`（提交后推送到远端并核对；最终 SHA 写在任务回报里）
-- Remote push: `main` **PASS**；`work/t01-audit` 见 NEXT_ACTION 上方的"推送记录"。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
+- Working branch / SHA: `work/t01-audit` / `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`（T01 内容提交，已推送并核对；其后只有一个把这一行写进状态文件的提交，最终 SHA 见 `git rev-parse work/t01-audit` 与任务回报）
+- Remote push: `main` **PASS**；`work/t01-audit` **PASS**（远端 SHA 与本地一致）。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
 - Current stage / task / subtask: **S0 完成（T00 + T01），停在 G0，等用户验收**。没有开始 S1
 - Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 待用户独立验收
 - Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_2026-12-18.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `b625270c49b4989e416e8de3d8c008189bcdb449bddebb9672c4cf8abe2ecb8c` / `ffcef990f7a241f404855e6f1d1c297d772ec5d4`（T01 没有改动 `unity/`）
@@ -19,7 +19,7 @@
 | 时间（UTC） | 分支 | 结果 | 核对方式 |
 |---|---|---|---|
 | 2026-12-19 07:3x | `main`（`d08315a`）、标签 `t00-baseline` | PASS | `gh api repos/Rapen-Z/rescue-works/commits/main --jq .sha` 与本地一致 |
-| （提交 T01 后填写） | `work/t01-audit` | — | — |
+| 2026-12-19 08:55 | `work/t01-audit`（`436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/t01-audit --jq '.commit.sha'` 与本地一致 |
 
 ## Task board
 

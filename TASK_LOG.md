@@ -30,5 +30,5 @@
 | 2026-12-19 | T01 | 竞品与平台规则复核（实际读取 5 款浏览器竞品页面、卡车标签页、11 个官方页面）；硬性数值未变，补记 5 条规定；Mechacraft.io、Ridgebound、Steam 参照作未复核 | PASS（有未复核项，已列明） | `evidence/T01/competitor_recheck_2026-12-19.json`、`docs/CRAZYGAMES_REQUIREMENTS.md` §11、`docs/COMPETITOR_ANALYSIS.md` §5 |
 | 2026-12-19 | T01 | 现状审计：49 项功能对照（代码位置 → 证据 → 缺口 → 任务 ID）、缺陷表（未决 8 个：P0 0、P1 3、P2 4、P3 1）、未测项、可跳过的后续任务、G0 送审材料 | PASS | `CURRENT_STATE_AUDIT.md` |
 | 2026-12-19 | T01 | 填写阶段包验收表 5 项 | PASS（开发方自检；G0 待用户独立验收） | `evidence/T01/acceptance_S0.csv` |
-| 2026-12-19 | T01 | 提交并推送分支 `work/t01-audit` | PASS（提交后推送并核对远端 SHA，结果记在 `PROJECT_STATUS.md` 的推送记录） | — |
+| 2026-12-19 | T01 | 提交并推送分支 `work/t01-audit`（两个提交：工具与证据 `14025bc`，审计与状态 `436460f`）；远端 SHA 与本地核对一致 | PASS | `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`；其后只有一个记录推送结果的提交 | — |
 | — | T02–T23 | 未开始。T02–T05、T17、T18 的部分内容在 P0 已有实现与证据，建议跳过实现但仍须验收（`CURRENT_STATE_AUDIT.md` §9）；等用户验收 G0 | NOT_STARTED | — |
