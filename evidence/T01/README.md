@@ -5,9 +5,9 @@
 | 文件 | 内容 | 怎么产生的 |
 |---|---|---|
 | `acceptance_S0.csv` | 阶段包 `qa/acceptance.csv` 的 5 个验收项，逐项填写 | 开发方自检；G0 独立验收待用户送审 |
-| `web_smoke/summary.json` | 本轮重新运行的浏览器冒烟，19 / 19 | `python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --out …`（Chrome 158，headless，2026-12-18 23:47 本机时间） |
+| `web_smoke/summary.json` | 本轮重新运行的浏览器冒烟，19 / 19，含每次检查的读数、计时与资源传输量 | `python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --out …`（Chrome 158，headless，2026-12-18 23:47 本机时间） |
 | `web_smoke/console.jsonl` | 同一次运行的页面控制台 | 同上 |
-| `web_smoke/chrome_stderr.log` | 同一次运行的 Chrome 进程日志 | 同上。**改过**：主目录路径替换为 `~`（18 处），系统临时目录替换为 `<tmp>`（4 处）；其余内容未动 |
+| （不入库）`web_smoke/chrome_stderr.log` | 同一次运行的 Chrome 进程日志 | 同上。被 `.gitignore` 的 `*.log` 规则忽略，只留在本地；其中的主目录路径和临时目录路径已替换为 `~` 和 `<tmp>` |
 | `recording.json` | 录屏的元数据：时间点、结果、静帧清单、视频哈希 | 见下 |
 | `recording_stills/*.jpg` | 从录屏取的 11 张静帧 | 同上 |
 | `model_comparison.json` | V0.1 套件与工程内模型的对比 | `python3 -I tools/kit_vs_project.py . --out evidence/T01/model_comparison.json` |
