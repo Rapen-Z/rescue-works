@@ -1,0 +1,265 @@
+{
+ "url": "http://127.0.0.1:8765/?autotest=1",
+ "scenario": "l01",
+ "when": "2026-12-18 23:47:23 -0800",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "timingsMs": {
+  "loadEventMs": 79,
+  "unityReadyMs": 425,
+  "gameplayStartMs": 353
+ },
+ "checks": [
+  {
+   "name": "level loads and reports telemetry",
+   "ok": true,
+   "detail": "3 telemetry line(s); state=Running mode=Drive"
+  },
+  {
+   "name": "truck drives forward on W",
+   "ok": true,
+   "detail": "moved 9.55 m in 2.5 s, top speed 18.4 km/h, fps 56-59"
+  },
+  {
+   "name": "truck reverses on S",
+   "ok": true,
+   "detail": "moved 3.44 m in 2 s"
+  },
+  {
+   "name": "B opens Build mode",
+   "ok": true,
+   "detail": "mode=Build"
+  },
+  {
+   "name": "B closes Build mode",
+   "ok": true,
+   "detail": "mode=Drive"
+  },
+  {
+   "name": "solution 1 rigs a winch line",
+   "ok": true,
+   "detail": "line=on, \"[AutoTest] scripted solution 1 'direct_pull' applied=True\\n\""
+  },
+  {
+   "name": "solution 1 completes the rescue with E held",
+   "ok": true,
+   "detail": "\"[Game] mission Won t=31.6s stars=2 fail=None tools=0 peakTension=9.8kN solution=direct_pull\\n\"; 17.7 s of winching, peak tension 7.5 kN, car moved 20.2 m, fps 56-63"
+  },
+  {
+   "name": "retry after solution 1 restarts the mission",
+   "ok": true,
+   "detail": "state=Running resets=1 lastReset=0.2ms"
+  },
+  {
+   "name": "nothing pulls after retrying solution 1",
+   "ok": true,
+   "detail": "line=on (expected on), idle tension max 0.0 kN over 2 telemetry line(s), car 0.00 m from its start pose"
+  },
+  {
+   "name": "solution 2 rigs a winch line",
+   "ok": true,
+   "detail": "line=on, \"[AutoTest] scripted solution 2 'anchor_pulley' applied=True\\n\""
+  },
+  {
+   "name": "solution 2 completes the rescue with E held",
+   "ok": true,
+   "detail": "\"[Game] mission Won t=29.1s stars=3 fail=None tools=2 peakTension=12.0kN solution=anchor_pulley\\n\"; 25.8 s of winching, peak tension 12.0 kN, car moved 19.7 m, fps 56-59"
+  },
+  {
+   "name": "retry after solution 2 restarts the mission",
+   "ok": true,
+   "detail": "state=Running resets=2 lastReset=0.3ms"
+  },
+  {
+   "name": "nothing pulls after retrying solution 2",
+   "ok": true,
+   "detail": "line=none (expected none), idle tension max 0.0 kN over 1 telemetry line(s), car 0.02 m from its start pose; \"[Game] retry: line removed - Not enough cable (41 m needed)\\n\""
+  },
+  {
+   "name": "solution 1 with E released at the safe zone earns three stars",
+   "ok": true,
+   "detail": "\"[Game] mission Won t=21.3s stars=3 fail=None tools=0 peakTension=9.1kN solution=direct_pull\\n\"; E released 15.1 s after the winch started, peak tension 8.9 kN, fps 59-63"
+  },
+  {
+   "name": "canvas fills the 907x510 viewport",
+   "ok": true,
+   "detail": "canvas css 907x510, render 907x510, inner [907, 510]"
+  },
+  {
+   "name": "canvas fills the 1920x1080 viewport",
+   "ok": true,
+   "detail": "canvas css 1920x1080, render 1920x1080"
+  },
+  {
+   "name": "no start-up error banner",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "no rejected WebGL draw calls",
+   "ok": true,
+   "detail": "0 WebGL error(s)"
+  },
+  {
+   "name": "no uncaught exceptions or console errors",
+   "ok": true,
+   "detail": "0 serious message(s)"
+  }
+ ],
+ "passed": 19,
+ "failed": 0,
+ "console": {
+  "all": 178,
+  "webglErrors": 0,
+  "engineFormatProbes": 6,
+  "knownShaderNotices": 0,
+  "serious": 0
+ },
+ "screenshots": [
+  "01_start_1920x1080.png",
+  "02_driving_forward.png",
+  "03_build_mode.png",
+  "04_solution1_rigged.png",
+  "05_winching.png",
+  "06_result_solution1.png",
+  "07_solution2_rigged.png",
+  "06_result_solution2.png",
+  "07b_after_retry_solution2.png",
+  "07c_solution1_released_at_zone.png",
+  "08_gameplay_907x510.png",
+  "09_gameplay_1920x1080.png"
+ ],
+ "notes": {
+  "winch1": {
+   "seconds": 17.7,
+   "peakTensionKN": 7.5,
+   "carMovedM": 20.2,
+   "fps": "56-63",
+   "missionEnd": "\"[Game] mission Won t=31.6s stars=2 fail=None tools=0 peakTension=9.8kN solution=direct_pull\\n\"",
+   "carAtRig": [
+    20.5,
+    -9.9,
+    0.0
+   ],
+   "loadedSeconds": 16,
+   "atClampSeconds": 0,
+   "tFirstInZone": 29.1,
+   "tLastTelemetry": 31.1
+  },
+  "retry1": {
+   "line": "on",
+   "idleTensionKN": 0.0,
+   "carOffStartM": 0.0,
+   "toolsKept": 0,
+   "notice": null
+  },
+  "winch2": {
+   "seconds": 25.8,
+   "peakTensionKN": 12.0,
+   "carMovedM": 19.7,
+   "fps": "56-59",
+   "missionEnd": "\"[Game] mission Won t=29.1s stars=3 fail=None tools=2 peakTension=12.0kN solution=anchor_pulley\\n\"",
+   "carAtRig": [
+    20.5,
+    -9.9,
+    0.0
+   ],
+   "loadedSeconds": 24,
+   "atClampSeconds": 9,
+   "tFirstInZone": 18.2,
+   "tLastTelemetry": 28.2
+  },
+  "retry2": {
+   "line": "none",
+   "idleTensionKN": 0.0,
+   "carOffStartM": 0.02,
+   "toolsKept": 2,
+   "notice": "\"[Game] retry: line removed - Not enough cable (41 m needed)\\n\""
+  },
+  "winch3": {
+   "missionEnd": "\"[Game] mission Won t=21.3s stars=3 fail=None tools=0 peakTension=9.1kN solution=direct_pull\\n\"",
+   "releasedAfterS": 15.1,
+   "atClampSeconds": 0,
+   "tFirstInZone": 17.8
+  },
+  "fpsAt907x510": {
+   "frames": 180,
+   "ms": 3016,
+   "worstGapMs": 19,
+   "fps": 59.67774020291906
+  },
+  "fpsAt1920x1080": {
+   "frames": 179,
+   "ms": 3002,
+   "worstGapMs": 19,
+   "fps": 59.634861407293876
+  },
+  "driveFps": "56-59",
+  "winchFps": "56-59",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+  "vendor": "Google Inc. (Apple)",
+  "memory": {
+   "usedJSHeapSize": 18500102,
+   "totalJSHeapSize": 20845082,
+   "jsHeapSizeLimit": 4395630592
+  },
+  "transfer": {
+   "requests": 4,
+   "transferBytes": 10701393,
+   "decodedBytes": 35817275,
+   "domContentLoadedMs": 68
+  },
+  "resources": [
+   {
+    "name": "/Build/b1f98fb3d9975cd838ee3adc7bd99652.loader.js",
+    "transfer": 27522,
+    "decoded": 27222,
+    "ms": 6
+   },
+   {
+    "name": "/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br",
+    "transfer": 69174,
+    "decoded": 338666,
+    "ms": 2
+   },
+   {
+    "name": "/Build/386c40d38316d6aa5b71609e8fb45916.wasm.br",
+    "transfer": 5765664,
+    "decoded": 24456918,
+    "ms": 117
+   },
+   {
+    "name": "/Build/b0f58c5b9e865dee1e9533708441cb19.data.br",
+    "transfer": 4839033,
+    "decoded": 10994469,
+    "ms": 88
+   }
+  ],
+  "page": {
+   "visibility": "visible",
+   "hasFocus": true,
+   "dpr": 1,
+   "hardwareConcurrency": 12
+  }
+ },
+ "readyState": {
+  "done": true,
+  "progress": "Loading 100%",
+  "canvas": [
+   1920,
+   1080,
+   1920,
+   1080
+  ],
+  "inner": [
+   1920,
+   1080
+  ],
+  "dpr": 1,
+  "title": "Rescue Works",
+  "warning": ""
+ },
+ "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+}

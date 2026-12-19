@@ -1,0 +1,27 @@
+{
+ "what": "T01 re-check of the competitors named in the master brief and of the official CrazyGames rules, by reading the pages (no game was played)",
+ "when": "2026-12-19 UTC (2026-12-18 evening local time)",
+ "how": "Pages were fetched and read as text. Ratings and vote counts are what the page showed at that moment. CrazyGames now labels its rating 'based on last 6 months', so the numbers are not strictly comparable with the 2026-12-05 record.",
+ "browserGames": [
+  {"name": "Tidebound Salvage", "url": "https://www.crazygames.com/game/tidebound-salvage", "reached": true, "rating": 9.1, "votes": 3383, "earlier": {"date": "2026-12-05", "rating": 9.2, "votes": 2148}, "engine": "Godot", "platforms": "desktop, mobile, tablet", "controlsSeen": "E fire cable, Q reel in, Z pay out", "closest": true},
+  {"name": "Offroad Delivery", "url": "https://www.crazygames.com/game/offroad-delivery-uqn", "reached": true, "rating": 9.1, "votes": 1661, "earlier": {"date": "2026-12-05", "rating": 9.1, "votes": 1239}, "engine": "HTML5", "platforms": "desktop only", "controlsSeen": "hold E winch to the tree ahead, R tow truck, L low range, K diff locks, P pause, M sound"},
+  {"name": "City Constructor", "url": "https://www.crazygames.com/game/city-constructor", "reached": true, "rating": 8.5, "votes": null, "earlier": {"date": "2026-12-05", "rating": 8.2, "votes": 25402}, "engine": "Unity 2022", "platforms": "desktop, mobile, tablet", "view": "2D"},
+  {"name": "Build & Drive", "url": "https://www.crazygames.com/game/build-drive-jnh", "reached": true, "rating": 9.0, "votes": null, "earlier": {"date": "2026-12-05", "rating": 8.8, "votes": 10688}, "engine": "Unity 6", "platforms": "desktop, mobile, tablet", "controlsSeen": "WASD drive, click the grid to place a part, X delete mode, hold RMB camera"},
+  {"name": "Construct a Bridge", "url": "https://www.crazygames.com/game/construct-a-bridge", "reached": true, "rating": 7.9, "votes": 18193, "earlier": {"date": "2026-12-05", "rating": 7.9, "votes": 18114}, "engine": "HTML5", "platforms": "desktop, mobile, tablet", "view": "2D"},
+  {"name": "Mechacraft.io", "url": null, "reached": false, "note": "not re-checked this time; external iframe, the 2026-12-05 record stands"},
+  {"name": "CrazyGames truck tag (first page)", "url": "https://www.crazygames.com/t/truck", "reached": true, "gamesListed": 14, "winchRescueTowCableCraneMentioned": 0},
+  {"name": "Hold My Winch!", "url": null, "reached": "search result only", "note": "Steam store page shows a 2027 release date"},
+  {"name": "Working Load: Tactical Dispatch", "url": "https://backplane-studios.itch.io/working-load-tactical-dispatch", "reached": true, "note": "still on itch.io, in development"}
+ ],
+ "notRechecked": ["Mechacraft.io (external iframe)", "Ridgebound", "Steam: RoadCraft, SnowRunner, Teardown, Poly Bridge 3", "Winching Simulator", "Winch It", "Deadbolt Salvage", "CrazyGames hot list and category charts"],
+ "officialPagesRead": ["requirements/intro", "requirements/technical", "requirements/gameplay", "requirements/quality", "requirements/game-covers", "requirements/ads", "resources/basic-launch-metrics", "resources/getting-to-the-first-frame", "resources/unity-custom-build", "sdk/intro", "faq"],
+ "officialPagesNotRead": ["resources/data-dictionary", "resources/artwork-experiments", "resources/unity-addressables-guide", "Steamworks: Steam Direct, content survey"],
+ "officialNumbersUnchanged": {"initialDownloadMB": 50, "totalMB": 250, "totalFiles": 1500, "totalMBWithoutSDK": 50, "externalHostedLoadSeconds": 20, "smallestIframe": "907x510", "covers": ["1920x1080", "800x1200", "800x800"], "previewVideoSeconds": "15-20", "previewVideoMB": 50, "basicLaunchMinDays": 7, "basicLaunchMinPlays": 500},
+ "officialItemsNotInOurDocBefore": [
+  {"page": "faq", "quote": "You can only restart during the first 7 days of your Basic Launch.", "note": "once per game"},
+  {"page": "faq", "quote": "If you are using Unity 6.6 or newer, you can enable it to make your game start faster.", "note": "not applicable on 6000.3.30f1"},
+  {"page": "requirements/intro", "quote": "Mute audio setting", "note": "Full implementation"},
+  {"page": "resources/getting-to-the-first-frame", "quote": "we track first-load time and size up to the moment your game calls the SDK `gameplayStart` method", "note": "the moment must be real gameplay"}
+ ],
+ "conclusion": "No change: among the browser games actually read, none combines player-placed anchors and pulleys, a controllable winch cable and driving a recovery vehicle. Differences are the same three mechanisms as before. Nothing was played; nothing here measures fun."
+}

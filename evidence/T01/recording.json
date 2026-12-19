@@ -1,0 +1,180 @@
+{
+ "what": "Recording of the delivered Web build (release/RescueWorks_web_0.1.0_2026-12-18.zip) being played in headless Chrome 158 at 1280x720, Apple M6, served from localhost with tools/serve_web.py",
+ "when": "2026-12-18 23:42:09",
+ "url": "http://127.0.0.1:8765/?autotest=1",
+ "how": [
+  "python3 -I tools/web_record.py \"http://127.0.0.1:8765/?autotest=1\" --out <take_dir>   (Page.startScreencast, one JPEG per frame Chrome produced, real key events)",
+  "Blender -b --python tools/encode_recording.py -- <take_dir> <out.mp4> --fps 30          (nearest-frame resampling to 30 fps, H.264 in MP4)"
+ ],
+ "capturedFrames": 4368,
+ "capturedSeconds": 72.78,
+ "captureFps": 60.0,
+ "video": {
+  "file": "../../../RescueWorks_recordings/2026-12-18_l01_take1/l01_gameplay_2026-12-18.mp4",
+  "bytes": 34706817,
+  "sha256": "c4e53807cdcb3be2df9eb763382a65c11cf4d33b37131715718fd60acc226618",
+  "frames": 2184,
+  "fps": 30,
+  "seconds": 72.8,
+  "width": 1280,
+  "height": 720,
+  "codec": "H.264 in MP4 (Blender 5.2.5 LTS)",
+  "note": "34.7 MB: kept outside Git next to the project; upload as a Release asset only with the owner's confirmation"
+ },
+ "whatTheTakeShows": [
+  "0-13 s  driving forward and back, build mode opened and closed",
+  "13-41 s rig of solution 1 (self-test key F8, same API as the player's clicks), winching with E, E released when the car is in the safe zone, result panel, retry",
+  "41-73 s rig of solution 2 (anchor + pulley, F9), winching, result panel, retry (the line is disconnected and the HUD says why)"
+ ],
+ "results": [
+  {
+   "solution": "solution 1: direct pull",
+   "missionEnd": "\"[Game] mission Won t=33.3s stars=3 fail=None tools=0 peakTension=9.6kN solution=direct_pull\\n\"",
+   "eReleasedAfterS": 15.43
+  },
+  {
+   "solution": "solution 2: anchor and pulley",
+   "missionEnd": "\"[Game] mission Won t=27.2s stars=3 fail=None tools=2 peakTension=10.7kN solution=anchor_pulley\\n\"",
+   "eReleasedAfterS": 14.92
+  }
+ ],
+ "marks": [
+  {
+   "label": "loaded: start of the level",
+   "t": 0.0,
+   "frame": 0
+  },
+  {
+   "label": "drive forward (W)",
+   "t": 3.001,
+   "frame": 180
+  },
+  {
+   "label": "reverse (S)",
+   "t": 6.307,
+   "frame": 378
+  },
+  {
+   "label": "build mode on (B)",
+   "t": 9.309,
+   "frame": 558
+  },
+  {
+   "label": "build mode off (B)",
+   "t": 12.392,
+   "frame": 743
+  },
+  {
+   "label": "rig solution 1: direct pull (self-test key F8)",
+   "t": 13.475,
+   "frame": 808
+  },
+  {
+   "label": "winch in (hold E)",
+   "t": 15.557,
+   "frame": 934
+  },
+  {
+   "label": "E released: the car is in the safe zone",
+   "t": 30.988,
+   "frame": 1860
+  },
+  {
+   "label": "result panel",
+   "t": 34.412,
+   "frame": 2065
+  },
+  {
+   "label": "retry (R)",
+   "t": 37.414,
+   "frame": 2245
+  },
+  {
+   "label": "rig solution 2: anchor and pulley (self-test key F9)",
+   "t": 40.999,
+   "frame": 2460
+  },
+  {
+   "label": "winch in (hold E)",
+   "t": 43.081,
+   "frame": 2585
+  },
+  {
+   "label": "E released: the car is in the safe zone",
+   "t": 58.004,
+   "frame": 3481
+  },
+  {
+   "label": "result panel",
+   "t": 65.713,
+   "frame": 3943
+  },
+  {
+   "label": "retry (R)",
+   "t": 68.713,
+   "frame": 4123
+  },
+  {
+   "label": "end of the take",
+   "t": 72.296,
+   "frame": 4338
+  }
+ ],
+ "stills": [
+  {
+   "file": "recording_stills/00_start.jpg",
+   "takeSecond": 1.0,
+   "sourceFrame": 60
+  },
+  {
+   "file": "recording_stills/01_driving_forward.jpg",
+   "takeSecond": 4.8,
+   "sourceFrame": 288
+  },
+  {
+   "file": "recording_stills/02_build_mode.jpg",
+   "takeSecond": 11.0,
+   "sourceFrame": 660
+  },
+  {
+   "file": "recording_stills/03_solution1_rigged.jpg",
+   "takeSecond": 14.59,
+   "sourceFrame": 876
+  },
+  {
+   "file": "recording_stills/04_winching.jpg",
+   "takeSecond": 23.99,
+   "sourceFrame": 1440
+  },
+  {
+   "file": "recording_stills/05_result_solution1.jpg",
+   "takeSecond": 35.49,
+   "sourceFrame": 2130
+  },
+  {
+   "file": "recording_stills/06_after_retry_kept_line.jpg",
+   "takeSecond": 38.99,
+   "sourceFrame": 2340
+  },
+  {
+   "file": "recording_stills/07_solution2_rigged.jpg",
+   "takeSecond": 41.99,
+   "sourceFrame": 2520
+  },
+  {
+   "file": "recording_stills/08_winching_pulley.jpg",
+   "takeSecond": 51.99,
+   "sourceFrame": 3120
+  },
+  {
+   "file": "recording_stills/09_result_solution2.jpg",
+   "takeSecond": 66.79,
+   "sourceFrame": 4008
+  },
+  {
+   "file": "recording_stills/10_after_retry_line_disconnected.jpg",
+   "takeSecond": 70.49,
+   "sourceFrame": 4230
+  }
+ ]
+}

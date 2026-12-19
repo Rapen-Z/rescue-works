@@ -1,0 +1,178 @@
+{"kind": "console.log", "text": "\"[UnityMemory] Configuration Parameters - Can be set up in boot.config\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-allocator-temp-initial-block-size-main=262144\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-allocator-temp-initial-block-size-worker=262144\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-temp-allocator-size-audio-worker=65536\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-temp-allocator-size-background-worker=32768\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-remapper-allocator-initial-capacity=32768\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-bucket-allocator-granularity=16\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-bucket-allocator-bucket-count=8\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-bucket-allocator-block-size=4194304\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-bucket-allocator-block-count=1\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-main-allocator-block-size=16777216\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-thread-allocator-block-size=16777216\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-gfx-main-allocator-block-size=16777216\\\"\\n\"", "tRel": 0.202}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-gfx-thread-allocator-block-size=16777216\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-cache-allocator-block-size=4194304\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-typetree-allocator-block-size=2097152\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-profiler-bucket-allocator-granularity=16\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-profiler-bucket-allocator-bucket-count=8\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-profiler-bucket-allocator-block-size=4194304\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-profiler-bucket-allocator-block-count=1\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-profiler-allocator-block-size=16777216\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-profiler-editor-allocator-block-size=1048576\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-temp-allocator-size-main=4194304\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-job-temp-allocator-block-size=2097152\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-job-temp-allocator-block-size-background=1048576\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"    \\\"memorysetup-job-temp-allocator-reduction-small-platforms=262144\\\"\\n\"", "tRel": 0.203}
+{"kind": "console.log", "text": "\"Input System module state changed to: Initialized.\\n\"", "tRel": 0.213}
+{"kind": "console.log", "text": "\"[Physics::Module] Initialized fallback backend.\\n\"", "tRel": 0.214}
+{"kind": "console.log", "text": "\"[Physics::Module] Id: 0xdecafbad\\n\"", "tRel": 0.214}
+{"kind": "console.log", "text": "\"Loading player data from data.unity3d\\n\"", "tRel": 0.214}
+{"kind": "console.log", "text": "\"Initialize engine version: 6000.3.30f1 (2fdaaa454674)\\n\"", "tRel": 0.217}
+{"kind": "console.log", "text": "\"[Subsystems] Discovering subsystems at path UnitySubsystems\\n\"", "tRel": 0.217}
+{"kind": "console.log", "text": "\"Creating WebGL 2.0 context.\"", "tRel": 0.218}
+{"kind": "console.log", "text": "\"Renderer: WebKit WebGL\\n\"", "tRel": 0.225}
+{"kind": "console.log", "text": "\"Vendor:   WebKit\\n\"", "tRel": 0.225}
+{"kind": "console.log", "text": "\"Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))\\n\"", "tRel": 0.225}
+{"kind": "console.log", "text": "\"GLES:     3\\n\"", "tRel": 0.225}
+{"kind": "console.log", "text": "\" EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge EXT_texture_norm16 KHR_parallel_shader_compile NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear WEBGL_blend_func_extended WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_pvrtc WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_provoking_vertex WEBGL_render_shared_exponent WEBGL_shader_pixel_local_storage WEBGL_stencil_texturing GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffe\\n\"", "tRel": 0.225}
+{"kind": "console.log", "text": "\"r_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_shader_compile GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_WEBGL_blend_func_extended GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_pvrtc GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_provoking_vertex GL_WEBGL_render_shared_exponent GL_WEBGL_shader_pixel_local_storage GL_WEBGL_stencil_texturing\\n\"", "tRel": 0.225}
+{"kind": "browser.warning", "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", "source": "rendering", "tRel": 0.226}
+{"kind": "browser.warning", "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", "source": "rendering", "tRel": 0.226}
+{"kind": "browser.warning", "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", "source": "rendering", "tRel": 0.226}
+{"kind": "browser.warning", "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", "source": "rendering", "tRel": 0.226}
+{"kind": "browser.warning", "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", "source": "rendering", "tRel": 0.226}
+{"kind": "browser.warning", "text": "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", "source": "rendering", "tRel": 0.226}
+{"kind": "console.log", "text": "\"OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1\\n\"", "tRel": 0.228}
+{"kind": "console.log", "text": "\"[Physics::Module] Selected backend.\\n\"", "tRel": 0.246}
+{"kind": "console.log", "text": "\"[Physics::Module] Name: PhysX\\n\"", "tRel": 0.246}
+{"kind": "console.log", "text": "\"[Physics::Module] Id: 0xf2b8ea05\\n\"", "tRel": 0.246}
+{"kind": "console.log", "text": "\"[Physics::Module] SDK Version: 4.1.2\\n\"", "tRel": 0.246}
+{"kind": "console.log", "text": "\"[Physics::Module] Integration Version: 1.0.0\\n\"", "tRel": 0.246}
+{"kind": "console.log", "text": "\"[Physics::Module] Threading Mode: Single-Threaded\\n\"", "tRel": 0.246}
+{"kind": "console.log", "text": "\"ERROR: Shader \"", "tRel": 0.267}
+{"kind": "console.log", "text": "\"Hidden/CoreSRP/CoreCopy shader is not supported on this GPU (none of subshaders/fallbacks are suitable)\\n\"", "tRel": 0.267}
+{"kind": "console.log", "text": "\"ERROR: Shader \"", "tRel": 0.267}
+{"kind": "console.log", "text": "\"Hidden/Universal Render Pipeline/StencilDitherMaskSeed shader is not supported on this GPU (none of subshaders/fallbacks are suitable)\\n\"", "tRel": 0.267}
+{"kind": "console.log", "text": "\"ERROR: Shader \"", "tRel": 0.271}
+{"kind": "console.log", "text": "\"Hidden/Universal/HDRDebugView shader is not supported on this GPU (none of subshaders/fallbacks are suitable)\\n\"", "tRel": 0.271}
+{"kind": "console.log", "text": "\"Input Manager initialize...\\n\"", "tRel": 0.277}
+{"kind": "console.log", "text": "\"UnloadTime: 0.400000 ms\\n\"", "tRel": 0.283}
+{"kind": "console.log", "text": "\"[Render] shadows-off variants kept on 2 renderer data object(s)\\n\"", "tRel": 0.285}
+{"kind": "console.log", "text": "\"[AutoTest] enabled: telemetry every second; F8/F9 apply scripted solution 1/2\\n\"", "tRel": 0.285}
+{"kind": "console.log", "text": "\"Audio context resumed after 0.053 seconds.\"", "tRel": 0.288}
+{"kind": "console.log", "text": "\"[Platform] loadingStart\\n\"", "tRel": 0.294}
+{"kind": "console.log", "text": "\"[Platform] loadingStop\\n\"", "tRel": 0.352}
+{"kind": "console.log", "text": "\"[Platform] gameplayStart #1 t=0.07\\n\"", "tRel": 0.353}
+{"kind": "console.log", "text": "\"[Game] Level L01_cliff_rescue ready in 59 ms  tris(terrain)=18880\\n\"", "tRel": 0.353}
+{"kind": "console.log", "text": "\"[AutoTest] t=0.0 state=Running mode=Drive paused=False truck=(0.90,0.06,-16.00) speed=0.4km/h car=(20.50,-9.84,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=83\\n\"", "tRel": 0.362}
+{"kind": "console.log", "text": "\"[UnityCache] 'http://127.0.0.1:8765/Build/b0f58c5b9e865dee1e9533708441cb19.data.br' successfully downloaded and stored in the browser cache\"", "tRel": 0.436}
+{"kind": "console.log", "text": "\"[AutoTest] t=0.9 state=Running mode=Drive paused=False truck=(0.90,0.00,-16.00) speed=0.0km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 1.31}
+{"kind": "console.log", "text": "\"[AutoTest] t=1.9 state=Running mode=Drive paused=False truck=(0.90,0.00,-16.00) speed=0.0km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 2.327}
+{"kind": "console.log", "text": "\"[AutoTest] t=2.9 state=Running mode=Drive paused=False truck=(0.90,0.00,-15.68) speed=3.9km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=56\\n\"", "tRel": 3.343}
+{"kind": "console.log", "text": "\"[AutoTest] t=4.0 state=Running mode=Drive paused=False truck=(0.90,0.00,-13.49) speed=11.3km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=56\\n\"", "tRel": 4.359}
+{"kind": "console.log", "text": "\"[AutoTest] t=5.0 state=Running mode=Drive paused=False truck=(0.89,0.00,-9.30) speed=18.4km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 5.361}
+{"kind": "console.log", "text": "\"[AutoTest] t=6.0 state=Running mode=Drive paused=False truck=(0.88,0.00,-6.45) speed=0.5km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 6.378}
+{"kind": "console.log", "text": "\"[AutoTest] t=7.0 state=Running mode=Drive paused=False truck=(0.88,0.00,-6.72) speed=3.1km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 7.378}
+{"kind": "console.log", "text": "\"[AutoTest] t=8.0 state=Running mode=Drive paused=False truck=(0.89,0.00,-8.30) speed=8.2km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=63\\n\"", "tRel": 8.377}
+{"kind": "console.log", "text": "\"[AutoTest] t=9.0 state=Running mode=Drive paused=False truck=(0.90,0.00,-9.89) speed=0.5km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=63\\n\"", "tRel": 9.377}
+{"kind": "console.log", "text": "\"[AutoTest] t=10.0 state=Running mode=Build paused=False truck=(0.90,0.00,-9.89) speed=0.0km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=63\\n\"", "tRel": 10.377}
+{"kind": "console.log", "text": "\"[AutoTest] t=11.0 state=Running mode=Build paused=False truck=(0.90,0.00,-9.89) speed=0.0km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 11.474}
+{"kind": "console.log", "text": "\"[AutoTest] t=12.0 state=Running mode=Drive paused=False truck=(0.90,0.00,-9.89) speed=0.0km/h car=(20.50,-9.90,0.00) line=none tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 12.394}
+{"kind": "console.log", "text": "\"[AutoTest] scripted solution 1 'direct_pull' applied=True\\n\"", "tRel": 12.814}
+{"kind": "console.log", "text": "\"[AutoTest] t=13.0 state=Running mode=Drive paused=False truck=(-2.50,0.00,3.50) speed=0.0km/h car=(20.50,-9.90,0.00) line=on tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 13.405}
+{"kind": "console.log", "text": "\"[AutoTest] t=14.0 state=Running mode=Drive paused=False truck=(-2.50,0.00,3.50) speed=0.0km/h car=(20.50,-9.90,0.00) line=on tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 14.404}
+{"kind": "console.log", "text": "\"[AutoTest] t=15.0 state=Running mode=Drive paused=False truck=(-2.50,0.00,3.50) speed=0.0km/h car=(19.56,-9.72,0.02) line=on tension=2.7kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 15.405}
+{"kind": "console.log", "text": "\"[AutoTest] t=16.0 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(17.74,-9.08,0.06) line=on tension=6.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=63\\n\"", "tRel": 16.422}
+{"kind": "console.log", "text": "\"[AutoTest] t=17.0 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(16.61,-8.30,0.12) line=on tension=6.9kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 17.421}
+{"kind": "console.log", "text": "\"[AutoTest] t=18.0 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(15.54,-7.56,0.18) line=on tension=7.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=63\\n\"", "tRel": 18.421}
+{"kind": "console.log", "text": "\"[AutoTest] t=19.0 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(14.47,-6.80,0.25) line=on tension=7.4kN tools=0 stars=0 resets=0 resetMs=0.00 fps=56\\n\"", "tRel": 19.439}
+{"kind": "console.log", "text": "\"[AutoTest] t=20.0 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(13.41,-6.06,0.32) line=on tension=6.9kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 20.439}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.0 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(12.35,-5.32,0.39) line=on tension=6.5kN tools=0 stars=0 resets=0 resetMs=0.00 fps=56\\n\"", "tRel": 21.437}
+{"kind": "console.log", "text": "\"[AutoTest] t=22.0 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(11.30,-4.58,0.45) line=on tension=7.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 22.437}
+{"kind": "console.log", "text": "\"[AutoTest] t=23.0 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(10.24,-3.85,0.52) line=on tension=7.2kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 23.437}
+{"kind": "console.log", "text": "\"[AutoTest] t=24.0 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(9.19,-3.11,0.59) line=on tension=7.2kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 24.437}
+{"kind": "console.log", "text": "\"[AutoTest] t=25.1 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(8.12,-2.37,0.65) line=on tension=7.3kN tools=0 stars=0 resets=0 resetMs=0.00 fps=63\\n\"", "tRel": 25.454}
+{"kind": "console.log", "text": "\"[AutoTest] t=26.1 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(7.07,-1.66,0.72) line=on tension=7.5kN tools=0 stars=0 resets=0 resetMs=0.00 fps=63\\n\"", "tRel": 26.454}
+{"kind": "console.log", "text": "\"[AutoTest] t=27.1 state=Running mode=Drive paused=False truck=(-2.49,0.00,3.50) speed=0.0km/h car=(5.97,-0.95,0.78) line=on tension=7.1kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 27.453}
+{"kind": "console.log", "text": "\"[AutoTest] t=28.1 state=Running mode=Drive paused=False truck=(-2.49,0.00,3.50) speed=0.0km/h car=(4.69,-0.39,0.83) line=on tension=3.6kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 28.455}
+{"kind": "console.log", "text": "\"[AutoTest] t=29.1 state=Running mode=Drive paused=False truck=(-2.49,0.00,3.50) speed=0.0km/h car=(3.08,-0.04,0.88) line=on tension=2.5kN tools=0 stars=0 resets=0 resetMs=0.00 fps=63\\n\"", "tRel": 29.455}
+{"kind": "console.log", "text": "\"[AutoTest] t=30.1 state=Running mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(1.03,0.00,0.94) line=on tension=0.7kN tools=0 stars=0 resets=0 resetMs=0.00 fps=63\\n\"", "tRel": 30.454}
+{"kind": "console.log", "text": "\"[AutoTest] t=31.1 state=Running mode=Drive paused=False truck=(-2.49,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.94) line=on tension=0.0kN tools=0 stars=0 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 31.455}
+{"kind": "console.log", "text": "\"[Mission] WON L01_cliff_rescue stars=2 t=31.6s tools=0 damage=0.118\\n\"", "tRel": 32.038}
+{"kind": "console.log", "text": "\"[Platform] gameplayStop\\n\"", "tRel": 32.038}
+{"kind": "console.log", "text": "\"[Game] mission Won t=31.6s stars=2 fail=None tools=0 peakTension=9.8kN solution=direct_pull\\n\"", "tRel": 32.038}
+{"kind": "console.log", "text": "\"[AutoTest] t=31.6 state=Won mode=Drive paused=False truck=(-2.49,0.00,3.50) speed=0.0km/h car=(0.41,0.00,0.94) line=on tension=0.0kN tools=0 stars=2 resets=0 resetMs=0.00 fps=59\\n\"", "tRel": 32.455}
+{"kind": "console.log", "text": "\"[Platform] gameplayStart #2 t=33.04\\n\"", "tRel": 33.32}
+{"kind": "console.log", "text": "\"[AutoTest] t=0.1 state=Running mode=Drive paused=False truck=(0.90,-0.01,-16.00) speed=1.0km/h car=(20.50,-9.91,0.00) line=on tension=0.0kN tools=0 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 33.454}
+{"kind": "console.log", "text": "\"[AutoTest] t=1.1 state=Running mode=Drive paused=False truck=(0.90,0.00,-16.00) speed=0.0km/h car=(20.50,-9.90,0.00) line=on tension=0.0kN tools=0 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 34.455}
+{"kind": "console.log", "text": "\"[AutoTest] scripted solution 2 'anchor_pulley' applied=True\\n\"", "tRel": 35.024}
+{"kind": "console.log", "text": "\"[AutoTest] t=2.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.2km/h car=(20.50,-9.90,0.00) line=on tension=0.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 35.455}
+{"kind": "console.log", "text": "\"[AutoTest] t=3.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(20.50,-9.90,0.00) line=on tension=0.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 36.639}
+{"kind": "console.log", "text": "\"[AutoTest] t=4.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.1km/h car=(19.93,-9.84,0.00) line=on tension=3.5kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 37.455}
+{"kind": "console.log", "text": "\"[AutoTest] t=5.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(18.10,-9.27,0.00) line=on tension=4.2kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 38.454}
+{"kind": "console.log", "text": "\"[AutoTest] t=6.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(16.86,-8.48,0.00) line=on tension=6.8kN tools=2 stars=0 resets=1 resetMs=0.20 fps=56\\n\"", "tRel": 39.454}
+{"kind": "console.log", "text": "\"[AutoTest] t=7.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(15.79,-7.73,0.00) line=on tension=7.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=56\\n\"", "tRel": 40.453}
+{"kind": "console.log", "text": "\"[AutoTest] t=8.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(14.73,-6.99,0.00) line=on tension=7.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 41.453}
+{"kind": "console.log", "text": "\"[AutoTest] t=9.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(13.67,-6.25,0.00) line=on tension=8.1kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 42.453}
+{"kind": "console.log", "text": "\"[AutoTest] t=10.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(12.61,-5.51,0.00) line=on tension=6.9kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 43.453}
+{"kind": "console.log", "text": "\"[AutoTest] t=11.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(11.56,-4.77,0.00) line=on tension=7.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=56\\n\"", "tRel": 44.455}
+{"kind": "console.log", "text": "\"[AutoTest] t=12.1 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(10.50,-4.03,0.00) line=on tension=7.1kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 45.453}
+{"kind": "console.log", "text": "\"[AutoTest] t=13.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(9.42,-3.28,0.00) line=on tension=7.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 46.47}
+{"kind": "console.log", "text": "\"[AutoTest] t=14.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(8.37,-2.55,0.00) line=on tension=7.4kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 47.47}
+{"kind": "console.log", "text": "\"[AutoTest] t=15.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(7.32,-1.83,0.00) line=on tension=7.6kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 48.47}
+{"kind": "console.log", "text": "\"[AutoTest] t=16.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(6.26,-1.14,0.00) line=on tension=7.4kN tools=2 stars=0 resets=1 resetMs=0.20 fps=56\\n\"", "tRel": 49.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=17.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(5.03,-0.50,0.00) line=on tension=5.8kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 50.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=18.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-13.99) speed=0.0km/h car=(3.55,-0.12,0.00) line=on tension=2.4kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 51.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=19.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-13.99) speed=0.0km/h car=(1.63,0.00,0.00) line=on tension=0.3kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 52.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=20.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(0.88,-0.03,0.00) line=on tension=12.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 53.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(0.73,-0.03,0.00) line=on tension=12.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 54.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=22.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(0.84,-0.03,0.00) line=on tension=12.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 55.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=23.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-14.00) speed=0.0km/h car=(0.97,-0.04,0.00) line=on tension=12.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 56.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=24.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-13.99) speed=0.0km/h car=(0.77,-0.04,0.00) line=on tension=12.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 57.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=25.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-13.99) speed=0.0km/h car=(0.87,-0.03,0.01) line=on tension=12.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 58.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=26.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-13.99) speed=0.0km/h car=(0.76,-0.03,0.00) line=on tension=12.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=56\\n\"", "tRel": 59.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=27.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-13.99) speed=0.0km/h car=(0.79,-0.03,0.00) line=on tension=12.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 60.487}
+{"kind": "console.log", "text": "\"[AutoTest] t=28.2 state=Running mode=Drive paused=False truck=(-1.00,0.00,-13.99) speed=0.0km/h car=(0.80,-0.03,0.00) line=on tension=12.0kN tools=2 stars=0 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 61.487}
+{"kind": "console.log", "text": "\"[Mission] WON L01_cliff_rescue stars=3 t=29.1s tools=2 damage=0.024\\n\"", "tRel": 62.403}
+{"kind": "console.log", "text": "\"[Platform] gameplayStop\\n\"", "tRel": 62.403}
+{"kind": "console.log", "text": "\"[Game] mission Won t=29.1s stars=3 fail=None tools=2 peakTension=12.0kN solution=anchor_pulley\\n\"", "tRel": 62.403}
+{"kind": "console.log", "text": "\"[AutoTest] t=29.1 state=Won mode=Drive paused=False truck=(-1.00,0.00,-13.99) speed=0.0km/h car=(0.81,-0.03,0.01) line=on tension=12.0kN tools=2 stars=3 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 62.504}
+{"kind": "console.log", "text": "\"[AutoTest] t=29.1 state=Won mode=Drive paused=False truck=(-1.00,0.00,-13.99) speed=0.0km/h car=(0.81,-0.03,0.01) line=on tension=12.0kN tools=2 stars=3 resets=1 resetMs=0.20 fps=59\\n\"", "tRel": 63.504}
+{"kind": "console.log", "text": "\"[Game] retry: line removed - Not enough cable (41 m needed)\\n\"", "tRel": 63.685}
+{"kind": "console.log", "text": "\"[Platform] gameplayStart #3 t=63.40\\n\"", "tRel": 63.685}
+{"kind": "console.log", "text": "\"[AutoTest] t=0.8 state=Running mode=Drive paused=False truck=(0.90,0.00,-16.00) speed=0.0km/h car=(20.48,-9.90,0.00) line=none tension=0.0kN tools=2 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 64.504}
+{"kind": "console.log", "text": "\"[AutoTest] t=1.8 state=Running mode=Drive paused=False truck=(0.90,0.00,-16.00) speed=0.0km/h car=(20.47,-9.90,0.00) line=none tension=0.0kN tools=2 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 65.583}
+{"kind": "console.log", "text": "\"[AutoTest] scripted solution 1 'direct_pull' applied=True\\n\"", "tRel": 65.596}
+{"kind": "console.log", "text": "\"[AutoTest] t=2.8 state=Running mode=Drive paused=False truck=(-2.50,0.00,3.50) speed=0.0km/h car=(20.47,-9.90,0.00) line=on tension=0.0kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 66.504}
+{"kind": "console.log", "text": "\"[AutoTest] t=3.8 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.1km/h car=(20.34,-9.87,0.00) line=on tension=8.9kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 67.503}
+{"kind": "console.log", "text": "\"[AutoTest] t=4.8 state=Running mode=Drive paused=False truck=(-2.50,0.00,3.50) speed=0.0km/h car=(18.64,-9.43,0.04) line=on tension=3.8kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 68.503}
+{"kind": "console.log", "text": "\"[AutoTest] t=5.8 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(17.16,-8.68,0.09) line=on tension=6.6kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 69.502}
+{"kind": "console.log", "text": "\"[AutoTest] t=6.8 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(16.08,-7.93,0.15) line=on tension=7.0kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 70.502}
+{"kind": "console.log", "text": "\"[AutoTest] t=7.8 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(15.00,-7.18,0.21) line=on tension=7.0kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 71.519}
+{"kind": "console.log", "text": "\"[AutoTest] t=8.8 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(13.94,-6.44,0.28) line=on tension=6.9kN tools=0 stars=0 resets=2 resetMs=0.30 fps=63\\n\"", "tRel": 72.518}
+{"kind": "console.log", "text": "\"[AutoTest] t=9.8 state=Running mode=Drive paused=False truck=(-2.50,-0.01,3.50) speed=0.0km/h car=(12.89,-5.70,0.35) line=on tension=7.0kN tools=0 stars=0 resets=2 resetMs=0.30 fps=63\\n\"", "tRel": 73.518}
+{"kind": "console.log", "text": "\"[AutoTest] t=10.8 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(11.83,-4.96,0.42) line=on tension=7.0kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 74.518}
+{"kind": "console.log", "text": "\"[AutoTest] t=11.8 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(10.77,-4.22,0.49) line=on tension=6.9kN tools=0 stars=0 resets=2 resetMs=0.30 fps=63\\n\"", "tRel": 75.52}
+{"kind": "console.log", "text": "\"[AutoTest] t=12.8 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(9.72,-3.48,0.56) line=on tension=7.1kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 76.519}
+{"kind": "console.log", "text": "\"[AutoTest] t=13.8 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(8.67,-2.75,0.62) line=on tension=7.2kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 77.518}
+{"kind": "console.log", "text": "\"[AutoTest] t=14.8 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(7.62,-2.03,0.68) line=on tension=7.4kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 78.52}
+{"kind": "console.log", "text": "\"[AutoTest] t=15.8 state=Running mode=Drive paused=False truck=(-2.49,-0.01,3.50) speed=0.0km/h car=(6.56,-1.32,0.74) line=on tension=7.1kN tools=0 stars=0 resets=2 resetMs=0.30 fps=63\\n\"", "tRel": 79.52}
+{"kind": "console.log", "text": "\"[AutoTest] t=16.8 state=Running mode=Drive paused=False truck=(-2.49,0.00,3.50) speed=0.0km/h car=(5.38,-0.66,0.80) line=on tension=5.6kN tools=0 stars=0 resets=2 resetMs=0.30 fps=63\\n\"", "tRel": 80.52}
+{"kind": "console.log", "text": "\"[AutoTest] t=17.8 state=Running mode=Drive paused=False truck=(-2.49,0.00,3.50) speed=0.0km/h car=(3.99,-0.21,0.86) line=on tension=3.6kN tools=0 stars=0 resets=2 resetMs=0.30 fps=63\\n\"", "tRel": 81.519}
+{"kind": "console.log", "text": "\"[AutoTest] t=18.8 state=Running mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(2.27,0.00,0.91) line=on tension=0.0kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 82.521}
+{"kind": "console.log", "text": "\"[AutoTest] t=19.8 state=Running mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.70,0.00,0.95) line=on tension=0.0kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 83.52}
+{"kind": "console.log", "text": "\"[AutoTest] t=20.8 state=Running mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.36,0.00,0.95) line=on tension=0.0kN tools=0 stars=0 resets=2 resetMs=0.30 fps=59\\n\"", "tRel": 84.52}
+{"kind": "console.log", "text": "\"[Mission] WON L01_cliff_rescue stars=3 t=21.3s tools=0 damage=0.023\\n\"", "tRel": 85.02}
+{"kind": "console.log", "text": "\"[Platform] gameplayStop\\n\"", "tRel": 85.02}
+{"kind": "console.log", "text": "\"[Game] mission Won t=21.3s stars=3 fail=None tools=0 peakTension=9.1kN solution=direct_pull\\n\"", "tRel": 85.02}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=59\\n\""}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=59\\n\""}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=63\\n\""}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=59\\n\""}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=59\\n\""}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=63\\n\""}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=59\\n\""}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=59\\n\""}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=59\\n\""}
+{"kind": "console.log", "text": "\"[AutoTest] t=21.3 state=Won mode=Drive paused=False truck=(-2.48,0.00,3.50) speed=0.0km/h car=(0.37,0.00,0.95) line=on tension=0.0kN tools=0 stars=3 resets=2 resetMs=0.30 fps=59\\n\""}
