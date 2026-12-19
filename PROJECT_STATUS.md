@@ -1,6 +1,6 @@
 # PROJECT_STATUS — Rescue Works
 
-- Updated UTC: 2026-12-19 08:13 UTC（本机 2026-12-19 00:13 PST）
+- Updated UTC: 2026-12-19 08:14 UTC（本机 2026-12-19 00:14 PST）
 - Engine / version / platform: Unity 6000.3.30f1 LTS（arm64 macOS）/ URP 17.3.0 / 目标平台 WebGL（IL2CPP、Brotli）；产品版本 0.1.0
 - Stable branch / SHA: `main` / `d08315a0324b1b2fb24ba0029031f7ff76282697`（基线标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`；其后 `main` 上只有记录状态用的提交）
 - Working branch / SHA: `work/t01-audit` / `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`（T01 内容提交，已推送并核对；其后只有一个把这一行写进状态文件的提交，最终 SHA 见 `git rev-parse work/t01-audit` 与任务回报）
@@ -18,8 +18,8 @@
 
 | 时间（UTC） | 分支 | 结果 | 核对方式 |
 |---|---|---|---|
-| 2026-12-19 07:3x | `main`（`d08315a`）、标签 `t00-baseline` | PASS | `gh api repos/Rapen-Z/rescue-works/commits/main --jq .sha` 与本地一致 |
-| 2026-12-19 08:55 | `work/t01-audit`（`436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/t01-audit --jq '.commit.sha'` 与本地一致 |
+| 2026-12-19 07:31 | `main`（`d08315a`）、标签 `t00-baseline` | PASS | `gh api repos/Rapen-Z/rescue-works/commits/main --jq .sha` 与本地一致 |
+| 2026-12-19 08:13 | `work/t01-audit`（`436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/t01-audit --jq '.commit.sha'` 与本地一致；其后推送的只改状态文件的提交同样核对一致，最终 SHA 见任务回报 |
 
 ## Task board
 
