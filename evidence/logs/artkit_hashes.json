@@ -1,0 +1,244 @@
+{
+ "kit": "RescueWorks_ArtKit_v0.1",
+ "files": [
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_cliff_chunk.glb",
+   "sha256": "a3b061dc8512d85e60935eeb97328749ac40fbdd1be0312b41c61710400236ed",
+   "bytes": 19200,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_cliff_scene_reference.glb",
+   "sha256": "f29c2cc45fdc454170c6a4bd1dcafed824598267bec392cbbfff46064a541ce6",
+   "bytes": 574884,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_ground_anchor.glb",
+   "sha256": "1597fac111b0e8228acbc8b67ce3c39842bf2e7d98a450fea28c223090d854fa",
+   "bytes": 27940,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_guardrail_4m.glb",
+   "sha256": "4b8a6d04db3640b8f7177641004e1156a204d15b55848f291a222ad725b33683",
+   "bytes": 15628,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_modular_ramp.glb",
+   "sha256": "4ce757ea58a3546f5fc1959a25215bc75ce196d832c239b030d80e3f85673aee",
+   "bytes": 30764,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_pine_01.glb",
+   "sha256": "eb13f451f4bed2c69da4de95c4a134e3e4fca9c5509c7f0b55cfe58e91d7053a",
+   "bytes": 6760,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_pine_02.glb",
+   "sha256": "23b593e87ae0105d20a900605f438fa350e055375a20e9917aec0312f56a3608",
+   "bytes": 6732,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_pulley.glb",
+   "sha256": "9080dce49479498b0608e80823695c6cac23a637b65839be5247de9bdde6644a",
+   "bytes": 17540,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_recovery_truck_01.glb",
+   "sha256": "ea2fdd2bec6bb872b4101b4a733aec174ae85e0c637e4f23ab1fda2f6578930a",
+   "bytes": 237732,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_road_barrier.glb",
+   "sha256": "486bcf4e56e7e6c829d9f55ce7a75d078c6256a1279ce6154269f22b897e4c57",
+   "bytes": 17120,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_road_segment_8m.glb",
+   "sha256": "fd004030a35b1d7e2219dd0dd52794666f5c2a01e60094fc90bc104deb6697e6",
+   "bytes": 7988,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_rock_01.glb",
+   "sha256": "07ff6a642d3eac6e558a6d604ea47a882ca11507ea4530d0aa728ad87ed7036f",
+   "bytes": 3288,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_rock_02.glb",
+   "sha256": "25956897cd860a6733a5dd40e496a501988c0c44519a7cfa58aa725645b810ba",
+   "bytes": 3288,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_rock_03.glb",
+   "sha256": "b7e0be15b46c82ce477205308c4ad44ae6d5cb6edce5d49270590263f82dd1a8",
+   "bytes": 3288,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_stranded_car_01.glb",
+   "sha256": "1bf4c2d204ade239624dffd8aa5e334475403edfd87bef471927e4a03a6b6e55",
+   "bytes": 93096,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_supply_crate.glb",
+   "sha256": "e06ddd79e61d335bda6310922dfe25c88d28b733cd063e7799cad8de63836fba",
+   "bytes": 43028,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_tow_hook.glb",
+   "sha256": "0a6386bd3fed1b13eb614c8db554a8a9941b6a2953ef713f3949eaa58f77c143",
+   "bytes": 14156,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_traction_plate.glb",
+   "sha256": "bb815a8216fce0b063d04301f2435fb1c06bea41888c04af26413a8e38f9481a",
+   "bytes": 143348,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/models",
+   "file": "rw_warning_cone.glb",
+   "sha256": "04e7afb8dbb8fa571127b4f5d75d4e756ed813d8977344d51e67c21297379be0",
+   "bytes": 10504,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "button_primary.png",
+   "sha256": "1160bd8f338a5df59894162bb640b31e26b8b07f3e558f9ae144aea36ee5d55d",
+   "bytes": 2950,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "button_secondary.png",
+   "sha256": "2f88e39e34e8075fb569f0aca0c6237596129ffb2b97883b3199c5af6cd639c5",
+   "bytes": 3002,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_anchor.png",
+   "sha256": "0fbe310ef245241829d0164b1eda1d5f1e22a450d731408f6d4ee13cba501d1d",
+   "bytes": 7234,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_camera.png",
+   "sha256": "0af3aaabd217665f63b0688846199ebf4bfb5d83af3b281afb447fae76c1280d",
+   "bytes": 4125,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_check.png",
+   "sha256": "3b96b3034d9b944149b332acd76feeae82eabd2d37988cb27244f7c87daae931",
+   "bytes": 3023,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_coin.png",
+   "sha256": "fcc7eec3af3713f14f6f5b76f66c1ac0926f8bad814ff798eee27e56900926b4",
+   "bytes": 12139,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_pause.png",
+   "sha256": "e6f1f212aa35dd2b5a621a56de55667bb7a4f858831f600b649aa375a92e3924",
+   "bytes": 1058,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_play.png",
+   "sha256": "be9a21e75142c8e548611bd83e66259c1d273088ef1b3ced893330ad32ee5cf3",
+   "bytes": 1928,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_retry.png",
+   "sha256": "ffc9ee38d5bdde44afbdaf6a150df938b110dea449646a138d50e4a571284ea6",
+   "bytes": 6088,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_star.png",
+   "sha256": "8ad21b833f8a95734ba1fdf97fc56672ab60b141037eb24cb6b939061ef5b765",
+   "bytes": 5236,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_steer.png",
+   "sha256": "00bf0648c1f7df3199aacc75e930d7b74d1df82f9ae4113f2d9936aca92d8891",
+   "bytes": 9493,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_warning.png",
+   "sha256": "d059a86d0c1e74aba15673bba20e097be2ef8dc900cb34f4a0050adb3996e0c5",
+   "bytes": 3401,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "icon_winch.png",
+   "sha256": "ac8bae32975390172870f9c731669233ec6a38f68a18987bbf57444d509883f4",
+   "bytes": 5554,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/ui",
+   "file": "panel_nineslice.png",
+   "sha256": "3832402aa2fa6c477a1aef04675d3948271161a3a9ccdd38d9b3949b53cf352a",
+   "bytes": 3105,
+   "state": "copied"
+  },
+  {
+   "source": "artkit_v0.1/assets_manifest.json",
+   "file": "kit_assets_manifest.json",
+   "sha256": "d1c0bec20fc7a313108c650a285f90983064e77a79eab86edff16626de2aab77",
+   "bytes": 19261,
+   "state": "copied"
+  }
+ ],
+ "physics_shapes_sha256": "774be2b72e19a52157c33f343c78620cbe5d93f7330a67f772c052fd861c1745"
+}

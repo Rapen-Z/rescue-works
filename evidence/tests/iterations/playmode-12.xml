@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="16" result="Skipped:Ignored" total="16" passed="15" failed="0" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-19 03:39:33Z" end-time="2026-12-19 03:39:43Z" duration="9.1390457">
+  <test-suite type="TestSuite" id="1024" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="16" result="Skipped" label="Ignored" start-time="2026-12-19 03:39:33Z" end-time="2026-12-19 03:39:43Z" duration="9.139046" total="16" passed="15" failed="0" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <reason>
+      <message><![CDATA[One or more child tests were ignored]]></message>
+    </reason>
+    <test-suite type="Assembly" id="1019" name="RescueWorks.Tests.PlayMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.PlayMode.dll" runstate="Runnable" testcasecount="16" result="Skipped" label="Ignored" start-time="2026-12-19 03:39:33Z" end-time="2026-12-19 03:39:43Z" duration="9.136651" total="16" passed="15" failed="0" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="11540" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <reason>
+        <message><![CDATA[One or more child tests were ignored]]></message>
+      </reason>
+      <test-suite type="TestSuite" id="1020" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="16" result="Skipped" label="Ignored" start-time="2026-12-19 03:39:33Z" end-time="2026-12-19 03:39:43Z" duration="9.136445" total="16" passed="15" failed="0" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-suite type="TestSuite" id="1021" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="16" result="Skipped" label="Ignored" start-time="2026-12-19 03:39:33Z" end-time="2026-12-19 03:39:43Z" duration="9.136335" total="16" passed="15" failed="0" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <reason>
+            <message><![CDATA[One or more child tests were ignored]]></message>
+          </reason>
+          <test-suite type="TestFixture" id="1001" name="GameplayTests" fullname="RescueWorks.Tests.GameplayTests" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" testcasecount="11" result="Skipped" label="Ignored" start-time="2026-12-19 03:39:33Z" end-time="2026-12-19 03:39:37Z" duration="4.066231" total="11" passed="10" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="1007" name="Cable_RidesOverObstaclesAndPullsAlongTheBentPath" fullname="RescueWorks.Tests.GameplayTests.Cable_RidesOverObstaclesAndPullsAlongTheBentPath" methodname="Cable_RidesOverObstaclesAndPullsAlongTheBentPath" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="41926953" result="Passed" start-time="2026-12-19 03:39:33Z" end-time="2026-12-19 03:39:33Z" duration="0.077651" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] rope over block: straight=13.58 path=14.25 contacts=2 T=24.0kN forceOnTruck=(-1, 8036, -22615) truckMoved=(0.00, 0.03, 0.00)
+]]></output>
+            </test-case>
+            <test-case id="1010" name="Game_BootsInRealtimeAndRunsStable" fullname="RescueWorks.Tests.GameplayTests.Game_BootsInRealtimeAndRunsStable" methodname="Game_BootsInRealtimeAndRunsStable" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="777036320" result="Passed" start-time="2026-12-19 03:39:33Z" end-time="2026-12-19 03:39:37Z" duration="3.115609" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=0.77
+[Game] Level L01_cliff_rescue ready in 81 ms  tris(terrain)=18880
+[Test] realtime boot: loadMs=81 truck=(0.90, 0.00, -16.00) yaw=0 pitch=0 car=(20.50, -9.90, 0.00) yaw=90 pitch=0 timeScale=1
+]]></output>
+            </test-case>
+            <test-case id="1003" name="L01_LazyPullFromSpawn_DoesNotComplete" fullname="RescueWorks.Tests.GameplayTests.L01_LazyPullFromSpawn_DoesNotComplete" methodname="L01_LazyPullFromSpawn_DoesNotComplete" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="665900890" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.225206" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=3.84
+[Game] Level L01_cliff_rescue ready in 44 ms  tris(terrain)=18880
+[Test] lazy pull trace
+    t=0.0s T=0.0kN spool=28.39 path=27.83 contacts=1 car=(20.50, -9.90, 0.00) yaw=90 pitch=0
+    t=5.0s T=6.1kN spool=20.92 path=21.03 contacts=2 car=(15.79, -7.55, -3.46) yaw=45 pitch=27
+    t=10.0s T=4.0kN spool=12.84 path=12.96 contacts=1 car=(10.95, -4.99, -9.75) yaw=40 pitch=19
+    t=15.0s T=8.0kN spool=6.04 path=6.13 contacts=1 car=(6.78, -2.11, -15.04) yaw=42 pitch=40
+    t=20.0s T=12.0kN spool=2.43 path=2.80 contacts=0 car=(5.00, -0.53, -17.10) yaw=80 pitch=27
+    t=25.0s T=12.0kN spool=1.50 path=2.68 contacts=0 car=(4.94, -0.47, -17.38) yaw=90 pitch=26
+    t=30.0s T=12.0kN spool=1.50 path=2.66 contacts=0 car=(4.94, -0.46, -17.39) yaw=90 pitch=26
+    t=35.0s T=12.0kN spool=1.50 path=2.64 contacts=0 car=(4.94, -0.46, -17.39) yaw=90 pitch=26
+    t=40.0s T=12.0kN spool=1.50 path=2.62 contacts=0 car=(4.94, -0.46, -17.39) yaw=90 pitch=26
+    t=45.0s T=12.0kN spool=1.50 path=2.60 contacts=0 car=(4.94, -0.46, -17.39) yaw=90 pitch=26
+    t=50.0s T=12.0kN spool=1.50 path=2.58 contacts=0 car=(4.94, -0.46, -17.39) yaw=90 pitch=26
+    t=55.0s T=12.0kN spool=1.50 path=2.56 contacts=0 car=(4.94, -0.46, -17.39) yaw=90 pitch=26
+
+[Test] lazy pull: state=Running after 60.0s car=(4.94, -0.46, -17.39) yaw=90 pitch=26 peak=12.0kN truck=(0.99, -0.01, -15.98) yaw=-2 pitch=0
+]]></output>
+            </test-case>
+            <test-case id="1002" name="L01_ReferenceSolutions_CompleteTheRescue" fullname="RescueWorks.Tests.GameplayTests.L01_ReferenceSolutions_CompleteTheRescue" methodname="L01_ReferenceSolutions_CompleteTheRescue" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="346628802" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.191342" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=4.07
+[Game] Level L01_cliff_rescue ready in 43 ms  tris(terrain)=18880
+[Test] direct_pull rig: winch@(-2.50, 1.30, 1.06)[Truck] target:rear@(18.51, -9.31, 0.00)[Car] | path=23.94 spool=24.52 contacts=7 limit=12000N
+[Mission] WON L01_cliff_rescue stars=3 t=19.5s tools=0 damage=0.023
+[Platform] gameplayStop
+[Game] mission Won t=19.5s stars=3 fail=None tools=0 peakTension=12.0kN solution=direct_pull
+[Test] direct_pull trace
+    t=0.0s reel=1 T=0.0kN spool=24.48 path=23.94 contacts=7 car=(20.50, -9.90, 0.00) yaw=90 pitch=0 v=0.00 inZone=0 | carWheels 2.5kN/0rpm/0 2.5kN/0rpm/0 2.3kN/0rpm/0 2.3kN/0rpm/0  truck=(-2.50, 0.00, 3.50) yaw=0 pitch=0
+    t=0.5s reel=1 T=11.4kN spool=23.68 path=23.78 contacts=5 car=(20.34, -9.87, 0.00) yaw=90 pitch=3 v=1.10 inZone=0 | carWheels 3.2kN/-29rpm/0 3.2kN/-29rpm/0 -0.5kN/-28rpm/0 -0.5kN/-26rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=1.0s reel=1 T=3.0kN spool=22.84 path=22.96 contacts=7 car=(19.51, -9.70, 0.02) yaw=91 pitch=10 v=1.40 inZone=0 | carWheels 2.3kN/-47rpm/0 2.6kN/-46rpm/0 1.9kN/-53rpm/0 1.6kN/-53rpm/0  truck=(-2.50, 0.00, 3.50) yaw=0 pitch=0
+    t=1.5s reel=1 T=3.8kN spool=21.93 path=22.05 contacts=4 car=(18.61, -9.43, 0.04) yaw=91 pitch=24 v=1.63 inZone=0 | carWheels 2.5kN/-58rpm/0 2.9kN/-58rpm/0 1.8kN/-56rpm/0 1.4kN/-56rpm/0  truck=(-2.50, 0.00, 3.50) yaw=0 pitch=0
+    t=2.0s reel=1 T=6.1kN spool=21.08 path=21.20 contacts=6 car=(17.73, -9.08, 0.06) yaw=92 pitch=35 v=1.50 inZone=0 | carWheels 2.3kN/-40rpm/0 2.3kN/-40rpm/0 2.0kN/-41rpm/0 2.0kN/-40rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=2.5s reel=1 T=6.6kN spool=20.38 path=20.49 contacts=5 car=(17.15, -8.67, 0.09) yaw=92 pitch=35 v=1.37 inZone=0 | carWheels 2.2kN/-38rpm/0 2.3kN/-38rpm/0 1.9kN/-38rpm/0 1.9kN/-38rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=3.0s reel=1 T=6.9kN spool=19.71 path=19.82 contacts=4 car=(16.60, -8.29, 0.12) yaw=92 pitch=35 v=1.31 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-36rpm/0 1.9kN/-36rpm/0 1.9kN/-36rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=3.5s reel=1 T=6.9kN spool=19.06 path=19.17 contacts=6 car=(16.07, -7.92, 0.15) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 1.9kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=4.0s reel=1 T=7.0kN spool=18.42 path=18.52 contacts=6 car=(15.54, -7.55, 0.18) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 1.9kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=4.5s reel=1 T=7.0kN spool=17.77 path=17.88 contacts=6 car=(15.01, -7.18, 0.21) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 1.9kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=5.0s reel=1 T=7.5kN spool=17.12 path=17.23 contacts=5 car=(14.48, -6.81, 0.25) yaw=93 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 1.9kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=5.5s reel=1 T=6.9kN spool=16.48 path=16.58 contacts=5 car=(13.95, -6.44, 0.28) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 2.0kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=6.0s reel=1 T=6.9kN spool=15.83 path=15.94 contacts=5 car=(13.42, -6.07, 0.32) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.2kN/-35rpm/0 2.0kN/-35rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=6.5s reel=1 T=7.0kN spool=15.19 path=15.29 contacts=5 car=(12.89, -5.70, 0.35) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.2kN/-35rpm/0 2.0kN/-35rpm/0 2.1kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=7.0s reel=1 T=8.0kN spool=14.54 path=14.65 contacts=3 car=(12.37, -5.33, 0.38) yaw=93 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-35rpm/0 2.1kN/-35rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=7.5s reel=1 T=7.0kN spool=13.90 path=14.01 contacts=3 car=(11.84, -4.96, 0.42) yaw=93 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=8.0s reel=1 T=7.0kN spool=13.26 path=13.37 contacts=2 car=(11.31, -4.59, 0.45) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.2kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=8.5s reel=1 T=6.9kN spool=12.64 path=12.75 contacts=3 car=(10.80, -4.24, 0.49) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.2kN/-36rpm/0 2.2kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=9.0s reel=1 T=7.0kN spool=12.00 path=12.11 contacts=3 car=(10.27, -3.87, 0.52) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.2kN/-36rpm/0 2.3kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=9.5s reel=1 T=7.0kN spool=11.36 path=11.47 contacts=3 car=(9.75, -3.50, 0.55) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.1kN/-36rpm/0 2.3kN/-36rpm/0 2.4kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=10.0s reel=1 T=7.1kN spool=10.73 path=10.83 contacts=3 car=(9.22, -3.14, 0.59) yaw=93 pitch=34 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.1kN/-36rpm/0 2.5kN/-36rpm/0 2.5kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=10.5s reel=1 T=7.2kN spool=10.10 path=10.21 contacts=3 car=(8.69, -2.77, 0.62) yaw=93 pitch=34 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.0kN/-36rpm/0 2.7kN/-36rpm/0 2.7kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=11.0s reel=1 T=7.3kN spool=9.49 path=9.59 contacts=1 car=(8.17, -2.41, 0.65) yaw=93 pitch=34 v=1.28 inZone=0 | carWheels 1.9kN/-36rpm/0 2.0kN/-36rpm/0 2.9kN/-36rpm/0 2.9kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=11.5s reel=1 T=7.4kN spool=8.88 path=8.98 contacts=1 car=(7.65, -2.05, 0.68) yaw=93 pitch=34 v=1.28 inZone=0 | carWheels 1.9kN/-36rpm/0 1.9kN/-36rpm/0 3.1kN/-36rpm/0 3.2kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=12.0s reel=1 T=7.5kN spool=8.29 path=8.39 contacts=0 car=(7.12, -1.69, 0.71) yaw=93 pitch=33 v=1.28 inZone=0 | carWheels 1.9kN/-36rpm/0 1.9kN/-36rpm/0 3.3kN/-36rpm/0 3.4kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=12.5s reel=1 T=7.1kN spool=7.68 path=7.78 contacts=0 car=(6.59, -1.34, 0.74) yaw=93 pitch=32 v=1.35 inZone=0 | carWheels 2.0kN/-37rpm/0 1.9kN/-37rpm/0 3.2kN/-37rpm/0 3.3kN/-37rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=13.0s reel=1 T=7.0kN spool=7.04 path=7.15 contacts=0 car=(6.03, -0.99, 0.77) yaw=93 pitch=31 v=1.37 inZone=0 | carWheels 2.0kN/-38rpm/0 1.9kN/-38rpm/0 3.2kN/-37rpm/0 3.4kN/-38rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=13.5s reel=1 T=5.7kN spool=6.31 path=6.43 contacts=0 car=(5.42, -0.68, 0.80) yaw=92 pitch=27 v=1.53 inZone=0 | carWheels 2.4kN/-40rpm/0 2.1kN/-40rpm/0 2.8kN/-39rpm/0 3.2kN/-39rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=14.0s reel=1 T=3.7kN spool=5.50 path=5.63 contacts=0 car=(4.76, -0.41, 0.83) yaw=92 pitch=20 v=1.67 inZone=0 | carWheels 2.6kN/-40rpm/0 2.0kN/-41rpm/0 2.2kN/-40rpm/0 2.7kN/-41rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=14.5s reel=1 T=3.6kN spool=4.60 path=4.72 contacts=0 car=(4.03, -0.22, 0.86) yaw=92 pitch=11 v=1.82 inZone=0 | carWheels 2.8kN/-46rpm/0 2.4kN/-46rpm/0 2.2kN/-42rpm/0 2.7kN/-42rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=15.0s reel=1 T=2.5kN spool=3.66 path=3.79 contacts=0 car=(3.18, -0.06, 0.88) yaw=91 pitch=3 v=2.00 inZone=0 | carWheels 2.8kN/-51rpm/0 2.5kN/-51rpm/0 2.1kN/-48rpm/0 2.4kN/-48rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=15.5s reel=0 T=0.0kN spool=3.43 path=2.89 contacts=0 car=(2.28, 0.00, 0.91) yaw=91 pitch=0 v=1.78 inZone=1 | carWheels 2.6kN/-49rpm/0 2.6kN/-49rpm/0 2.3kN/-49rpm/0 2.4kN/-49rpm/0  truck=(-2.48, 0.00, 3.50) yaw=0 pitch=0
+    t=16.0s reel=0 T=0.0kN spool=3.43 path=2.07 contacts=0 car=(1.43, 0.00, 0.93) yaw=91 pitch=0 v=1.64 inZone=1 | carWheels 2.5kN/-45rpm/0 2.5kN/-45rpm/0 2.3kN/-45rpm/0 2.3kN/-45rpm/0  truck=(-2.48, 0.00, 3.50) yaw=0 pitch=0
+    t=16.5s reel=0 T=0.0kN spool=3.43 path=1.35 contacts=0 car=(0.64, 0.00, 0.95) yaw=91 pitch=0 v=1.52 inZone=1 | carWheels 2.5kN/-41rpm/0 2.5kN/-41rpm/0 2.3kN/-41rpm/0 2.3kN/-41rpm/0  truck=(-2.48, 0.00, 3.50) yaw=0 pitch=0
+    t=17.0s reel=0 T=0.0kN spool=3.43 path=1.08 contacts=0 car=(0.33, 0.00, 0.95) yaw=92 pitch=0 v=0.06 inZone=1 | carWheels 2.5kN/2rpm/0 2.5kN/2rpm/0 2.4kN/2rpm/0 2.4kN/2rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=17.5s reel=0 T=0.0kN spool=3.43 path=1.10 contacts=0 car=(0.36, 0.00, 0.95) yaw=92 pitch=0 v=0.06 inZone=1 | carWheels 2.5kN/2rpm/0 2.5kN/2rpm/0 2.3kN/2rpm/0 2.3kN/2rpm/0  truck=(-2.48, 0.00, 3.50) yaw=0 pitch=0
+
+[Test] direct_pull: state=Won after 18.0s stars=3 peakTensionKN=12.0 damageCar=0.023 damageTruck=0.000 toolsUsed=0
+    car=(0.37, 0.00, 0.95) yaw=92 pitch=0
+    truck=(-2.48, 0.00, 3.50) yaw=0 pitch=0 truckMoved=0.02m inZone=True fail=None
+    t=0.0s reel=1 T=0.0kN spool=24.48 path=23.94 contacts=7 car=(20.50, -9.90, 0.00) yaw=90 pitch=0 v=0.00 inZone=0 | carWheels 2.5kN/0rpm/0 2.5kN/0rpm/0 2.3kN/0rpm/0 2.3kN/0rpm/0  truck=(-2.50, 0.00, 3.50) yaw=0 pitch=0
+    t=0.5s reel=1 T=11.4kN spool=23.68 path=23.78 contacts=5 car=(20.34, -9.87, 0.00) yaw=90 pitch=3 v=1.10 inZone=0 | carWheels 3.2kN/-29rpm/0 3.2kN/-29rpm/0 -0.5kN/-28rpm/0 -0.5kN/-26rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=1.0s reel=1 T=3.0kN spool=22.84 path=22.96 contacts=7 car=(19.51, -9.70, 0.02) yaw=91 pitch=10 v=1.40 inZone=0 | carWheels 2.3kN/-47rpm/0 2.6kN/-46rpm/0 1.9kN/-53rpm/0 1.6kN/-53rpm/0  truck=(-2.50, 0.00, 3.50) yaw=0 pitch=0
+    t=1.5s reel=1 T=3.8kN spool=21.93 path=22.05 contacts=4 car=(18.61, -9.43, 0.04) yaw=91 pitch=24 v=1.63 inZone=0 | carWheels 2.5kN/-58rpm/0 2.9kN/-58rpm/0 1.8kN/-56rpm/0 1.4kN/-56rpm/0  truck=(-2.50, 0.00, 3.50) yaw=0 pitch=0
+    t=2.0s reel=1 T=6.1kN spool=21.08 path=21.20 contacts=6 car=(17.73, -9.08, 0.06) yaw=92 pitch=35 v=1.50 inZone=0 | carWheels 2.3kN/-40rpm/0 2.3kN/-40rpm/0 2.0kN/-41rpm/0 2.0kN/-40rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=2.5s reel=1 T=6.6kN spool=20.38 path=20.49 contacts=5 car=(17.15, -8.67, 0.09) yaw=92 pitch=35 v=1.37 inZone=0 | carWheels 2.2kN/-38rpm/0 2.3kN/-38rpm/0 1.9kN/-38rpm/0 1.9kN/-38rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=3.0s reel=1 T=6.9kN spool=19.71 path=19.82 contacts=4 car=(16.60, -8.29, 0.12) yaw=92 pitch=35 v=1.31 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-36rpm/0 1.9kN/-36rpm/0 1.9kN/-36rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=3.5s reel=1 T=6.9kN spool=19.06 path=19.17 contacts=6 car=(16.07, -7.92, 0.15) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 1.9kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=4.0s reel=1 T=7.0kN spool=18.42 path=18.52 contacts=6 car=(15.54, -7.55, 0.18) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 1.9kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=4.5s reel=1 T=7.0kN spool=17.77 path=17.88 contacts=6 car=(15.01, -7.18, 0.21) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 1.9kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=5.0s reel=1 T=7.5kN spool=17.12 path=17.23 contacts=5 car=(14.48, -6.81, 0.25) yaw=93 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 1.9kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=5.5s reel=1 T=6.9kN spool=16.48 path=16.58 contacts=5 car=(13.95, -6.44, 0.28) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.2kN/-35rpm/0 2.0kN/-36rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=6.0s reel=1 T=6.9kN spool=15.83 path=15.94 contacts=5 car=(13.42, -6.07, 0.32) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.2kN/-35rpm/0 2.0kN/-35rpm/0 2.0kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=6.5s reel=1 T=7.0kN spool=15.19 path=15.29 contacts=5 car=(12.89, -5.70, 0.35) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.2kN/-35rpm/0 2.0kN/-35rpm/0 2.1kN/-35rpm/0  truck=(-2.50, -0.01, 3.50) yaw=0 pitch=0
+    t=7.0s reel=1 T=8.0kN spool=14.54 path=14.65 contacts=3 car=(12.37, -5.33, 0.38) yaw=93 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-35rpm/0 2.1kN/-35rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=7.5s reel=1 T=7.0kN spool=13.90 path=14.01 contacts=3 car=(11.84, -4.96, 0.42) yaw=93 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=8.0s reel=1 T=7.0kN spool=13.26 path=13.37 contacts=2 car=(11.31, -4.59, 0.45) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.2kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=8.5s reel=1 T=6.9kN spool=12.64 path=12.75 contacts=3 car=(10.80, -4.24, 0.49) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.2kN/-36rpm/0 2.2kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=9.0s reel=1 T=7.0kN spool=12.00 path=12.11 contacts=3 car=(10.27, -3.87, 0.52) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.2kN/-36rpm/0 2.3kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=9.5s reel=1 T=7.0kN spool=11.36 path=11.47 contacts=3 car=(9.75, -3.50, 0.55) yaw=93 pitch=35 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.1kN/-36rpm/0 2.3kN/-36rpm/0 2.4kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=10.0s reel=1 T=7.1kN spool=10.73 path=10.83 contacts=3 car=(9.22, -3.14, 0.59) yaw=93 pitch=34 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.1kN/-36rpm/0 2.5kN/-36rpm/0 2.5kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=10.5s reel=1 T=7.2kN spool=10.10 path=10.21 contacts=3 car=(8.69, -2.77, 0.62) yaw=93 pitch=34 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.0kN/-36rpm/0 2.7kN/-36rpm/0 2.7kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=11.0s reel=1 T=7.3kN spool=9.49 path=9.59 contacts=1 car=(8.17, -2.41, 0.65) yaw=93 pitch=34 v=1.28 inZone=0 | carWheels 1.9kN/-36rpm/0 2.0kN/-36rpm/0 2.9kN/-36rpm/0 2.9kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=11.5s reel=1 T=7.4kN spool=8.88 path=8.98 contacts=1 car=(7.65, -2.05, 0.68) yaw=93 pitch=34 v=1.28 inZone=0 | carWheels 1.9kN/-36rpm/0 1.9kN/-36rpm/0 3.1kN/-36rpm/0 3.2kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=12.0s reel=1 T=7.5kN spool=8.29 path=8.39 contacts=0 car=(7.12, -1.69, 0.71) yaw=93 pitch=33 v=1.28 inZone=0 | carWheels 1.9kN/-36rpm/0 1.9kN/-36rpm/0 3.3kN/-36rpm/0 3.4kN/-36rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=12.5s reel=1 T=7.1kN spool=7.68 path=7.78 contacts=0 car=(6.59, -1.34, 0.74) yaw=93 pitch=32 v=1.35 inZone=0 | carWheels 2.0kN/-37rpm/0 1.9kN/-37rpm/0 3.2kN/-37rpm/0 3.3kN/-37rpm/0  truck=(-2.49, -0.01, 3.50) yaw=0 pitch=0
+    t=13.0s reel=1 T=7.0kN spool=7.04 path=7.15 contacts=0 car=(6.03, -0.99, 0.77) yaw=93 pitch=31 v=1.37 inZone=0 | carWheels 2.0kN/-38rpm/0 1.9kN/-38rpm/0 3.2kN/-37rpm/0 3.4kN/-38rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=13.5s reel=1 T=5.7kN spool=6.31 path=6.43 contacts=0 car=(5.42, -0.68, 0.80) yaw=92 pitch=27 v=1.53 inZone=0 | carWheels 2.4kN/-40rpm/0 2.1kN/-40rpm/0 2.8kN/-39rpm/0 3.2kN/-39rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=14.0s reel=1 T=3.7kN spool=5.50 path=5.63 contacts=0 car=(4.76, -0.41, 0.83) yaw=92 pitch=20 v=1.67 inZone=0 | carWheels 2.6kN/-40rpm/0 2.0kN/-41rpm/0 2.2kN/-40rpm/0 2.7kN/-41rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=14.5s reel=1 T=3.6kN spool=4.60 path=4.72 contacts=0 car=(4.03, -0.22, 0.86) yaw=92 pitch=11 v=1.82 inZone=0 | carWheels 2.8kN/-46rpm/0 2.4kN/-46rpm/0 2.2kN/-42rpm/0 2.7kN/-42rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=15.0s reel=1 T=2.5kN spool=3.66 path=3.79 contacts=0 car=(3.18, -0.06, 0.88) yaw=91 pitch=3 v=2.00 inZone=0 | carWheels 2.8kN/-51rpm/0 2.5kN/-51rpm/0 2.1kN/-48rpm/0 2.4kN/-48rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=15.5s reel=0 T=0.0kN spool=3.43 path=2.89 contacts=0 car=(2.28, 0.00, 0.91) yaw=91 pitch=0 v=1.78 inZone=1 | carWheels 2.6kN/-49rpm/0 2.6kN/-49rpm/0 2.3kN/-49rpm/0 2.4kN/-49rpm/0  truck=(-2.48, 0.00, 3.50) yaw=0 pitch=0
+    t=16.0s reel=0 T=0.0kN spool=3.43 path=2.07 contacts=0 car=(1.43, 0.00, 0.93) yaw=91 pitch=0 v=1.64 inZone=1 | carWheels 2.5kN/-45rpm/0 2.5kN/-45rpm/0 2.3kN/-45rpm/0 2.3kN/-45rpm/0  truck=(-2.48, 0.00, 3.50) yaw=0 pitch=0
+    t=16.5s reel=0 T=0.0kN spool=3.43 path=1.35 contacts=0 car=(0.64, 0.00, 0.95) yaw=91 pitch=0 v=1.52 inZone=1 | carWheels 2.5kN/-41rpm/0 2.5kN/-41rpm/0 2.3kN/-41rpm/0 2.3kN/-41rpm/0  truck=(-2.48, 0.00, 3.50) yaw=0 pitch=0
+    t=17.0s reel=0 T=0.0kN spool=3.43 path=1.08 contacts=0 car=(0.33, 0.00, 0.95) yaw=92 pitch=0 v=0.06 inZone=1 | carWheels 2.5kN/2rpm/0 2.5kN/2rpm/0 2.4kN/2rpm/0 2.4kN/2rpm/0  truck=(-2.49, 0.00, 3.50) yaw=0 pitch=0
+    t=17.5s reel=0 T=0.0kN spool=3.43 path=1.10 contacts=0 car=(0.36, 0.00, 0.95) yaw=92 pitch=0 v=0.06 inZone=1 | carWheels 2.5kN/2rpm/0 2.5kN/2rpm/0 2.3kN/2rpm/0 2.3kN/2rpm/0  truck=(-2.48, 0.00, 3.50) yaw=0 pitch=0
+
+[Platform] gameplayStart #2 t=4.13
+[Test] anchor_pulley rig: winch@(-1.00, 1.30, -16.44)[Truck] pulley0:sheave@(-1.20, 0.37, 0.00)[static] target:rear@(18.51, -9.31, 0.00)[Car] | path=38.97 spool=39.54 contacts=8 limit=12000N
+[Mission] WON L01_cliff_rescue stars=3 t=20.9s tools=2 damage=0.024
+[Platform] gameplayStop
+[Game] mission Won t=20.9s stars=3 fail=None tools=2 peakTension=12.0kN solution=anchor_pulley
+[Test] anchor_pulley trace
+    t=0.0s reel=1 T=0.0kN spool=39.50 path=38.97 contacts=8 car=(20.50, -9.90, 0.00) yaw=90 pitch=0 v=0.00 inZone=0 | carWheels 2.5kN/0rpm/0 2.5kN/0rpm/0 2.3kN/0rpm/0 2.3kN/0rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=0
+    t=0.5s reel=1 T=10.7kN spool=38.71 path=38.81 contacts=6 car=(20.34, -9.87, 0.00) yaw=90 pitch=3 v=1.09 inZone=0 | carWheels 3.2kN/-25rpm/0 3.2kN/-29rpm/0 -0.4kN/-26rpm/0 -0.4kN/-26rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=1.0s reel=1 T=2.2kN spool=37.86 path=37.98 contacts=8 car=(19.50, -9.70, 0.00) yaw=90 pitch=10 v=1.41 inZone=0 | carWheels 2.5kN/-47rpm/0 2.5kN/-47rpm/0 1.7kN/-54rpm/0 1.7kN/-54rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=0
+    t=1.5s reel=1 T=3.9kN spool=36.95 path=37.08 contacts=6 car=(18.60, -9.42, 0.00) yaw=90 pitch=25 v=1.63 inZone=0 | carWheels 2.7kN/-58rpm/0 2.7kN/-58rpm/0 1.6kN/-56rpm/0 1.6kN/-56rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=0
+    t=2.0s reel=1 T=6.0kN spool=36.11 path=36.22 contacts=6 car=(17.72, -9.07, 0.00) yaw=90 pitch=35 v=1.51 inZone=0 | carWheels 2.3kN/-40rpm/0 2.3kN/-40rpm/0 2.0kN/-40rpm/0 2.0kN/-40rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=2.5s reel=1 T=6.6kN spool=35.40 path=35.51 contacts=5 car=(17.14, -8.67, 0.00) yaw=90 pitch=35 v=1.37 inZone=0 | carWheels 2.2kN/-38rpm/0 2.2kN/-38rpm/0 1.9kN/-38rpm/0 1.9kN/-38rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=3.0s reel=1 T=7.0kN spool=34.74 path=34.84 contacts=6 car=(16.59, -8.28, 0.00) yaw=90 pitch=35 v=1.31 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 1.9kN/-36rpm/0 1.9kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=3.5s reel=1 T=7.0kN spool=34.09 path=34.19 contacts=6 car=(16.05, -7.91, 0.00) yaw=90 pitch=35 v=1.30 inZone=0 | carWheels 2.2kN/-36rpm/0 2.1kN/-36rpm/0 1.9kN/-36rpm/0 1.9kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=4.0s reel=1 T=7.0kN spool=33.44 path=33.55 contacts=6 car=(15.52, -7.54, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 1.9kN/-35rpm/0 1.9kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=4.5s reel=1 T=7.0kN spool=32.79 path=32.90 contacts=6 car=(14.99, -7.17, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-35rpm/0 2.0kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=5.0s reel=1 T=7.0kN spool=32.15 path=32.26 contacts=5 car=(14.46, -6.80, 0.00) yaw=90 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.0kN/-36rpm/0 2.0kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=5.5s reel=1 T=6.9kN spool=31.50 path=31.61 contacts=5 car=(13.93, -6.43, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-36rpm/0 2.0kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=6.0s reel=1 T=7.0kN spool=30.86 path=30.97 contacts=5 car=(13.41, -6.06, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-35rpm/0 2.0kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=6.5s reel=1 T=7.0kN spool=30.22 path=30.32 contacts=5 car=(12.88, -5.69, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-35rpm/0 2.0kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=7.0s reel=1 T=7.2kN spool=29.58 path=29.68 contacts=4 car=(12.35, -5.32, 0.00) yaw=90 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=7.5s reel=1 T=6.9kN spool=28.93 path=29.04 contacts=4 car=(11.82, -4.95, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=8.0s reel=1 T=6.9kN spool=28.29 path=28.40 contacts=4 car=(11.29, -4.58, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.2kN/-36rpm/0 2.2kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=8.5s reel=1 T=7.0kN spool=27.67 path=27.78 contacts=4 car=(10.78, -4.23, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.2kN/-35rpm/0 2.2kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=9.0s reel=1 T=7.0kN spool=27.03 path=27.14 contacts=4 car=(10.25, -3.86, 0.00) yaw=90 pitch=35 v=1.28 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.3kN/-35rpm/0 2.3kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=9.5s reel=1 T=7.2kN spool=26.40 path=26.50 contacts=4 car=(9.72, -3.49, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.4kN/-36rpm/0 2.4kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=10.0s reel=1 T=7.2kN spool=25.77 path=25.87 contacts=3 car=(9.20, -3.12, 0.00) yaw=90 pitch=34 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.0kN/-36rpm/0 2.5kN/-36rpm/0 2.5kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=10.5s reel=1 T=7.3kN spool=25.14 path=25.24 contacts=2 car=(8.67, -2.76, 0.00) yaw=90 pitch=34 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.0kN/-36rpm/0 2.7kN/-36rpm/0 2.7kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=11.0s reel=1 T=7.4kN spool=24.52 path=24.63 contacts=1 car=(8.15, -2.39, 0.00) yaw=90 pitch=34 v=1.29 inZone=0 | carWheels 1.9kN/-36rpm/0 1.9kN/-36rpm/0 2.9kN/-36rpm/0 2.9kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=11.5s reel=1 T=7.4kN spool=23.92 path=24.02 contacts=1 car=(7.62, -2.03, 0.00) yaw=90 pitch=34 v=1.29 inZone=0 | carWheels 1.9kN/-36rpm/0 1.9kN/-36rpm/0 3.2kN/-36rpm/0 3.2kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=12.0s reel=1 T=7.8kN spool=23.34 path=23.44 contacts=1 car=(7.10, -1.68, 0.00) yaw=90 pitch=33 v=1.27 inZone=0 | carWheels 1.8kN/-36rpm/0 1.8kN/-36rpm/0 3.7kN/-35rpm/0 3.7kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=12.5s reel=1 T=7.4kN spool=22.76 path=22.86 contacts=0 car=(6.57, -1.34, 0.00) yaw=90 pitch=32 v=1.33 inZone=0 | carWheels 1.9kN/-37rpm/0 1.9kN/-37rpm/0 3.7kN/-36rpm/0 3.7kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=13.0s reel=1 T=7.5kN spool=22.16 path=22.26 contacts=0 car=(6.02, -0.99, 0.00) yaw=90 pitch=30 v=1.35 inZone=0 | carWheels 1.8kN/-38rpm/0 1.8kN/-38rpm/0 3.8kN/-37rpm/0 3.8kN/-37rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=13.5s reel=1 T=5.9kN spool=21.46 path=21.58 contacts=0 car=(5.41, -0.68, 0.00) yaw=90 pitch=26 v=1.55 inZone=0 | carWheels 2.1kN/-41rpm/0 2.1kN/-41rpm/0 3.4kN/-40rpm/0 3.4kN/-40rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=14.0s reel=1 T=3.5kN spool=20.66 path=20.79 contacts=0 car=(4.74, -0.41, 0.00) yaw=90 pitch=20 v=1.68 inZone=0 | carWheels 2.3kN/-42rpm/0 2.3kN/-42rpm/0 2.7kN/-41rpm/0 2.7kN/-41rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=0
+    t=14.5s reel=1 T=3.4kN spool=19.74 path=19.87 contacts=0 car=(4.02, -0.22, 0.00) yaw=90 pitch=10 v=1.79 inZone=0 | carWheels 2.6kN/-46rpm/0 2.6kN/-46rpm/0 2.8kN/-42rpm/0 2.8kN/-42rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=15.0s reel=1 T=2.2kN spool=18.80 path=18.93 contacts=0 car=(3.18, -0.06, 0.00) yaw=90 pitch=3 v=1.95 inZone=0 | carWheels 2.6kN/-51rpm/0 2.6kN/-51rpm/0 2.5kN/-48rpm/0 2.5kN/-48rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=15.5s reel=0 T=0.0kN spool=18.57 path=18.03 contacts=0 car=(2.31, 0.00, 0.00) yaw=90 pitch=0 v=1.72 inZone=1 | carWheels 2.6kN/-47rpm/0 2.6kN/-47rpm/0 2.3kN/-47rpm/0 2.3kN/-47rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=16.0s reel=0 T=0.0kN spool=18.57 path=17.21 contacts=0 car=(1.48, 0.00, 0.00) yaw=90 pitch=0 v=1.59 inZone=1 | carWheels 2.5kN/-43rpm/0 2.5kN/-43rpm/0 2.3kN/-43rpm/0 2.3kN/-43rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=16.5s reel=0 T=0.0kN spool=18.57 path=16.68 contacts=0 car=(0.72, 0.00, 0.00) yaw=90 pitch=0 v=1.47 inZone=1 | carWheels 2.5kN/-40rpm/0 2.5kN/-40rpm/0 2.3kN/-40rpm/0 2.3kN/-40rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=17.0s reel=0 T=0.0kN spool=18.57 path=17.24 contacts=0 car=(0.01, 0.00, 0.00) yaw=90 pitch=0 v=1.36 inZone=1 | carWheels 2.5kN/-37rpm/0 2.5kN/-37rpm/0 2.3kN/-37rpm/0 2.3kN/-37rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=17.5s reel=0 T=0.0kN spool=18.57 path=17.89 contacts=0 car=(-0.64, 0.00, 0.00) yaw=90 pitch=0 v=1.26 inZone=1 | carWheels 2.5kN/-34rpm/0 2.5kN/-34rpm/0 2.3kN/-34rpm/0 2.3kN/-34rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=18.0s reel=0 T=0.0kN spool=18.57 path=18.49 contacts=0 car=(-1.25, 0.00, 0.00) yaw=90 pitch=0 v=1.17 inZone=1 | carWheels 2.5kN/-32rpm/0 2.5kN/-32rpm/0 2.3kN/-32rpm/0 2.3kN/-32rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=18.5s reel=0 T=0.0kN spool=18.57 path=18.52 contacts=0 car=(-1.26, 0.00, 0.00) yaw=90 pitch=0 v=0.40 inZone=1 | carWheels 2.6kN/10rpm/0 2.6kN/10rpm/0 2.1kN/10rpm/0 2.1kN/10rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=19.0s reel=0 T=0.0kN spool=18.57 path=18.33 contacts=0 car=(-1.06, 0.00, 0.00) yaw=90 pitch=0 v=0.37 inZone=1 | carWheels 2.5kN/10rpm/0 2.5kN/10rpm/0 2.3kN/10rpm/0 2.3kN/10rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+
+[Test] anchor_pulley: state=Won after 19.4s stars=3 peakTensionKN=12.0 damageCar=0.024 damageTruck=0.000 toolsUsed=2
+    car=(-0.93, 0.00, 0.00) yaw=90 pitch=0
+    truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0 truckMoved=0.01m inZone=True fail=None
+    t=0.0s reel=1 T=0.0kN spool=39.50 path=38.97 contacts=8 car=(20.50, -9.90, 0.00) yaw=90 pitch=0 v=0.00 inZone=0 | carWheels 2.5kN/0rpm/0 2.5kN/0rpm/0 2.3kN/0rpm/0 2.3kN/0rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=0
+    t=0.5s reel=1 T=10.7kN spool=38.71 path=38.81 contacts=6 car=(20.34, -9.87, 0.00) yaw=90 pitch=3 v=1.09 inZone=0 | carWheels 3.2kN/-25rpm/0 3.2kN/-29rpm/0 -0.4kN/-26rpm/0 -0.4kN/-26rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=1.0s reel=1 T=2.2kN spool=37.86 path=37.98 contacts=8 car=(19.50, -9.70, 0.00) yaw=90 pitch=10 v=1.41 inZone=0 | carWheels 2.5kN/-47rpm/0 2.5kN/-47rpm/0 1.7kN/-54rpm/0 1.7kN/-54rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=0
+    t=1.5s reel=1 T=3.9kN spool=36.95 path=37.08 contacts=6 car=(18.60, -9.42, 0.00) yaw=90 pitch=25 v=1.63 inZone=0 | carWheels 2.7kN/-58rpm/0 2.7kN/-58rpm/0 1.6kN/-56rpm/0 1.6kN/-56rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=0
+    t=2.0s reel=1 T=6.0kN spool=36.11 path=36.22 contacts=6 car=(17.72, -9.07, 0.00) yaw=90 pitch=35 v=1.51 inZone=0 | carWheels 2.3kN/-40rpm/0 2.3kN/-40rpm/0 2.0kN/-40rpm/0 2.0kN/-40rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=2.5s reel=1 T=6.6kN spool=35.40 path=35.51 contacts=5 car=(17.14, -8.67, 0.00) yaw=90 pitch=35 v=1.37 inZone=0 | carWheels 2.2kN/-38rpm/0 2.2kN/-38rpm/0 1.9kN/-38rpm/0 1.9kN/-38rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=3.0s reel=1 T=7.0kN spool=34.74 path=34.84 contacts=6 car=(16.59, -8.28, 0.00) yaw=90 pitch=35 v=1.31 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 1.9kN/-36rpm/0 1.9kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=3.5s reel=1 T=7.0kN spool=34.09 path=34.19 contacts=6 car=(16.05, -7.91, 0.00) yaw=90 pitch=35 v=1.30 inZone=0 | carWheels 2.2kN/-36rpm/0 2.1kN/-36rpm/0 1.9kN/-36rpm/0 1.9kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=4.0s reel=1 T=7.0kN spool=33.44 path=33.55 contacts=6 car=(15.52, -7.54, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 1.9kN/-35rpm/0 1.9kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=4.5s reel=1 T=7.0kN spool=32.79 path=32.90 contacts=6 car=(14.99, -7.17, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-35rpm/0 2.0kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=5.0s reel=1 T=7.0kN spool=32.15 path=32.26 contacts=5 car=(14.46, -6.80, 0.00) yaw=90 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.0kN/-36rpm/0 2.0kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=5.5s reel=1 T=6.9kN spool=31.50 path=31.61 contacts=5 car=(13.93, -6.43, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-36rpm/0 2.0kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=6.0s reel=1 T=7.0kN spool=30.86 path=30.97 contacts=5 car=(13.41, -6.06, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-35rpm/0 2.0kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=6.5s reel=1 T=7.0kN spool=30.22 path=30.32 contacts=5 car=(12.88, -5.69, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.0kN/-35rpm/0 2.0kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=7.0s reel=1 T=7.2kN spool=29.58 path=29.68 contacts=4 car=(12.35, -5.32, 0.00) yaw=90 pitch=35 v=1.30 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=7.5s reel=1 T=6.9kN spool=28.93 path=29.04 contacts=4 car=(11.82, -4.95, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.1kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=8.0s reel=1 T=6.9kN spool=28.29 path=28.40 contacts=4 car=(11.29, -4.58, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.2kN/-36rpm/0 2.2kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=8.5s reel=1 T=7.0kN spool=27.67 path=27.78 contacts=4 car=(10.78, -4.23, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.2kN/-35rpm/0 2.2kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=9.0s reel=1 T=7.0kN spool=27.03 path=27.14 contacts=4 car=(10.25, -3.86, 0.00) yaw=90 pitch=35 v=1.28 inZone=0 | carWheels 2.1kN/-35rpm/0 2.1kN/-35rpm/0 2.3kN/-35rpm/0 2.3kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=9.5s reel=1 T=7.2kN spool=26.40 path=26.50 contacts=4 car=(9.72, -3.49, 0.00) yaw=90 pitch=35 v=1.29 inZone=0 | carWheels 2.1kN/-36rpm/0 2.1kN/-36rpm/0 2.4kN/-36rpm/0 2.4kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=10.0s reel=1 T=7.2kN spool=25.77 path=25.87 contacts=3 car=(9.20, -3.12, 0.00) yaw=90 pitch=34 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.0kN/-36rpm/0 2.5kN/-36rpm/0 2.5kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=10.5s reel=1 T=7.3kN spool=25.14 path=25.24 contacts=2 car=(8.67, -2.76, 0.00) yaw=90 pitch=34 v=1.29 inZone=0 | carWheels 2.0kN/-36rpm/0 2.0kN/-36rpm/0 2.7kN/-36rpm/0 2.7kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=11.0s reel=1 T=7.4kN spool=24.52 path=24.63 contacts=1 car=(8.15, -2.39, 0.00) yaw=90 pitch=34 v=1.29 inZone=0 | carWheels 1.9kN/-36rpm/0 1.9kN/-36rpm/0 2.9kN/-36rpm/0 2.9kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=11.5s reel=1 T=7.4kN spool=23.92 path=24.02 contacts=1 car=(7.62, -2.03, 0.00) yaw=90 pitch=34 v=1.29 inZone=0 | carWheels 1.9kN/-36rpm/0 1.9kN/-36rpm/0 3.2kN/-36rpm/0 3.2kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=12.0s reel=1 T=7.8kN spool=23.34 path=23.44 contacts=1 car=(7.10, -1.68, 0.00) yaw=90 pitch=33 v=1.27 inZone=0 | carWheels 1.8kN/-36rpm/0 1.8kN/-36rpm/0 3.7kN/-35rpm/0 3.7kN/-35rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=12.5s reel=1 T=7.4kN spool=22.76 path=22.86 contacts=0 car=(6.57, -1.34, 0.00) yaw=90 pitch=32 v=1.33 inZone=0 | carWheels 1.9kN/-37rpm/0 1.9kN/-37rpm/0 3.7kN/-36rpm/0 3.7kN/-36rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=13.0s reel=1 T=7.5kN spool=22.16 path=22.26 contacts=0 car=(6.02, -0.99, 0.00) yaw=90 pitch=30 v=1.35 inZone=0 | carWheels 1.8kN/-38rpm/0 1.8kN/-38rpm/0 3.8kN/-37rpm/0 3.8kN/-37rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=13.5s reel=1 T=5.9kN spool=21.46 path=21.58 contacts=0 car=(5.41, -0.68, 0.00) yaw=90 pitch=26 v=1.55 inZone=0 | carWheels 2.1kN/-41rpm/0 2.1kN/-41rpm/0 3.4kN/-40rpm/0 3.4kN/-40rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=1
+    t=14.0s reel=1 T=3.5kN spool=20.66 path=20.79 contacts=0 car=(4.74, -0.41, 0.00) yaw=90 pitch=20 v=1.68 inZone=0 | carWheels 2.3kN/-42rpm/0 2.3kN/-42rpm/0 2.7kN/-41rpm/0 2.7kN/-41rpm/0  truck=(-1.00, 0.00, -14.00) yaw=0 pitch=0
+    t=14.5s reel=1 T=3.4kN spool=19.74 path=19.87 contacts=0 car=(4.02, -0.22, 0.00) yaw=90 pitch=10 v=1.79 inZone=0 | carWheels 2.6kN/-46rpm/0 2.6kN/-46rpm/0 2.8kN/-42rpm/0 2.8kN/-42rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=15.0s reel=1 T=2.2kN spool=18.80 path=18.93 contacts=0 car=(3.18, -0.06, 0.00) yaw=90 pitch=3 v=1.95 inZone=0 | carWheels 2.6kN/-51rpm/0 2.6kN/-51rpm/0 2.5kN/-48rpm/0 2.5kN/-48rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=15.5s reel=0 T=0.0kN spool=18.57 path=18.03 contacts=0 car=(2.31, 0.00, 0.00) yaw=90 pitch=0 v=1.72 inZone=1 | carWheels 2.6kN/-47rpm/0 2.6kN/-47rpm/0 2.3kN/-47rpm/0 2.3kN/-47rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=16.0s reel=0 T=0.0kN spool=18.57 path=17.21 contacts=0 car=(1.48, 0.00, 0.00) yaw=90 pitch=0 v=1.59 inZone=1 | carWheels 2.5kN/-43rpm/0 2.5kN/-43rpm/0 2.3kN/-43rpm/0 2.3kN/-43rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=16.5s reel=0 T=0.0kN spool=18.57 path=16.68 contacts=0 car=(0.72, 0.00, 0.00) yaw=90 pitch=0 v=1.47 inZone=1 | carWheels 2.5kN/-40rpm/0 2.5kN/-40rpm/0 2.3kN/-40rpm/0 2.3kN/-40rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=17.0s reel=0 T=0.0kN spool=18.57 path=17.24 contacts=0 car=(0.01, 0.00, 0.00) yaw=90 pitch=0 v=1.36 inZone=1 | carWheels 2.5kN/-37rpm/0 2.5kN/-37rpm/0 2.3kN/-37rpm/0 2.3kN/-37rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=17.5s reel=0 T=0.0kN spool=18.57 path=17.89 contacts=0 car=(-0.64, 0.00, 0.00) yaw=90 pitch=0 v=1.26 inZone=1 | carWheels 2.5kN/-34rpm/0 2.5kN/-34rpm/0 2.3kN/-34rpm/0 2.3kN/-34rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=18.0s reel=0 T=0.0kN spool=18.57 path=18.49 contacts=0 car=(-1.25, 0.00, 0.00) yaw=90 pitch=0 v=1.17 inZone=1 | carWheels 2.5kN/-32rpm/0 2.5kN/-32rpm/0 2.3kN/-32rpm/0 2.3kN/-32rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=18.5s reel=0 T=0.0kN spool=18.57 path=18.52 contacts=0 car=(-1.26, 0.00, 0.00) yaw=90 pitch=0 v=0.40 inZone=1 | carWheels 2.6kN/10rpm/0 2.6kN/10rpm/0 2.1kN/10rpm/0 2.1kN/10rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+    t=19.0s reel=0 T=0.0kN spool=18.57 path=18.33 contacts=0 car=(-1.06, 0.00, 0.00) yaw=90 pitch=0 v=0.37 inZone=1 | carWheels 2.5kN/10rpm/0 2.5kN/10rpm/0 2.3kN/10rpm/0 2.3kN/10rpm/0  truck=(-1.00, 0.00, -13.99) yaw=0 pitch=0
+
+]]></output>
+            </test-case>
+            <test-case id="1008" name="Mission_FailsWhenTheCarFallsAndResetsInstantly" fullname="RescueWorks.Tests.GameplayTests.Mission_FailsWhenTheCarFallsAndResetsInstantly" methodname="Mission_FailsWhenTheCarFallsAndResetsInstantly" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="618961409" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.053530" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=4.26
+[Game] Level L01_cliff_rescue ready in 44 ms  tris(terrain)=18880
+[Mission] LOST L01_cliff_rescue reason=TargetFell t=1.0s
+[Platform] gameplayStop
+[Game] mission Lost t=1.0s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=
+[Platform] gameplayStart #2 t=4.27
+[Test] reset took 0.1 ms; car back at (20.50, -9.90, 0.00) yaw=90 pitch=0 (start (20.50, -9.90, 0.00))
+]]></output>
+            </test-case>
+            <test-case id="1009" name="Mission_RescueCountsOnlyInsideTheSafeZone" fullname="RescueWorks.Tests.GameplayTests.Mission_RescueCountsOnlyInsideTheSafeZone" methodname="Mission_RescueCountsOnlyInsideTheSafeZone" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="1374166383" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.061507" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=4.32
+[Game] Level L01_cliff_rescue ready in 47 ms  tris(terrain)=18880
+[Mission] WON L01_cliff_rescue stars=3 t=4.3s tools=0 damage=0.000
+[Platform] gameplayStop
+[Game] mission Won t=4.3s stars=3 fail=None tools=0 peakTension=0.0kN solution=
+]]></output>
+            </test-case>
+            <test-case id="1005" name="Mission_RetryKeepsTheRigWithoutPulling" fullname="RescueWorks.Tests.GameplayTests.Mission_RetryKeepsTheRigWithoutPulling" methodname="Mission_RetryKeepsTheRigWithoutPulling" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="1304815627" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.094356" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=4.38
+[Game] Level L01_cliff_rescue ready in 43 ms  tris(terrain)=18880
+[Test] retry direct_pull: woundIn=4.67m carMoved=4.01m | after the retry: line=kept slack=0.60m peakTension=0N carSettle(0-1s)=0.092m carCreep(1-3s)=0.001m truckOffSpawn=0.061m toolsUsed=0 resetMs=0.08 state=Running
+[Game] retry: line removed - Not enough cable (41 m needed)
+[Test] retry anchor_pulley: woundIn=4.61m carMoved=4.02m | after the retry: line=removed peakTension=0N carSettle(0-1s)=0.092m carCreep(1-3s)=0.001m truckOffSpawn=0.061m toolsUsed=2 resetMs=0.14 state=Running notice="Line disconnected on retry: Not enough cable (41 m needed) with the truck back on its start position. Reconnect it in Build mode (B)."
+]]></output>
+            </test-case>
+            <test-case id="1004" name="Pulley_RedirectsThePull" fullname="RescueWorks.Tests.GameplayTests.Pulley_RedirectsThePull" methodname="Pulley_RedirectsThePull" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="1259159074" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.017244" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] pulley redirect: carDelta=(0.00, 0.01, -5.89) truckDelta=(0.00, -0.01, 0.00) tension=32.0kN
+]]></output>
+            </test-case>
+            <test-case id="1012" name="Rendering_PoleCastsAShadowOnTheRoad" fullname="RescueWorks.Tests.GameplayTests.Rendering_PoleCastsAShadowOnTheRoad" methodname="Rendering_PoleCastsAShadowOnTheRoad" classname="RescueWorks.Tests.GameplayTests" runstate="Ignored" seed="1575479147" result="Skipped" label="Ignored" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.000059" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="Open defect (found 2026-12-12): cast shadows are not visible in the Editor or the Web build although the shadow pass runs; see PROJECT_STATUS.md" />
+              </properties>
+              <reason>
+                <message><![CDATA[Open defect (found 2026-12-12): cast shadows are not visible in the Editor or the Web build although the shadow pass runs; see PROJECT_STATUS.md]]></message>
+              </reason>
+            </test-case>
+            <test-case id="1011" name="Rendering_ShadowKeywordsFollowTheRealShadowCasters" fullname="RescueWorks.Tests.GameplayTests.Rendering_ShadowKeywordsFollowTheRealShadowCasters" methodname="Rendering_ShadowKeywordsFollowTheRealShadowCasters" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="573992428" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.176739" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=4.49
+[Game] Level L01_cliff_rescue ready in 43 ms  tris(terrain)=18880
+[Test] shadow keywords with the truck in view: main=True additional=False soft=True quality=PC additionalMap=none
+[Test] shadow keyword with the sun's shadows off: main=False; switched back on: main=True
+]]></output>
+            </test-case>
+            <test-case id="1006" name="Winch_TensionIsClampedAndPullsTheTruck" fullname="RescueWorks.Tests.GameplayTests.Winch_TensionIsClampedAndPullsTheTruck" methodname="Winch_TensionIsClampedAndPullsTheTruck" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="779434035" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.048796" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] clamp: peak=24.0kN limit=24.0kN final=24.0kN truckDelta=(0.00, -0.01, -0.02) overload=True forceOnTruck=(-14, -1019, -23978)
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1013" name="VehicleTests" fullname="RescueWorks.Tests.VehicleTests" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:43Z" duration="5.069672" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1017" name="Suspension_RestHeightFollowsTheTargetNotTheSpring" fullname="RescueWorks.Tests.VehicleTests.Suspension_RestHeightFollowsTheTargetNotTheSpring" methodname="Suspension_RestHeightFollowsTheTargetNotTheSpring" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="2076832658" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:37Z" duration="0.016729" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] ride height: truck y=-0.0008 pitch=0.0 car y=-0.0008 | with 4x springs: truck y=-0.0008 car y=-0.0008
+[Test] FL modelY=0.490 originY=0.629 ext=0.1392  FR modelY=0.490 originY=0.629 ext=0.1392  RL modelY=0.490 originY=0.629 ext=0.1392  RR modelY=0.490 originY=0.629 ext=0.1392  
+]]></output>
+            </test-case>
+            <test-case id="1018" name="Vehicle_Realtime_TruckDrivesAndTheCarRollsDownhill" fullname="RescueWorks.Tests.VehicleTests.Vehicle_Realtime_TruckDrivesAndTheCarRollsDownhill" methodname="Vehicle_Realtime_TruckDrivesAndTheCarRollsDownhill" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="941273519" result="Passed" start-time="2026-12-19 03:39:37Z" end-time="2026-12-19 03:39:42Z" duration="5.002026" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] realtime: truck dz=9.23 v=5.90 | car on a 25 degree slope moved 14.96 m in 3 s
+[Test] wheels: 7.65kN/340rpm/750Nm/0Nm 7.67kN/360rpm/750Nm/0Nm 6.58kN/146rpm/750Nm/0Nm 6.59kN/173rpm/750Nm/0Nm 
+]]></output>
+            </test-case>
+            <test-case id="1016" name="Vehicle_ReleasedCarParksOnGentleSlopeAndRollsOnSteepOne" fullname="RescueWorks.Tests.VehicleTests.Vehicle_ReleasedCarParksOnGentleSlopeAndRollsOnSteepOne" methodname="Vehicle_ReleasedCarParksOnGentleSlopeAndRollsOnSteepOne" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="733861375" result="Passed" start-time="2026-12-19 03:39:42Z" end-time="2026-12-19 03:39:42Z" duration="0.015978" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] released cars: 12 degree slope moved 0.001 m, 20 degree slope moved 13.18 m in 3 s
+
+]]></output>
+            </test-case>
+            <test-case id="1015" name="Vehicle_TowedCarRollsWhereverTheCablePullsIt" fullname="RescueWorks.Tests.VehicleTests.Vehicle_TowedCarRollsWhereverTheCablePullsIt" methodname="Vehicle_TowedCarRollsWhereverTheCablePullsIt" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="264575051" result="Passed" start-time="2026-12-19 03:39:42Z" end-time="2026-12-19 03:39:43Z" duration="0.017645" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] towed car: moved 9.22 m in 5 s, truck moved 0.000 m, peak tension 18.0 kN
+    final car pose (0.00, 0.00, 5.78) yaw 180
+]]></output>
+            </test-case>
+            <test-case id="1014" name="Vehicle_TruckDrivesBrakesAndReverses" fullname="RescueWorks.Tests.VehicleTests.Vehicle_TruckDrivesBrakesAndReverses" methodname="Vehicle_TruckDrivesBrakesAndReverses" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="351294224" result="Passed" start-time="2026-12-19 03:39:43Z" end-time="2026-12-19 03:39:43Z" duration="0.016511" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] drive: forward 4.13 m in 2 s (v 4.06), full brake from there: stopped (v 0.00) within 0.58 m, then reverse -2.90 m in 2 s
+-- forward
+    t=0.26 v=0.59 dz=0.09 5.27kN/18rpm/750Nm/0Nm 5.27kN/5rpm/750Nm/0Nm 6.20kN/0rpm/750Nm/0Nm 6.20kN/-24rpm/750Nm/0Nm 
+    t=0.50 v=1.07 dz=0.30 5.54kN/42rpm/750Nm/0Nm 5.54kN/8rpm/750Nm/0Nm 5.94kN/6rpm/750Nm/0Nm 5.94kN/26rpm/750Nm/0Nm 
+    t=0.76 v=1.60 dz=0.65 5.52kN/22rpm/750Nm/0Nm 5.52kN/32rpm/750Nm/0Nm 5.95kN/32rpm/750Nm/0Nm 5.96kN/33rpm/750Nm/0Nm 
+    t=1.02 v=2.11 dz=1.14 5.45kN/81rpm/750Nm/0Nm 5.45kN/68rpm/750Nm/0Nm 6.03kN/44rpm/750Nm/0Nm 6.02kN/31rpm/750Nm/0Nm 
+    t=1.26 v=2.61 dz=1.71 5.44kN/74rpm/750Nm/0Nm 5.45kN/46rpm/750Nm/0Nm 6.03kN/30rpm/750Nm/0Nm 6.03kN/90rpm/750Nm/0Nm 
+    t=1.52 v=3.15 dz=2.47 5.46kN/52rpm/750Nm/0Nm 5.47kN/47rpm/750Nm/0Nm 6.01kN/65rpm/750Nm/0Nm 6.01kN/75rpm/750Nm/0Nm 
+    t=1.76 v=3.63 dz=3.28 5.52kN/85rpm/750Nm/0Nm 5.52kN/60rpm/750Nm/0Nm 5.96kN/84rpm/750Nm/0Nm 5.95kN/65rpm/750Nm/0Nm 
+-- brake
+    t=2.00 v=3.88 dz=4.21 6.30kN/57rpm/0Nm/5200Nm 6.32kN/0rpm/0Nm/5200Nm 5.17kN/47rpm/0Nm/5200Nm 5.18kN/0rpm/0Nm/5200Nm 
+    t=2.02 v=3.64 dz=4.28 7.61kN/0rpm/0Nm/5200Nm 7.61kN/0rpm/0Nm/5200Nm 3.88kN/13rpm/0Nm/5200Nm 3.88kN/0rpm/0Nm/5200Nm 
+    t=2.04 v=3.39 dz=4.34 8.81kN/0rpm/0Nm/5200Nm 8.81kN/0rpm/0Nm/5200Nm 2.67kN/0rpm/0Nm/5200Nm 2.67kN/0rpm/0Nm/5200Nm 
+    t=2.06 v=3.14 dz=4.40 9.83kN/0rpm/0Nm/5200Nm 9.83kN/0rpm/0Nm/5200Nm 1.62kN/0rpm/0Nm/5200Nm 1.62kN/0rpm/0Nm/5200Nm 
+    t=2.08 v=2.89 dz=4.45 10.69kN/0rpm/0Nm/5200Nm 10.69kN/0rpm/0Nm/5200Nm 0.73kN/0rpm/0Nm/5200Nm 0.73kN/0rpm/0Nm/5200Nm 
+    t=2.10 v=2.63 dz=4.50 11.40kN/0rpm/0Nm/5200Nm 11.41kN/0rpm/0Nm/5200Nm -0.02kN/0rpm/0Nm/5200Nm -0.01kN/0rpm/0Nm/5200Nm 
+    t=2.12 v=2.38 dz=4.54 11.97kN/0rpm/0Nm/5200Nm 11.99kN/0rpm/0Nm/5200Nm -0.62kN/0rpm/0Nm/5200Nm -0.61kN/0rpm/0Nm/5200Nm 
+    t=2.14 v=2.12 dz=4.57 12.45kN/0rpm/0Nm/5200Nm 12.47kN/0rpm/0Nm/5200Nm -1.12kN/0rpm/0Nm/5200Nm -1.10kN/0rpm/0Nm/5200Nm 
+    t=2.26 v=0.51 dz=4.69 13.78kN/0rpm/0Nm/5200Nm 13.79kN/0rpm/0Nm/5200Nm -2.37kN/0rpm/0Nm/5200Nm -2.36kN/0rpm/0Nm/5200Nm 
+    t=2.52 v=0.17 dz=4.71 6.04kN/0rpm/0Nm/5200Nm 6.04kN/0rpm/0Nm/5200Nm 5.43kN/0rpm/0Nm/5200Nm 5.43kN/0rpm/0Nm/5200Nm 
+    t=2.76 v=0.02 dz=4.71 5.50kN/0rpm/0Nm/5200Nm 5.50kN/0rpm/0Nm/5200Nm 5.93kN/0rpm/0Nm/5200Nm 5.93kN/0rpm/0Nm/5200Nm 
+    t=3.02 v=0.02 dz=4.71 6.46kN/0rpm/0Nm/5200Nm 6.46kN/0rpm/0Nm/5200Nm 5.03kN/0rpm/0Nm/5200Nm 5.03kN/0rpm/0Nm/5200Nm 
+    t=3.26 v=0.00 dz=4.71 6.40kN/0rpm/0Nm/5200Nm 6.40kN/0rpm/0Nm/5200Nm 5.08kN/0rpm/0Nm/5200Nm 5.08kN/0rpm/0Nm/5200Nm 
+    t=3.52 v=0.00 dz=4.71 6.31kN/0rpm/0Nm/5200Nm 6.31kN/0rpm/0Nm/5200Nm 5.17kN/0rpm/0Nm/5200Nm 5.17kN/0rpm/0Nm/5200Nm 
+    t=3.76 v=0.00 dz=4.71 6.33kN/0rpm/0Nm/5200Nm 6.33kN/0rpm/0Nm/5200Nm 5.15kN/0rpm/0Nm/5200Nm 5.15kN/0rpm/0Nm/5200Nm 
+-- reverse
+    t=4.00 v=0.01 dz=4.71 6.59kN/-19rpm/-525Nm/0Nm 6.59kN/-19rpm/-525Nm/0Nm 4.88kN/-16rpm/-525Nm/0Nm 4.88kN/-16rpm/-525Nm/0Nm 
+    t=4.02 v=0.08 dz=4.71 6.51kN/13rpm/-525Nm/0Nm 6.51kN/13rpm/-525Nm/0Nm 4.97kN/25rpm/-525Nm/0Nm 4.97kN/25rpm/-525Nm/0Nm 
+    t=4.04 v=0.10 dz=4.71 6.59kN/7rpm/-525Nm/0Nm 6.59kN/7rpm/-525Nm/0Nm 4.88kN/20rpm/-525Nm/0Nm 4.88kN/20rpm/-525Nm/0Nm 
+    t=4.06 v=0.12 dz=4.71 6.62kN/-3rpm/-525Nm/0Nm 6.62kN/-3rpm/-525Nm/0Nm 4.85kN/8rpm/-525Nm/0Nm 4.85kN/8rpm/-525Nm/0Nm 
+    t=4.08 v=0.13 dz=4.70 6.85kN/-36rpm/-525Nm/0Nm 6.85kN/-36rpm/-525Nm/0Nm 4.63kN/8rpm/-525Nm/0Nm 4.63kN/9rpm/-525Nm/0Nm 
+    t=4.10 v=0.18 dz=4.70 6.76kN/1rpm/-525Nm/0Nm 6.76kN/1rpm/-525Nm/0Nm 4.71kN/1rpm/-525Nm/0Nm 4.71kN/2rpm/-525Nm/0Nm 
+    t=4.12 v=0.20 dz=4.69 6.79kN/-5rpm/-525Nm/0Nm 6.79kN/-5rpm/-525Nm/0Nm 4.69kN/-2rpm/-525Nm/0Nm 4.69kN/-2rpm/-525Nm/0Nm 
+    t=4.14 v=0.24 dz=4.69 7.03kN/37rpm/-525Nm/0Nm 7.03kN/7rpm/-525Nm/0Nm 4.44kN/-16rpm/-525Nm/0Nm 4.44kN/-14rpm/-525Nm/0Nm 
+    t=4.16 v=0.27 dz=4.68 6.97kN/-24rpm/-525Nm/0Nm 6.98kN/10rpm/-525Nm/0Nm 4.50kN/7rpm/-525Nm/0Nm 4.51kN/25rpm/-525Nm/0Nm 
+    t=4.18 v=0.30 dz=4.67 6.97kN/17rpm/-525Nm/0Nm 6.97kN/12rpm/-525Nm/0Nm 4.51kN/10rpm/-525Nm/0Nm 4.51kN/-9rpm/-525Nm/0Nm 
+    t=4.20 v=0.35 dz=4.67 7.00kN/30rpm/-525Nm/0Nm 6.99kN/16rpm/-525Nm/0Nm 4.48kN/24rpm/-525Nm/0Nm 4.48kN/-2rpm/-525Nm/0Nm 
+    t=4.22 v=0.34 dz=4.66 7.00kN/16rpm/-525Nm/0Nm 7.02kN/27rpm/-525Nm/0Nm 4.46kN/-44rpm/-525Nm/0Nm 4.47kN/-31rpm/-525Nm/0Nm 
+    t=4.24 v=0.39 dz=4.65 7.00kN/38rpm/-525Nm/0Nm 6.99kN/10rpm/-525Nm/0Nm 4.49kN/-17rpm/-525Nm/0Nm 4.48kN/-1rpm/-525Nm/0Nm 
+    t=4.26 v=0.40 dz=4.64 6.94kN/-63rpm/-525Nm/0Nm 6.96kN/18rpm/-525Nm/0Nm 4.52kN/15rpm/-525Nm/0Nm 4.53kN/-4rpm/-525Nm/0Nm 
+    t=4.28 v=0.43 dz=4.64 7.11kN/-12rpm/-525Nm/0Nm 7.12kN/-31rpm/-525Nm/0Nm 4.36kN/19rpm/-525Nm/0Nm 4.37kN/-17rpm/-525Nm/0Nm 
+    t=4.30 v=0.43 dz=4.63 7.02kN/-35rpm/-525Nm/0Nm 7.03kN/-56rpm/-525Nm/0Nm 4.45kN/5rpm/-525Nm/0Nm 4.46kN/-37rpm/-525Nm/0Nm 
+    t=4.32 v=0.52 dz=4.62 6.91kN/19rpm/-525Nm/0Nm 6.91kN/23rpm/-525Nm/0Nm 4.57kN/2rpm/-525Nm/0Nm 4.57kN/6rpm/-525Nm/0Nm 
+    t=4.52 v=0.77 dz=4.49 6.97kN/-40rpm/-525Nm/0Nm 6.97kN/-43rpm/-525Nm/0Nm 4.50kN/10rpm/-525Nm/0Nm 4.50kN/8rpm/-525Nm/0Nm 
+    t=4.76 v=1.16 dz=4.25 6.86kN/14rpm/-525Nm/0Nm 6.85kN/17rpm/-525Nm/0Nm 4.62kN/2rpm/-525Nm/0Nm 4.62kN/-3rpm/-525Nm/0Nm 
+    t=5.02 v=1.51 dz=3.91 6.74kN/5rpm/-525Nm/0Nm 6.74kN/-13rpm/-525Nm/0Nm 4.74kN/-25rpm/-525Nm/0Nm 4.74kN/-7rpm/-525Nm/0Nm 
+    t=5.26 v=1.84 dz=3.50 6.88kN/-50rpm/-525Nm/0Nm 6.89kN/-4rpm/-525Nm/0Nm 4.59kN/-35rpm/-525Nm/0Nm 4.60kN/-17rpm/-525Nm/0Nm 
+    t=5.52 v=2.18 dz=2.98 6.91kN/-89rpm/-525Nm/0Nm 6.91kN/-72rpm/-525Nm/0Nm 4.57kN/-32rpm/-525Nm/0Nm 4.57kN/-33rpm/-525Nm/0Nm 
+    t=5.76 v=2.54 dz=2.40 6.92kN/-18rpm/-525Nm/0Nm 6.93kN/-86rpm/-525Nm/0Nm 4.55kN/-42rpm/-525Nm/0Nm 4.55kN/-59rpm/-525Nm/0Nm 
+
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

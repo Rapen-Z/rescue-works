@@ -1,0 +1,161 @@
+[8473:26200579:1212/002548.713323:INFO:components/enterprise/browser/controller/chrome_browser_cloud_management_controller.cc:247] No machine level policy manager exists.
+Trying to load the allocator multiple times. This is *not* supported.
+[8482:26200654:1212/002548.905502:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002548.905697:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002548.908141:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002548.910464:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002548.910649:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002548.910690:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002549.003847:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002549.003900:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8473:26200579:1212/002549.132730:WARNING:chrome/browser/media/prefs/capture_device_ranking.h:256] Can't initialize the value of media.audio_input.user_preference_ranking because media.default_audio_capture_device isn't registered or is empty
+[8473:26200579:1212/002549.132769:WARNING:chrome/browser/media/prefs/capture_device_ranking.h:256] Can't initialize the value of media.video_input.user_preference_ranking because media.default_video_capture_Device isn't registered or is empty
+[8473:26200579:1212/002549.133060:WARNING:chrome/browser/media/prefs/capture_device_ranking.h:256] Can't initialize the value of media.audio_input.user_preference_ranking because media.default_audio_capture_device isn't registered or is empty
+[8473:26200579:1212/002549.133073:WARNING:chrome/browser/media/prefs/capture_device_ranking.h:256] Can't initialize the value of media.video_input.user_preference_ranking because media.default_video_capture_Device isn't registered or is empty
+[8473:26200579:1212/002549.133400:INFO:CONSOLE:1] "[UnityCache] 'http://127.0.0.1:8765/Build/4547263c2227999421512dfbab7c1c06.data.br' successfully downloaded and stored in the browser cache", source: http://127.0.0.1:8765/Build/4126ac4388af74a90e5c8be65f363961.loader.js (1)
+[8473:26200579:1212/002549.147542:INFO:CONSOLE:9] "[UnityMemory] Configuration Parameters - Can be set up in boot.config
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147575:INFO:CONSOLE:9] "    "memorysetup-allocator-temp-initial-block-size-main=262144"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147585:INFO:CONSOLE:9] "    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147592:INFO:CONSOLE:9] "    "memorysetup-temp-allocator-size-audio-worker=65536"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147599:INFO:CONSOLE:9] "    "memorysetup-temp-allocator-size-background-worker=32768"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147606:INFO:CONSOLE:9] "    "memorysetup-remapper-allocator-initial-capacity=32768"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147623:INFO:CONSOLE:9] "    "memorysetup-bucket-allocator-granularity=16"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147638:INFO:CONSOLE:9] "    "memorysetup-bucket-allocator-bucket-count=8"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147661:INFO:CONSOLE:9] "    "memorysetup-bucket-allocator-block-size=4194304"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147681:INFO:CONSOLE:9] "    "memorysetup-bucket-allocator-block-count=1"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147689:INFO:CONSOLE:9] "    "memorysetup-main-allocator-block-size=16777216"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147695:INFO:CONSOLE:9] "    "memorysetup-thread-allocator-block-size=16777216"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147702:INFO:CONSOLE:9] "    "memorysetup-gfx-main-allocator-block-size=16777216"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147709:INFO:CONSOLE:9] "    "memorysetup-gfx-thread-allocator-block-size=16777216"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147716:INFO:CONSOLE:9] "    "memorysetup-cache-allocator-block-size=4194304"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147723:INFO:CONSOLE:9] "    "memorysetup-typetree-allocator-block-size=2097152"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147728:INFO:CONSOLE:9] "    "memorysetup-profiler-bucket-allocator-granularity=16"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147734:INFO:CONSOLE:9] "    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147739:INFO:CONSOLE:9] "    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147745:INFO:CONSOLE:9] "    "memorysetup-profiler-bucket-allocator-block-count=1"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147750:INFO:CONSOLE:9] "    "memorysetup-profiler-allocator-block-size=16777216"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147756:INFO:CONSOLE:9] "    "memorysetup-profiler-editor-allocator-block-size=1048576"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147761:INFO:CONSOLE:9] "    "memorysetup-temp-allocator-size-main=4194304"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147767:INFO:CONSOLE:9] "    "memorysetup-job-temp-allocator-block-size=2097152"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147772:INFO:CONSOLE:9] "    "memorysetup-job-temp-allocator-block-size-background=1048576"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.147778:INFO:CONSOLE:9] "    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.154805:WARNING:services/device/hid/hid_collection.cc:257] encountered report item with invalid report size (16024>32)
+[8473:26200579:1212/002549.154822:WARNING:services/device/hid/hid_collection.cc:257] encountered report item with invalid report size (1144>32)
+[8473:26200579:1212/002549.162516:INFO:CONSOLE:9] "Input System module state changed to: Initialized.
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.162542:INFO:CONSOLE:9] "[Physics::Module] Initialized fallback backend.
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.162548:INFO:CONSOLE:9] "[Physics::Module] Id: 0xdecafbad
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.162553:INFO:CONSOLE:9] "Loading player data from data.unity3d
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.164533:INFO:CONSOLE:9] "Initialize engine version: 6000.3.30f1 (2fdaaa454674)
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.164728:INFO:CONSOLE:9] "[Subsystems] Discovering subsystems at path UnitySubsystems
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.165354:INFO:CONSOLE:1] "Creating WebGL 2.0 context.", source: http://127.0.0.1:8765/Build/4126ac4388af74a90e5c8be65f363961.loader.js (1)
+[8473:26200579:1212/002549.173775:INFO:CONSOLE:9] "Renderer: WebKit WebGL
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.173793:INFO:CONSOLE:9] "Vendor:   WebKit
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.173799:INFO:CONSOLE:9] "Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.173804:INFO:CONSOLE:9] "GLES:     3
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.173811:INFO:CONSOLE:9] " EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_render_snorm EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge EXT_texture_norm16 KHR_parallel_shader_compile NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear WEBGL_blend_func_extended WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_pvrtc WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_provoking_vertex WEBGL_render_shared_exponent WEBGL_shader_pixel_local_storage WEBGL_stencil_texturing GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffe
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.173818:INFO:CONSOLE:9] "r_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_render_snorm GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_KHR_parallel_shader_compile GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_WEBGL_blend_func_extended GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_pvrtc GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_provoking_vertex GL_WEBGL_render_shared_exponent GL_WEBGL_shader_pixel_local_storage GL_WEBGL_stencil_texturing
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.174481:INFO:CONSOLE:9] "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.174534:INFO:CONSOLE:9] "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.174567:INFO:CONSOLE:9] "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.174706:INFO:CONSOLE:9] "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.174738:INFO:CONSOLE:9] "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.174768:INFO:CONSOLE:9] "WebGL: INVALID_ENUM: getInternalformatParameter: invalid internalformat", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.176140:INFO:CONSOLE:9] "OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.195926:INFO:CONSOLE:9] "[Physics::Module] Selected backend.
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.195986:INFO:CONSOLE:9] "[Physics::Module] Name: PhysX
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.196040:INFO:CONSOLE:9] "[Physics::Module] Id: 0xf2b8ea05
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.196072:INFO:CONSOLE:9] "[Physics::Module] SDK Version: 4.1.2
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.196089:INFO:CONSOLE:9] "[Physics::Module] Integration Version: 1.0.0
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.196097:INFO:CONSOLE:9] "[Physics::Module] Threading Mode: Single-Threaded
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.219176:INFO:CONSOLE:9] "ERROR: Shader ", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.219228:INFO:CONSOLE:9] "Hidden/CoreSRP/CoreCopy shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.219328:INFO:CONSOLE:9] "ERROR: Shader ", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.219346:INFO:CONSOLE:9] "Hidden/Universal Render Pipeline/StencilDitherMaskSeed shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.223405:INFO:CONSOLE:9] "ERROR: Shader ", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.223434:INFO:CONSOLE:9] "Hidden/Universal/HDRDebugView shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.230858:INFO:CONSOLE:9] "Input Manager initialize...
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.237266:INFO:CONSOLE:9] "UnloadTime: 0.300000 ms
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.240841:INFO:CONSOLE:9] "Audio context resumed after 0.056 seconds.", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.245744:INFO:CONSOLE:9] "[Platform] loadingStart
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.305737:INFO:CONSOLE:9] "[Platform] loadingStop
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.305945:INFO:CONSOLE:9] "[Platform] gameplayStart #1 t=0.07
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8473:26200579:1212/002549.306077:INFO:CONSOLE:9] "[Game] Level L01_cliff_rescue ready in 61 ms  tris(terrain)=18880
+", source: http://127.0.0.1:8765/Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br (9)
+[8482:26200654:1212/002549.354428:WARNING:ui/gl/angle_platform_impl.cc:39] Shader.cpp:772 (resolveCompile): Compiler log: WARNING: 0:2: 'GL_EXT_shader_framebuffer_fetch' : extension is not supported
+
+[8482:26200654:1212/002549.364400:WARNING:ui/gl/angle_platform_impl.cc:39] Shader.cpp:772 (resolveCompile): Compiler log: WARNING: 0:2: 'GL_EXT_shader_texture_lod' : extension is not supported
+WARNING: 0:3: 'GL_EXT_shader_framebuffer_fetch' : extension is not supported
+
+[8482:26200654:1212/002549.546374:WARNING:ui/gl/angle_platform_impl.cc:39] Shader.cpp:772 (resolveCompile): Compiler log: WARNING: 0:2: 'GL_EXT_shader_framebuffer_fetch' : extension is not supported
+
+[8482:26200654:1212/002549.548883:WARNING:ui/gl/angle_platform_impl.cc:39] Shader.cpp:772 (resolveCompile): Compiler log: WARNING: 0:2: 'GL_EXT_shader_framebuffer_fetch' : extension is not supported
+ (No more compiler logs will be reported in logs)
+[8482:26200654:1212/002551.919347:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002551.919413:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002551.938246:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002551.938308:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002551.968935:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002551.968991:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002551.993389:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002551.993466:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002552.019621:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002552.019672:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002552.047669:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002552.047731:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002552.073759:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002552.073815:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200654:1212/002556.198140:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[8482:26200730:1212/002556.198445:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670

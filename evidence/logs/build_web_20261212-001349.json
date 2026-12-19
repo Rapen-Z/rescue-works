@@ -1,0 +1,39 @@
+{
+    "unityVersion": "6000.3.30f1",
+    "productVersion": "0.1.0",
+    "target": "WebGL",
+    "configuration": "web",
+    "compression": "brotli",
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 3,
+    "seconds": 56.14891052246094,
+    "buildSeconds": 56.04191970825195,
+    "totalSizeBytes": 4814,
+    "outputBytes": 10702609,
+    "fileCount": 5,
+    "outputDir": "~/Downloads/zcode数据/Rescue Works/release/web",
+    "files": [
+        "index.html 4814",
+        "Build/4126ac4388af74a90e5c8be65f363961.loader.js 27222",
+        "Build/4547263c2227999421512dfbab7c1c06.data.br 4850214",
+        "Build/a27848b9d9e8166861a521ed7c3a3a44.wasm.br 5751485",
+        "Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br 68874"
+    ],
+    "settings": [
+        "scripting=IL2CPP stripping=High api=.NET Standard 2.1",
+        "compression=Brotli",
+        "exceptions=ExplicitlyThrownExceptionsOnly",
+        "debugSymbols=False",
+        "dataCaching=true",
+        "nameFilesAsHashes=true",
+        "webAssembly2023=true",
+        "initialMemory=64MB",
+        "maximumMemory=768MB",
+        "il2CppCodeGeneration=OptimizeSize",
+        "splashScreen=off",
+        "unityLogo=off",
+        "template=RescueWorks",
+        "shadowsOffVariantsKeptOn=3 renderers"
+    ]
+}

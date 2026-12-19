@@ -1,0 +1,30 @@
+06:53:37 sub 0 ok (4194304 bytes)
+06:53:37 sub 4 ok (4194304 bytes)
+06:53:43 sub 3 ok (4194304 bytes)
+06:53:47 sub 1 ok (4194304 bytes)
+06:53:48 sub 6 ok (4194304 bytes)
+06:53:49 sub 2 ok (4194304 bytes)
+06:53:57 sub 5 ok (4194304 bytes)
+06:54:14 sub 7 ok (4194304 bytes)
+06:54:14 missing chunk assembled
+06:54:28 prefix verified: Unity-6000.3.30f1.pkg (713722773 bytes)
+06:54:28 queued 134 chunks for Unity-6000.3.30f1.pkg (4273 MB remaining)
+06:54:37 prefix verified: UnitySetup-WebGL-Support-for-Editor-Arm64-6000.3.30f1.pkg (505493895 bytes)
+06:54:37 queued 33 chunks for UnitySetup-WebGL-Support-for-Editor-Arm64-6000.3.30f1.pkg (1055 MB remaining)
+06:55:07 progress 6459/6491 MB  176.51 MB/s  eta 0 min
+06:55:38 progress 6459/6491 MB  0.00 MB/s  eta -1 min
+06:56:08 progress 6459/6491 MB  0.00 MB/s  eta -1 min
+06:56:38 progress 6459/6491 MB  0.00 MB/s  eta -1 min
+06:57:08 progress 6459/6491 MB  0.00 MB/s  eta -1 min
+06:57:38 progress 6459/6491 MB  0.00 MB/s  eta -1 min
+06:58:08 progress 6459/6491 MB  0.00 MB/s  eta -1 min
+06:58:38 progress 6459/6491 MB  0.00 MB/s  eta -1 min
+06:59:08 progress 6459/6491 MB  0.00 MB/s  eta -1 min
+07:00:07 prefix verified: Unity-6000.3.30f1.pkg (713722773 bytes)
+07:00:07 queued 134 chunks for Unity-6000.3.30f1.pkg (4273 MB remaining)
+07:00:17 prefix verified: UnitySetup-WebGL-Support-for-Editor-Arm64-6000.3.30f1.pkg (505493895 bytes)
+07:00:17 queued 33 chunks for UnitySetup-WebGL-Support-for-Editor-Arm64-6000.3.30f1.pkg (1055 MB remaining)
+07:00:17 progress 6491/6491 MB  1704378.84 MB/s  eta 0 min
+07:00:25 VERIFY Unity-6000.3.30f1.pkg size=5194653971 md5=976368d345b066a13a6aa8f0e3083071 expected=976368d345b066a13a6aa8f0e3083071 -> OK
+07:00:27 VERIFY UnitySetup-WebGL-Support-for-Editor-Arm64-6000.3.30f1.pkg size=1611516544 md5=8c7c3fb88b7ff318dee66e43275dd028 expected=8c7c3fb88b7ff318dee66e43275dd028 -> OK
+fetch-exit=0

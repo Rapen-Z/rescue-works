@@ -1,0 +1,95 @@
+# 性能报告 — Rescue Works（P0 / V0.1）
+
+**构建版本**：`release/web`，2026-12-18 最终构建（`evidence/logs/build_web_20261218-194957.json`；打包为 `release/RescueWorks_web_0.1.0_2026-12-18.zip`，SHA-256 见 `BASELINE.md`），Unity 6000.3.30f1 / URP 17.3.0 / IL2CPP。
+**测试环境**：headless Chrome 158.0.8127.108（`--headless=new`，独立临时 profile），macOS arm64，Apple M6（`WEBGL_debug_renderer_info` 实测字符串），devicePixelRatio 1，1280×720 与 907×510 / 1920×1080。
+**原始证据**：`evidence/web_smoke/2026-12-18_l01/summary.json`、`evidence/logs/web_requests_2026-12-18.jsonl`、`evidence/web_probe/gl_programs_2026-12-12.json`（渲染管线负载逐帧计数测于 2026-12-12 的构建；其后只改了玩法与 HUD 代码，场景和渲染路径未动）。
+
+以下所有数字都是真实测量值；未测项在文末单独列出，不得当作结论引用。
+
+## 1. 下载体积（CrazyGames 硬指标）
+
+| 指标 | 实测 | 平台要求 | 结论 |
+|---|---|---|---|
+| 初始下载（Brotli 传输字节合计） | **10,701,393 B（10.2 MB）/ 4 个请求** | ≤ 50 MB（Basic，无 SDK） | 通过，余量约 4.7× |
+| 构建总输出（含 index.html） | **10,705,120 B / 5 个文件** | 总包 ≤ 250 MB，≤ 1500 文件 | 通过 |
+| 移动首页资格线 ≤ 20 MB | 10.2 MB 在线内 | （移动端未宣称支持） | 仅记录，不作为结论 |
+
+逐文件（传输 = Brotli 字节，解码 = 浏览器解压后）：
+
+| 文件 | 传输 | 解码后 | 下载耗时（本机） |
+|---|---|---|---|
+| `*.loader.js` | 27,522 B | 27,222 B | 6 ms |
+| `*.framework.js.br` | 69,174 B | 338,666 B | 2 ms |
+| `*.wasm.br` | 5,765,664 B | 24,456,918 B | 118 ms |
+| `*.data.br` | 4,839,033 B | 10,994,469 B | 81 ms |
+
+压缩格式 Brotli（平台唯一接受的两种之一）；文件名按内容哈希（`nameFilesAsHashes`）+ `dataCaching`。
+
+## 2. 加载时间
+
+| 阶段 | 实测（本机 localhost） |
+|---|---|
+| `load` 事件 | 68 ms |
+| Unity 就绪（加载覆盖层消失） | **437 ms** |
+| `[Platform] gameplayStart` | 360 ms |
+
+**限制**：这是 localhost（0 网络延迟）+ 高配 Mac 的数字。总指令要求的"10 Mbps / 100 ms RTT 冷启动 ≤ 10 s"**未测**。按 10.7 MB 估算，10 Mbps 理论下载约 9 s，但缓存/解压/编译的叠加没有实测，正式结论以真实测量为准。部署到真实 CDN 后必须重测（CrazyGames 的 ≤ 20 s 可玩是硬指标）。
+
+## 3. 帧率与渲染负载
+
+| 场景 | 实测 |
+|---|---|
+| 驾驶（W 油门） | 56–63 fps |
+| 绞盘牵引（三次：17.7 s / 25.8 s / 15.0 s） | 59–63 fps |
+| rAF 采样 907×510 | 59.86 fps（180 帧 / 3007 ms，最大帧间隔 19 ms） |
+| rAF 采样 1920×1080 | 59.93 fps（180 帧 / 3003 ms，最大帧间隔 19 ms） |
+| 控制台 WebGL 错误 | **0**；未捕获异常 / 严重报错 **0**（仅有 6 条 Unity 已知无害提示 + `getInternalformatParameter` 探针） |
+
+渲染管线负载（headless Chrome 下用 `tools/web_gl_dump.py` + `tools/web_probe/probe.js` 对 GL 调用逐帧计数，多次采样，每次 494–617 帧）：
+
+| 指标 | 实测 |
+|---|---|
+| draw calls | 约 **216 / 帧**（107,941 / 499 帧） |
+| 三角形 | 约 **58,000 / 帧**（29.1M / 499；地形网格 18,880 tris） |
+| 阴影 pass | 主光阴影图 1024×1024 DEPTH_COMPONENT16，每帧约 87 次投射物绘制（GL 程序 #0），casters 关闭颜色写入、开启 polygonOffset |
+| 主相机颜色目标 | 1024×576 R11F_G11F_B10F（HDR；1280×720 × renderScale 0.8）+ DEPTH32F_STENCIL8 深度；Mobile 档 MSAA 1 |
+| 后处理 | Neutral Tonemapping + Bloom + Vignette（全局 Volume） |
+| 质量档 | WebGL 默认 **Mobile**（`m_PerPlatformDefaultQuality: WebGL: 0`）：阴影 1 cascade、1024²、无附加光阴影、renderScale 0.8、MSAA 1 |
+
+P50/P95 帧时间**未测**（只测了平均 fps 和最大帧间隔）。若后续在低配设备上掉帧，优先顺序：Bloom → renderScale 0.8 → 阴影分辨率 → 绘制调用合批。
+
+## 4. 内存
+
+| 指标 | 实测 | 说明 |
+|---|---|---|
+| JS 堆 used / total | 18,439,837 / 20,779,549 B | `performance.memory`，仅 JS 堆（一次约 3 分钟的会话结束时） |
+| **wasm 线性内存** | **未测** | Unity 堆（initialMemory 64 MB / maximum 768 MB 已配置）不在 `performance.memory` 里；4 GB Chromebook 的真实约束正是这一项，须用 `WebAssembly.Memory` 或 Unity `FMOD.WebGL` 式探针在真实设备上补测 |
+
+## 5. 与内部预算对照（总指令 §4，非平台规则）
+
+| 内部预算 | 实测 | 状态 |
+|---|---|---|
+| 初始下载 ≤ 15 MB | 10.2 MB | 通过 |
+| 网页总包 ≤ 100 MB | 10.7 MB | 通过 |
+| 文件尽量 < 800 | 5 | 通过 |
+| 指定网络冷启动 ≤ 10 s | 未测（仅本机 0.44 s） | 未测 |
+| 普通桌面 60 FPS | 56–63 fps（M6） | 通过（单机型） |
+| 低配稳定 30 FPS | 未测（无低配设备） | 未测 |
+
+## 6. 已明确的性能风险与控制手段
+
+1. **阴影缺陷（未决）**：实时阴影当前实际不可见（见 `PROJECT_STATUS.md` 缺陷 D-SHADOW-1）。阴影 pass 本身已经在跑（约 87 次投射物绘制/帧），所以修复后的额外成本主要是采样，不会新增一个 pass——Mobile 档已按 1 cascade / 1024² 配置，风险可控。
+2. **地形是运行时生成的 18,880 三角网格**，每关一次性构建（实测 44–83 ms，构建在加载期，不影响帧率）。
+3. **物理固定 50 Hz**，与刷新率解耦（CrazyGames T10）；求解器迭代 12/6 已按稳定性需要设定，车辆 2 台 + 绳约束 ≤ 8 段，物理成本有上界。
+4. **绘制调用 ~216/帧**：19 个 GLB 预制件 + 地形 + 绳渲染。URP SRP Batcher 已开启。V0.2 车辆/关卡增多后需要合批/LOD，预算内不需要现在处理。
+5. **后处理**：Neutral Tonemapping + ColorAdjustments（曝光 +0.12 / 对比 +6 / 饱和 +8）+ Vignette 0.26 + Bloom（强度 0.18 / 阈值 1.1 / 散射 0.55），Mobile 档同样启用。**各后处理项的单独耗时未测**；若 Chromebook 实测不达标，按 Bloom → Vignette → renderScale 的顺序削减。
+
+## 7. 未测清单（不得宣称兼容）
+
+- 4 GB RAM Chromebook 实机（CrazyGames T7 硬指标，当前阶段无设备）。
+- Safari / Firefox / Edge（Chrome 已测，158；Edge 未装）。
+- 10 Mbps / 100 ms 网络剖面的冷启动。
+- 真实 CrazyGames CDN 的 `Content-Type` / `Content-Encoding` 行为（本地 `tools/serve_web.py` 已复刻 Brotli 头）。
+- wasm 堆峰值内存。
+- 移动端触屏（触屏 UI 已实现但未在真机验证）。
+- 长时间会话（内存泄漏 / GC 波动只观察了约 5 分钟的会话）。

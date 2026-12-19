@@ -1,0 +1,979 @@
+{
+  "project": "Rescue Works",
+  "version": "0.1",
+  "units": "metres",
+  "coordinate_system": "glTF right-handed, Y up, +Z vehicle forward; verify Unity importer handedness",
+  "assets": [
+    {
+      "id": "rw_recovery_truck_01",
+      "file": "models/rw_recovery_truck_01.glb",
+      "triangles": 12248,
+      "bytes": 237732,
+      "bounds_min_m": [
+        -1.285,
+        -0.0,
+        -2.43
+      ],
+      "bounds_max_m": [
+        1.285,
+        2.905,
+        2.37
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_recovery_truck_01",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "winch_drum",
+          "parent": "rw_recovery_truck_01",
+          "local_position_m": [
+            0.0,
+            1.72,
+            -1.78
+          ]
+        },
+        {
+          "name": "winch_exit",
+          "parent": "rw_recovery_truck_01",
+          "local_position_m": [
+            0.0,
+            1.3,
+            -2.44
+          ]
+        },
+        {
+          "name": "tow_front",
+          "parent": "rw_recovery_truck_01",
+          "local_position_m": [
+            0.0,
+            0.91,
+            2.31
+          ]
+        },
+        {
+          "name": "tow_rear",
+          "parent": "rw_recovery_truck_01",
+          "local_position_m": [
+            0.0,
+            0.81,
+            -2.42
+          ]
+        },
+        {
+          "name": "camera_target",
+          "parent": "rw_recovery_truck_01",
+          "local_position_m": [
+            0.0,
+            1.6,
+            0.0
+          ]
+        },
+        {
+          "name": "steer_FL",
+          "parent": "rw_recovery_truck_01",
+          "local_position_m": [
+            -0.99,
+            0.49,
+            1.41
+          ]
+        },
+        {
+          "name": "wheel_FL",
+          "parent": "steer_FL",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wheel_RL",
+          "parent": "rw_recovery_truck_01",
+          "local_position_m": [
+            -0.99,
+            0.49,
+            -1.4
+          ]
+        },
+        {
+          "name": "steer_FR",
+          "parent": "rw_recovery_truck_01",
+          "local_position_m": [
+            0.99,
+            0.49,
+            1.41
+          ]
+        },
+        {
+          "name": "wheel_FR",
+          "parent": "steer_FR",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wheel_RR",
+          "parent": "rw_recovery_truck_01",
+          "local_position_m": [
+            0.99,
+            0.49,
+            -1.4
+          ]
+        }
+      ],
+      "description": "Orange 4x4 recovery truck; independent four wheels, front steering pivots, winch spool and attachment markers.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.28,
+            0
+          ],
+          "size": [
+            1.83,
+            1.02,
+            4.48
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            2.12,
+            0.18
+          ],
+          "size": [
+            1.74,
+            0.97,
+            1.3
+          ]
+        }
+      ],
+      "mass_kg": 2900,
+      "wheel_radius": 0.49,
+      "wheel_width": 0.37
+    },
+    {
+      "id": "rw_stranded_car_01",
+      "file": "models/rw_stranded_car_01.glb",
+      "triangles": 6112,
+      "bytes": 93096,
+      "bounds_min_m": [
+        -1.073,
+        0.0,
+        -1.97
+      ],
+      "bounds_max_m": [
+        1.073,
+        1.64,
+        1.935
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_stranded_car_01",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "steer_FL",
+          "parent": "rw_stranded_car_01",
+          "local_position_m": [
+            -0.87,
+            0.35,
+            1.16
+          ]
+        },
+        {
+          "name": "wheel_FL",
+          "parent": "steer_FL",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wheel_RL",
+          "parent": "rw_stranded_car_01",
+          "local_position_m": [
+            -0.87,
+            0.35,
+            -1.16
+          ]
+        },
+        {
+          "name": "steer_FR",
+          "parent": "rw_stranded_car_01",
+          "local_position_m": [
+            0.87,
+            0.35,
+            1.16
+          ]
+        },
+        {
+          "name": "wheel_FR",
+          "parent": "steer_FR",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wheel_RR",
+          "parent": "rw_stranded_car_01",
+          "local_position_m": [
+            0.87,
+            0.35,
+            -1.16
+          ]
+        },
+        {
+          "name": "tow_front",
+          "parent": "rw_stranded_car_01",
+          "local_position_m": [
+            0.0,
+            0.59,
+            1.99
+          ]
+        },
+        {
+          "name": "tow_rear",
+          "parent": "rw_stranded_car_01",
+          "local_position_m": [
+            0.0,
+            0.59,
+            -1.99
+          ]
+        },
+        {
+          "name": "camera_target",
+          "parent": "rw_stranded_car_01",
+          "local_position_m": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Blue compact car; movable wheels and two tow markers.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.84,
+            0
+          ],
+          "size": [
+            1.74,
+            0.7,
+            3.77
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            1.32,
+            -0.1
+          ],
+          "size": [
+            1.49,
+            0.51,
+            1.78
+          ]
+        }
+      ],
+      "mass_kg": 1250,
+      "wheel_radius": 0.35,
+      "wheel_width": 0.24
+    },
+    {
+      "id": "rw_ground_anchor",
+      "file": "models/rw_ground_anchor.glb",
+      "triangles": 972,
+      "bytes": 27940,
+      "bounds_min_m": [
+        -0.26,
+        -0.015,
+        -0.26
+      ],
+      "bounds_max_m": [
+        0.26,
+        0.931,
+        0.26
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_ground_anchor",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "attach",
+          "parent": "rw_ground_anchor",
+          "local_position_m": [
+            0.0,
+            0.73,
+            0.0
+          ]
+        }
+      ],
+      "description": "Ground anchor and eye; placement base is Y=0.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.11,
+            0
+          ],
+          "size": [
+            0.52,
+            0.22,
+            0.52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rw_pulley",
+      "file": "models/rw_pulley.glb",
+      "triangles": 580,
+      "bytes": 17540,
+      "bounds_min_m": [
+        -0.21,
+        0.1,
+        -0.185
+      ],
+      "bounds_max_m": [
+        0.21,
+        0.72,
+        0.185
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_pulley",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "sheave",
+          "parent": "rw_pulley",
+          "local_position_m": [
+            0.0,
+            0.36,
+            0.0
+          ]
+        },
+        {
+          "name": "attach",
+          "parent": "rw_pulley",
+          "local_position_m": [
+            0.0,
+            0.72,
+            0.0
+          ]
+        }
+      ],
+      "description": "Pulley with independent rotating sheave; rope is runtime geometry.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.36,
+            0
+          ],
+          "size": [
+            0.37,
+            0.72,
+            0.38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rw_modular_ramp",
+      "file": "models/rw_modular_ramp.glb",
+      "triangles": 1116,
+      "bytes": 30764,
+      "bounds_min_m": [
+        -0.75,
+        0.0,
+        -1.35
+      ],
+      "bounds_max_m": [
+        0.75,
+        0.646,
+        1.35
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_modular_ramp",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Modular drive-on ramp, 1.5m wide, 2.7m long.",
+      "colliders": [
+        {
+          "type": "convex_mesh",
+          "source": "visual simplified by agent"
+        }
+      ]
+    },
+    {
+      "id": "rw_traction_plate",
+      "file": "models/rw_traction_plate.glb",
+      "triangles": 5724,
+      "bytes": 143348,
+      "bounds_min_m": [
+        -0.5,
+        0.002,
+        -1.2
+      ],
+      "bounds_max_m": [
+        0.5,
+        0.098,
+        1.2
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_traction_plate",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Steel traction plate; add higher-friction physical material.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.05,
+            0
+          ],
+          "size": [
+            1,
+            0.1,
+            2.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rw_road_barrier",
+      "file": "models/rw_road_barrier.glb",
+      "triangles": 560,
+      "bytes": 17120,
+      "bounds_min_m": [
+        -0.95,
+        0.0,
+        -0.3
+      ],
+      "bounds_max_m": [
+        0.95,
+        0.61,
+        0.3
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_road_barrier",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Concrete road barrier.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.3,
+            0
+          ],
+          "size": [
+            1.9,
+            0.6,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rw_warning_cone",
+      "file": "models/rw_warning_cone.glb",
+      "triangles": 288,
+      "bytes": 10504,
+      "bounds_min_m": [
+        -0.22,
+        0.0,
+        -0.22
+      ],
+      "bounds_max_m": [
+        0.22,
+        0.69,
+        0.22
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_warning_cone",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Traffic cone with reflective stripe.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.33,
+            0
+          ],
+          "size": [
+            0.44,
+            0.66,
+            0.44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rw_supply_crate",
+      "file": "models/rw_supply_crate.glb",
+      "triangles": 1620,
+      "bytes": 43028,
+      "bounds_min_m": [
+        -0.488,
+        0.0,
+        -0.488
+      ],
+      "bounds_max_m": [
+        0.488,
+        0.85,
+        0.488
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_supply_crate",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Wooden supply crate.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.425,
+            0
+          ],
+          "size": [
+            0.96,
+            0.85,
+            0.96
+          ]
+        }
+      ],
+      "mass_kg": 60
+    },
+    {
+      "id": "rw_road_segment_8m",
+      "file": "models/rw_road_segment_8m.glb",
+      "triangles": 180,
+      "bytes": 7988,
+      "bounds_min_m": [
+        -3.0,
+        -0.25,
+        -4.0
+      ],
+      "bounds_max_m": [
+        3.0,
+        0.015,
+        4.0
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_road_segment_8m",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "6m wide, 8m straight road, driving surface y=0. Tile along Z.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            -0.125,
+            0
+          ],
+          "size": [
+            6,
+            0.25,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rw_guardrail_4m",
+      "file": "models/rw_guardrail_4m.glb",
+      "triangles": 540,
+      "bytes": 15628,
+      "bounds_min_m": [
+        -0.1,
+        0.0,
+        -2.0
+      ],
+      "bounds_max_m": [
+        0.1,
+        0.85,
+        2.0
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_guardrail_4m",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "4m modular guardrail.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.5,
+            0
+          ],
+          "size": [
+            0.22,
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rw_rock_01",
+      "file": "models/rw_rock_01.glb",
+      "triangles": 80,
+      "bytes": 3288,
+      "bounds_min_m": [
+        -0.905,
+        0.0,
+        -0.785
+      ],
+      "bounds_max_m": [
+        1.115,
+        1.248,
+        0.86
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_rock_01",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Faceted terrain rock; static decoration.",
+      "colliders": [
+        {
+          "type": "convex_mesh",
+          "source": "visual"
+        }
+      ]
+    },
+    {
+      "id": "rw_rock_02",
+      "file": "models/rw_rock_02.glb",
+      "triangles": 80,
+      "bytes": 3288,
+      "bounds_min_m": [
+        -0.531,
+        0.0,
+        -0.674
+      ],
+      "bounds_max_m": [
+        0.702,
+        0.811,
+        0.718
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_rock_02",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Faceted terrain rock; static decoration.",
+      "colliders": [
+        {
+          "type": "convex_mesh",
+          "source": "visual"
+        }
+      ]
+    },
+    {
+      "id": "rw_rock_03",
+      "file": "models/rw_rock_03.glb",
+      "triangles": 80,
+      "bytes": 3288,
+      "bounds_min_m": [
+        -1.461,
+        0.0,
+        -0.596
+      ],
+      "bounds_max_m": [
+        1.14,
+        1.131,
+        0.717
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_rock_03",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Faceted terrain rock; static decoration.",
+      "colliders": [
+        {
+          "type": "convex_mesh",
+          "source": "visual"
+        }
+      ]
+    },
+    {
+      "id": "rw_pine_01",
+      "file": "models/rw_pine_01.glb",
+      "triangles": 132,
+      "bytes": 6760,
+      "bounds_min_m": [
+        -0.831,
+        0.0,
+        -0.871
+      ],
+      "bounds_max_m": [
+        0.884,
+        3.4,
+        0.871
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_pine_01",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Stylized conifer; decoration, optional trunk collider.",
+      "colliders": [
+        {
+          "type": "capsule",
+          "center": [
+            0,
+            0.85,
+            0
+          ],
+          "radius": 0.14,
+          "height": 1.7
+        }
+      ]
+    },
+    {
+      "id": "rw_pine_02",
+      "file": "models/rw_pine_02.glb",
+      "triangles": 132,
+      "bytes": 6732,
+      "bounds_min_m": [
+        -1.099,
+        0.0,
+        -1.152
+      ],
+      "bounds_max_m": [
+        1.17,
+        4.5,
+        1.152
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_pine_02",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Stylized conifer; decoration, optional trunk collider.",
+      "colliders": [
+        {
+          "type": "capsule",
+          "center": [
+            0,
+            1.125,
+            0
+          ],
+          "radius": 0.14,
+          "height": 2.25
+        }
+      ]
+    },
+    {
+      "id": "rw_cliff_chunk",
+      "file": "models/rw_cliff_chunk.glb",
+      "triangles": 764,
+      "bytes": 19200,
+      "bounds_min_m": [
+        -4.5,
+        -4.3,
+        -4.315
+      ],
+      "bounds_max_m": [
+        4.797,
+        0.039,
+        4.472
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_cliff_chunk",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "description": "Static cliff chunk: flat top y=0, cliff side +X; visual reference, level designer must build simplified ground collider.",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            -0.18,
+            0
+          ],
+          "size": [
+            9,
+            0.36,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rw_tow_hook",
+      "file": "models/rw_tow_hook.glb",
+      "triangles": 464,
+      "bytes": 14156,
+      "bounds_min_m": [
+        -0.181,
+        -0.01,
+        -0.08
+      ],
+      "bounds_max_m": [
+        0.152,
+        0.425,
+        0.08
+      ],
+      "named_nodes": [
+        {
+          "name": "rw_tow_hook",
+          "parent": "world",
+          "local_position_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "attach",
+          "parent": "rw_tow_hook",
+          "local_position_m": [
+            0.0,
+            0.43,
+            0.0
+          ]
+        }
+      ],
+      "description": "Tow hook visual; attach marker at top.",
+      "colliders": []
+    }
+  ],
+  "reference_scene": {
+    "file": "models/rw_cliff_scene_reference.glb",
+    "note": "Static composition only; use separate assets and implement physics independently."
+  }
+}

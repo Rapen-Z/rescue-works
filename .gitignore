@@ -1,0 +1,24 @@
+# Rescue Works — repository ignore rules (the Unity project adds its own in unity/RescueWorks/.gitignore)
+
+# Downloaded installers and tool caches (multi-GB, re-fetchable; never versioned)
+.tools_dl/
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated copy of the Web build used by the browser probe (tools/web_probe/make_probe.py rebuilds it)
+tools/web_probe/site/
+
+# Editor and server logs; logs kept on purpose as evidence stay versioned
+*.log
+!evidence/logs/*.log
+
+# The Web build is delivered as a ZIP with a SHA-256 record (release/README.md), not versioned
+# (continuation manual, task T00: large builds are handed over separately from the source)
+release/web/
+release/*.zip
+
+# OS
+.DS_Store
+Thumbs.db

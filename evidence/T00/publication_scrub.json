@@ -1,0 +1,8 @@
+{
+ "what": "Publication scrub before the first push: the local home path in text evidence was replaced with '~' so the public repository does not carry the macOS user name.",
+ "replaced": "the absolute path of the macOS home directory (three components) -> ~",
+ "files": 35,
+ "occurrences": 63,
+ "perFile": {},
+ "notTouched": "binary files (screenshots) and every measured value"
+}

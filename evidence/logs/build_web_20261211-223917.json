@@ -1,0 +1,30 @@
+{
+    "unityVersion": "0.1.0",
+    "target": "WebGL",
+    "configuration": "web",
+    "compression": "brotli",
+    "result": "Unknown",
+    "errors": 1,
+    "warnings": 0,
+    "seconds": 6.166050910949707,
+    "buildSeconds": 6.163418769836426,
+    "totalSizeBytes": 0,
+    "outputBytes": 0,
+    "fileCount": 0,
+    "outputDir": "~/Downloads/zcode数据/Rescue Works/release/web",
+    "files": [],
+    "settings": [
+        "scripting=IL2CPP stripping=High api=.NET Standard 2.1",
+        "compression=Brotli",
+        "exceptions=ExplicitlyThrownExceptionsOnly",
+        "debugSymbols=(default)",
+        "dataCaching=true",
+        "nameFilesAsHashes=true",
+        "webAssembly2023=true",
+        "initialMemory=64MB",
+        "maximumMemory=768MB",
+        "il2CppCodeGeneration=OptimizeSize",
+        "splashScreen=off",
+        "unityLogo=off"
+    ]
+}

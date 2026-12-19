@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.1061418">
+  <test-suite type="TestSuite" id="1000" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.106142" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1015" name="RescueWorks.Tests.EditMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.EditMode.dll" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.104175" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8925" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1016" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.104014" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1017" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.103916" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="AssetTests" fullname="RescueWorks.Tests.AssetTests" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.091485" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1011" name="AssetManifest_IsWrittenAndCountsMatch" fullname="RescueWorks.Tests.AssetTests.AssetManifest_IsWrittenAndCountsMatch" methodname="AssetManifest_IsWrittenAndCountsMatch" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="1661762012" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.005732" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="CarPrefab_HasFourWheelsAndTwoHooks" fullname="RescueWorks.Tests.AssetTests.CarPrefab_HasFourWheelsAndTwoHooks" methodname="CarPrefab_HasFourWheelsAndTwoHooks" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="2039953198" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.002941" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="ImportedPrefabs_MatchSourceTriangleCounts" fullname="RescueWorks.Tests.AssetTests.ImportedPrefabs_MatchSourceTriangleCounts" methodname="ImportedPrefabs_MatchSourceTriangleCounts" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="477361442" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.060564" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="KitLibrary_ContainsEveryStandaloneAsset" fullname="RescueWorks.Tests.AssetTests.KitLibrary_ContainsEveryStandaloneAsset" methodname="KitLibrary_ContainsEveryStandaloneAsset" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="547165628" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.012016" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="Level_L01_DataIsValid" fullname="RescueWorks.Tests.AssetTests.Level_L01_DataIsValid" methodname="Level_L01_DataIsValid" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="537537897" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.003068" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="Level_L01_DragPathIsClimbable" fullname="RescueWorks.Tests.AssetTests.Level_L01_DragPathIsClimbable" methodname="Level_L01_DragPathIsClimbable" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="1816737082" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.001059" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] drag path z=0: 2:0.00 3:0.00 4:0.00 5:-0.33 6:-0.90 7:-1.57 8:-2.27 9:-2.97 10:-3.67 11:-4.37 12:-5.07 13:-5.77 14:-6.47 15:-7.17 16:-7.87 17:-8.57 18:-9.27 19:-9.90 | worst climb 0.80 at x=6.00 | road y=0.00 bench y=-9.90 car spawn y=-9.84
+]]></output>
+            </test-case>
+            <test-case id="1010" name="Project_GameLayersExist" fullname="RescueWorks.Tests.AssetTests.Project_GameLayersExist" methodname="Project_GameLayersExist" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="896043565" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.000219" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="ToolsAndSurfaceProps_HaveNoSolidColliders_VehiclesAndObstaclesDo" fullname="RescueWorks.Tests.AssetTests.ToolsAndSurfaceProps_HaveNoSolidColliders_VehiclesAndObstaclesDo" methodname="ToolsAndSurfaceProps_HaveNoSolidColliders_VehiclesAndObstaclesDo" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="1271197492" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.000156" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="TruckPrefab_KeepsFunctionalNodesAtModelledPositions" fullname="RescueWorks.Tests.AssetTests.TruckPrefab_KeepsFunctionalNodesAtModelledPositions" methodname="TruckPrefab_KeepsFunctionalNodesAtModelledPositions" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="2071218676" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.001022" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="VehiclePrefabs_StandOnTheGroundPlane" fullname="RescueWorks.Tests.AssetTests.VehiclePrefabs_StandOnTheGroundPlane" methodname="VehiclePrefabs_StandOnTheGroundPlane" classname="RescueWorks.Tests.AssetTests" runstate="Runnable" seed="560846749" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.000815" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] rw_recovery_truck_01 world bounds (-1.285, 0.000, -2.430) .. (1.285, 2.905, 2.370) (35 renderers)
+[Test] rw_stranded_car_01 world bounds (-1.073, 0.000, -1.970) .. (1.073, 1.640, 1.935) (29 renderers)
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1012" name="RenderSetupTests" fullname="RescueWorks.Tests.RenderSetupTests" classname="RescueWorks.Tests.RenderSetupTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.012052" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1013" name="Render_AllRendererDataAssetsKeepShadowsOffVariants" fullname="RescueWorks.Tests.RenderSetupTests.Render_AllRendererDataAssetsKeepShadowsOffVariants" methodname="Render_AllRendererDataAssetsKeepShadowsOffVariants" classname="RescueWorks.Tests.RenderSetupTests" runstate="Runnable" seed="1224609647" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.006162" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Render] shadows-off variants kept on 3 renderer data object(s)
+[Setup] shadows-off variants kept on 3 of 3 renderer data asset(s)
+]]></output>
+            </test-case>
+            <test-case id="1014" name="Render_WebTemplateFillsThePageAndHasNoFullscreenButton" fullname="RescueWorks.Tests.RenderSetupTests.Render_WebTemplateFillsThePageAndHasNoFullscreenButton" methodname="Render_WebTemplateFillsThePageAndHasNoFullscreenButton" classname="RescueWorks.Tests.RenderSetupTests" runstate="Runnable" seed="301103232" result="Passed" start-time="2026-12-19 03:26:21Z" end-time="2026-12-19 03:26:21Z" duration="0.005403" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Setup] WebGL.debugSymbols is not an enum property in this Unity version; left at default
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

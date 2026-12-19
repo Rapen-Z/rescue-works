@@ -1,0 +1,3 @@
+# Asset provenance
+
+All models and UI PNGs in this kit were generated procedurally for this project using the included source script. No externally sourced meshes, commercial brand logos, third-party texture packs, stock photos or font files are included. Previews are renderings of the supplied geometry. This is a provenance record, not a legal guarantee of exclusive rights or trademark clearance. Before publication, retain generation records and verify all later third-party assets, plugin/model-generation terms, dependencies and the platform's AI disclosure requirements. Record any modifications and imported assets in the project's own license manifest.

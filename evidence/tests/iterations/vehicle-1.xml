@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-12 03:58:17Z" end-time="2026-12-12 03:58:22Z" duration="5.1490556">
+  <test-suite type="TestSuite" id="1021" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-12 03:58:17Z" end-time="2026-12-12 03:58:22Z" duration="5.149056" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1016" name="RescueWorks.Tests.PlayMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.PlayMode.dll" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-12 03:58:17Z" end-time="2026-12-12 03:58:22Z" duration="5.146593" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="85383" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1017" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-12 03:58:17Z" end-time="2026-12-12 03:58:22Z" duration="5.146298" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1018" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-12 03:58:17Z" end-time="2026-12-12 03:58:22Z" duration="5.146092" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1011" name="VehicleTests" fullname="RescueWorks.Tests.VehicleTests" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-12 03:58:17Z" end-time="2026-12-12 03:58:22Z" duration="5.145648" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1015" name="Diag_SuspensionAndGripSweep" fullname="RescueWorks.Tests.VehicleTests.Diag_SuspensionAndGripSweep" methodname="Diag_SuspensionAndGripSweep" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="1422052530" result="Passed" start-time="2026-12-12 03:58:17Z" end-time="2026-12-12 03:58:17Z" duration="0.115916" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[diagnostic run; see log]]></message>
+              </reason>
+              <output><![CDATA[[Test] suspension sweep
+    origin-0.10          bodyY=0.149 pitch=0.0 originY=0.629 spring=78463 target=0.5 | FL:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+    origin-0.05          bodyY=0.099 pitch=0.0 originY=0.629 spring=78463 target=0.5 | FL:F=6330N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6330N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+    origin+0.00          bodyY=0.049 pitch=0.0 originY=0.629 spring=78463 target=0.5 | FL:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+    origin+0.05          bodyY=-0.001 pitch=0.0 originY=0.629 spring=78463 target=0.5 | FL:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+    origin+0.10          bodyY=-0.051 pitch=0.0 originY=0.629 spring=78463 target=0.5 | FL:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+    spring x0.5          bodyY=0.049 pitch=0.0 originY=0.629 spring=39231 target=0.5 | FL:F=6807N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6807N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5534N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5534N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+    spring x2.0          bodyY=0.049 pitch=0.0 originY=0.629 spring=156925 target=0.5 | FL:F=5602N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=5602N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=4554N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=4554N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+    target0.1            bodyY=0.161 pitch=0.0 originY=0.741 spring=78463 target=0.1 | FL:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+    target0.9            bodyY=-0.063 pitch=0.0 originY=0.517 spring=78463 target=0.9 | FL:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+    car origin-0.10      bodyY=0.140 pitch=0.0 originY=0.459 spring=39972 target=0.5 | FL:F=2498N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  FR:F=2498N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RL:F=2292N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RR:F=2292N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  
+    car origin+0.10      bodyY=-0.060 pitch=0.0 originY=0.459 spring=39972 target=0.5 | FL:F=2498N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  FR:F=2498N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RL:F=2292N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RR:F=2292N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  
+
+[Test] ice truck under 20 kN sideways (mass 2900 kg)
+    t=0.4s dx=-0.002 v=(0.023, 0.001, 0.000)
+    t=0.8s dx=-0.001 v=(0.008, 0.000, 0.000)
+    t=1.2s dx=0.000 v=(0.004, 0.000, 0.000)
+    t=1.6s dx=0.001 v=(0.003, 0.000, 0.000)
+    t=2.0s dx=0.002 v=(0.003, 0.000, 0.000)
+[Test] wheels: FL:F=7108N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=5579N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5763N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=4521N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+]]></output>
+            </test-case>
+            <test-case id="1014" name="Vehicle_FreeTruckIsPulledByItsOwnWinchAgainstAFixedAnchor" fullname="RescueWorks.Tests.VehicleTests.Vehicle_FreeTruckIsPulledByItsOwnWinchAgainstAFixedAnchor" methodname="Vehicle_FreeTruckIsPulledByItsOwnWinchAgainstAFixedAnchor" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="1381498547" result="Failed" start-time="2026-12-12 03:58:17Z" end-time="2026-12-12 03:58:17Z" duration="0.018857" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  truck without parking brake is dragged toward the anchor
+  Expected: less than -1.0f
+  But was:  0.00666123629f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.VehicleTests+<Vehicle_FreeTruckIsPulledByItsOwnWinchAgainstAFixedAnchor>d__9.MoveNext () [0x00394] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/VehicleTests.cs:244
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Test] free truck on the winch
+    t=0.02s T=0.0kN dz=0.000 v=(0.000, 0.000, 0.000) sleeping=False F=(0, 0, 0)
+    t=0.04s T=0.0kN dz=0.000 v=(0.000, 0.000, 0.000) sleeping=False F=(0, 0, 0)
+    t=0.06s T=0.0kN dz=0.000 v=(0.000, 0.000, 0.000) sleeping=False F=(0, 0, 0)
+    t=0.08s T=0.0kN dz=0.000 v=(0.000, 0.000, 0.000) sleeping=False F=(0, 0, 0)
+    t=0.10s T=0.0kN dz=0.000 v=(0.000, 0.000, 0.000) sleeping=False F=(0, 0, 0)
+    t=0.12s T=0.0kN dz=0.000 v=(0.000, 0.000, 0.000) sleeping=False F=(0, 0, 0)
+    t=0.50s T=22.5kN dz=0.006 v=(0.000, -0.021, -0.171) sleeping=False F=(0, -1113, -22449)
+    t=1.00s T=24.0kN dz=0.008 v=(0.000, 0.003, 0.012) sleeping=False F=(-1, -1094, -23975)
+    t=1.50s T=24.0kN dz=0.008 v=(0.000, 0.000, -0.002) sleeping=False F=(-1, -1098, -23975)
+    t=2.00s T=24.0kN dz=0.007 v=(0.000, 0.000, -0.001) sleeping=False F=(-1, -1098, -23975)
+    t=2.50s T=24.0kN dz=0.007 v=(0.000, 0.000, -0.001) sleeping=False F=(-2, -1098, -23975)
+    t=3.00s T=24.0kN dz=0.007 v=(0.000, 0.000, -0.001) sleeping=False F=(-2, -1098, -23975)
+[Test] wheels: FL:F=2877N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=0  FR:F=2869N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=0  RL:F=9126N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=0  RR:F=9120N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=0  
+]]></output>
+            </test-case>
+            <test-case id="1013" name="Vehicle_Realtime_TruckDrivesAndTheCarRolls" fullname="RescueWorks.Tests.VehicleTests.Vehicle_Realtime_TruckDrivesAndTheCarRolls" methodname="Vehicle_Realtime_TruckDrivesAndTheCarRolls" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="2045530325" result="Failed" start-time="2026-12-12 03:58:17Z" end-time="2026-12-12 03:58:22Z" duration="4.993089" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  truck drives forward under full throttle for 3 s (realtime)
+  Expected: greater than 3.0f
+  But was:  0.0f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.VehicleTests+<Vehicle_Realtime_TruckDrivesAndTheCarRolls>d__8.MoveNext () [0x007f0] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/VehicleTests.cs:198
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Test] realtime settled: truck=(-20.000, 0.049, -20.000) low=0.099 high=-0.001 car=(0.000, 0.040, -20.000) slopeCar=(60.000, 3.452, 18.239) (slopeCar moved 0.00 during settle)
+[Test] truck wheels: FL:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6331N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5147N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5147N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+[Test] realtime t=0.5s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+[Test] realtime t=1.0s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+[Test] realtime t=1.5s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+[Test] realtime t=2.0s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+[Test] realtime t=2.5s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+[Test] realtime t=3.0s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+[Test] realtime result: truck dz=0.00 v=0.00 | car pulled dz=0.00 | slope car dz=0.00
+[Test] truck wheels: FL:F=6330N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=750  FR:F=6330N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=750  RL:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=750  RR:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=750  
+[Test] car wheels: FL:F=2199N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  FR:F=2199N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RL:F=2611N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RR:F=2611N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  
+[Test] slope wheels: FL:F=2662N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  FR:F=2662N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RL:F=2025N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RR:F=2025N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  
+]]></output>
+            </test-case>
+            <test-case id="1012" name="Vehicle_TruckDrivesAndTheCarRollsFreely" fullname="RescueWorks.Tests.VehicleTests.Vehicle_TruckDrivesAndTheCarRollsFreely" methodname="Vehicle_TruckDrivesAndTheCarRollsFreely" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="14505570" result="Failed" start-time="2026-12-12 03:58:22Z" end-time="2026-12-12 03:58:22Z" duration="0.014138" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  truck drives forward under full throttle for 3 s
+  Expected: greater than 5.0f
+  But was:  0.0f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.VehicleTests+<Vehicle_TruckDrivesAndTheCarRollsFreely>d__7.MoveNext () [0x006ea] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/VehicleTests.cs:138
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Test] settled: truck=(-20.000, 0.049, -20.000) car=(0.000, 0.040, -20.000) slopeCar=(60.000, 3.452, 18.238) asleep=False/False/False
+[Test] truck wheels: FL:F=6324N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  FR:F=6324N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RL:F=5140N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  RR:F=5140N slipF=0.00 slipS=0.00 rpm=0.0 brake=4506 motor=0  
+[Test] car wheels: FL:F=2497N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  FR:F=2497N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RL:F=2291N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RR:F=2291N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  
+[Test] drive/roll trace
+    t=0.5s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+    t=1.0s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+    t=1.5s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+    t=2.0s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+    t=2.5s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+    t=3.0s truck v=0.00 dz=0.00 | car dz=0.00 v=0.00 | slope dz=0.00 v=0.00
+[Test] result: truck dz=0.00 v=0.00 | car pulled dz=0.00 v=0.00 | slope car dz=0.00
+[Test] truck wheels: FL:F=6330N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=750  FR:F=6330N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=750  RL:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=750  RR:F=5146N slipF=0.00 slipS=0.00 rpm=0.0 brake=6 motor=750  
+[Test] car wheels: FL:F=2199N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  FR:F=2199N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RL:F=2611N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RR:F=2611N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  
+[Test] slope wheels: FL:F=2662N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  FR:F=2662N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RL:F=2025N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  RR:F=2025N slipF=0.00 slipS=0.00 rpm=0.0 brake=10 motor=0  
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

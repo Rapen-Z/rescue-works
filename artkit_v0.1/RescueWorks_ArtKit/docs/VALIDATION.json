@@ -1,0 +1,311 @@
+{
+  "models": [
+    {
+      "file": "rw_cliff_chunk.glb",
+      "bytes": 19200,
+      "nodes": 6,
+      "geometry_count": 4,
+      "triangles": 764,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_cliff_scene_reference.glb",
+      "bytes": 574884,
+      "nodes": 134,
+      "geometry_count": 133,
+      "triangles": 32292,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_ground_anchor.glb",
+      "bytes": 27940,
+      "nodes": 7,
+      "geometry_count": 4,
+      "triangles": 972,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_guardrail_4m.glb",
+      "bytes": 15628,
+      "nodes": 5,
+      "geometry_count": 3,
+      "triangles": 540,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_modular_ramp.glb",
+      "bytes": 30764,
+      "nodes": 5,
+      "geometry_count": 3,
+      "triangles": 1116,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_pine_01.glb",
+      "bytes": 6760,
+      "nodes": 5,
+      "geometry_count": 3,
+      "triangles": 132,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_pine_02.glb",
+      "bytes": 6732,
+      "nodes": 5,
+      "geometry_count": 3,
+      "triangles": 132,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_pulley.glb",
+      "bytes": 17540,
+      "nodes": 8,
+      "geometry_count": 4,
+      "triangles": 580,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_recovery_truck_01.glb",
+      "bytes": 237732,
+      "nodes": 48,
+      "geometry_count": 35,
+      "triangles": 12248,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_road_barrier.glb",
+      "bytes": 17120,
+      "nodes": 5,
+      "geometry_count": 3,
+      "triangles": 560,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_road_segment_8m.glb",
+      "bytes": 7988,
+      "nodes": 5,
+      "geometry_count": 3,
+      "triangles": 180,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_rock_01.glb",
+      "bytes": 3288,
+      "nodes": 3,
+      "geometry_count": 1,
+      "triangles": 80,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_rock_02.glb",
+      "bytes": 3288,
+      "nodes": 3,
+      "geometry_count": 1,
+      "triangles": 80,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_rock_03.glb",
+      "bytes": 3288,
+      "nodes": 3,
+      "geometry_count": 1,
+      "triangles": 80,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_stranded_car_01.glb",
+      "bytes": 93096,
+      "nodes": 40,
+      "geometry_count": 29,
+      "triangles": 6112,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_supply_crate.glb",
+      "bytes": 43028,
+      "nodes": 5,
+      "geometry_count": 3,
+      "triangles": 1620,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_tow_hook.glb",
+      "bytes": 14156,
+      "nodes": 5,
+      "geometry_count": 2,
+      "triangles": 464,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_traction_plate.glb",
+      "bytes": 143348,
+      "nodes": 5,
+      "geometry_count": 3,
+      "triangles": 5724,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    },
+    {
+      "file": "rw_warning_cone.glb",
+      "bytes": 10504,
+      "nodes": 5,
+      "geometry_count": 3,
+      "triangles": 288,
+      "named_nodes_missing": [],
+      "status": "GLB header, re-import, finite bounds and declared node names passed"
+    }
+  ],
+  "ui": [
+    {
+      "file": "button_primary.png",
+      "size": [
+        256,
+        64
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "button_secondary.png",
+      "size": [
+        256,
+        64
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_anchor.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_camera.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_check.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_coin.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_pause.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_play.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_retry.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_star.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_steer.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_warning.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "icon_winch.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    },
+    {
+      "file": "panel_nineslice.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "status": "passed"
+    }
+  ],
+  "not_tested": [
+    "Unity Editor import",
+    "Blender conversion",
+    "real-time rendering",
+    "gameplay physics",
+    "Web build performance",
+    "CrazyGames review"
+  ]
+}

@@ -1,0 +1,678 @@
+{
+  "id": "L01_cliff_rescue",
+  "title": "Cliff Edge Rescue",
+  "region": "mountain_road",
+  "briefing": "A car skidded through the broken guardrail and slid down onto the scree bench below the cliff. A debris ramp links the bench to the road edge. Get the car back to the safe zone.",
+  "truck": {
+    "prefab": "rw_recovery_truck_01",
+    "pose": {
+      "position": [
+        0.9,
+        0.06,
+        -16.0
+      ],
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0
+    }
+  },
+  "targets": [
+    {
+      "prefab": "rw_stranded_car_01",
+      "pose": {
+        "position": [
+          20.5,
+          -9.84,
+          0.0
+        ],
+        "pitch": 0,
+        "yaw": 90,
+        "roll": 0
+      }
+    }
+  ],
+  "safeZone": {
+    "center": [
+      0.5,
+      0.0,
+      0.0
+    ],
+    "size": [
+      7.4,
+      2.0,
+      12.0
+    ],
+    "yaw": 0
+  },
+  "budget": {
+    "anchor": 2,
+    "pulley": 2
+  },
+  "failY": -18.0,
+  "winHoldTime": 1.2,
+  "ropeMaxLength": 40.0,
+  "winchMaxTensionN": 12000.0,
+  "stars": {
+    "leanGearMaxTools": 2,
+    "zeroDamageBelow": 0.06,
+    "timeTargetSec": 180.0
+  },
+  "terrain": {
+    "profileDx": [
+      0.0,
+      0.8,
+      1.4,
+      2.8,
+      3.4
+    ],
+    "profileDrop": [
+      0.0,
+      0.4,
+      0.8,
+      3.0,
+      3.6
+    ],
+    "talusSlope": 0.5,
+    "valleyDepth": 24.0,
+    "benches": [
+      {
+        "cx": 20.5,
+        "cz": 0.0,
+        "inner": 2.8,
+        "outer": 5.5,
+        "y": -9.9
+      }
+    ],
+    "ramps": [
+      {
+        "x0": 5.9,
+        "y0": -0.8,
+        "x1": 18.9,
+        "y1": -9.9,
+        "z": 0.0,
+        "halfWidth": 3.6
+      }
+    ]
+  },
+  "props": [
+    {
+      "prefab": "rw_road_segment_8m",
+      "pose": {
+        "position": [
+          0,
+          0,
+          -60
+        ],
+        "yaw": 0
+      },
+      "count": 16,
+      "step": [
+        0,
+        0,
+        8
+      ],
+      "noCollider": true
+    },
+    {
+      "prefab": "rw_guardrail_4m",
+      "pose": {
+        "position": [
+          3.35,
+          0,
+          -62
+        ],
+        "yaw": 0
+      },
+      "count": 15,
+      "step": [
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "prefab": "rw_guardrail_4m",
+      "pose": {
+        "position": [
+          3.35,
+          0,
+          6
+        ],
+        "yaw": 0
+      },
+      "count": 15,
+      "step": [
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "prefab": "rw_warning_cone",
+      "pose": {
+        "position": [
+          3.2,
+          0.02,
+          -5.2
+        ],
+        "yaw": 0
+      },
+      "dynamicObject": true,
+      "mass": 3
+    },
+    {
+      "prefab": "rw_warning_cone",
+      "pose": {
+        "position": [
+          2.1,
+          0.02,
+          -3.6
+        ],
+        "yaw": 30
+      },
+      "dynamicObject": true,
+      "mass": 3
+    },
+    {
+      "prefab": "rw_warning_cone",
+      "pose": {
+        "position": [
+          2.5,
+          0.02,
+          4.6
+        ],
+        "yaw": -20
+      },
+      "dynamicObject": true,
+      "mass": 3
+    },
+    {
+      "prefab": "rw_warning_cone",
+      "pose": {
+        "position": [
+          3.3,
+          0.02,
+          5.6
+        ],
+        "yaw": 50
+      },
+      "dynamicObject": true,
+      "mass": 3
+    },
+    {
+      "prefab": "rw_traction_plate",
+      "pose": {
+        "position": [
+          1.7,
+          0,
+          -2.6
+        ],
+        "yaw": 12
+      },
+      "noCollider": true
+    },
+    {
+      "prefab": "rw_supply_crate",
+      "pose": {
+        "position": [
+          -2.2,
+          0.05,
+          -17
+        ],
+        "yaw": 20
+      },
+      "dynamicObject": true,
+      "mass": 60
+    },
+    {
+      "prefab": "rw_road_barrier",
+      "pose": {
+        "position": [
+          -2,
+          0,
+          62.5
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "prefab": "rw_road_barrier",
+      "pose": {
+        "position": [
+          0,
+          0,
+          62.5
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "prefab": "rw_road_barrier",
+      "pose": {
+        "position": [
+          2,
+          0,
+          62.5
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "prefab": "rw_road_barrier",
+      "pose": {
+        "position": [
+          -2,
+          0,
+          -62.5
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "prefab": "rw_road_barrier",
+      "pose": {
+        "position": [
+          0,
+          0,
+          -62.5
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "prefab": "rw_road_barrier",
+      "pose": {
+        "position": [
+          2,
+          0,
+          -62.5
+        ],
+        "yaw": 0
+      }
+    },
+    {
+      "prefab": "rw_pine_02",
+      "pose": {
+        "position": [
+          -6.2,
+          0,
+          -60
+        ],
+        "yaw": 0
+      },
+      "count": 16,
+      "step": [
+        0,
+        0,
+        8
+      ],
+      "snapToTerrain": true,
+      "jitter": 0.5,
+      "yawJitter": 180,
+      "scaleJitter": 0.3,
+      "seed": 3
+    },
+    {
+      "prefab": "rw_pine_01",
+      "pose": {
+        "position": [
+          -5.2,
+          0,
+          -56
+        ],
+        "yaw": 0
+      },
+      "count": 14,
+      "step": [
+        0,
+        0,
+        8.5
+      ],
+      "snapToTerrain": true,
+      "jitter": 0.4,
+      "yawJitter": 180,
+      "scaleJitter": 0.25,
+      "seed": 4
+    },
+    {
+      "prefab": "rw_pine_02",
+      "pose": {
+        "position": [
+          -27,
+          0,
+          -90
+        ],
+        "yaw": 0
+      },
+      "count": 21,
+      "step": [
+        0,
+        0,
+        9
+      ],
+      "snapToTerrain": true,
+      "jitter": 4,
+      "yawJitter": 180,
+      "scaleJitter": 0.4,
+      "scale": 1.3,
+      "seed": 5
+    },
+    {
+      "prefab": "rw_pine_01",
+      "pose": {
+        "position": [
+          -36,
+          0,
+          -86
+        ],
+        "yaw": 0
+      },
+      "count": 20,
+      "step": [
+        0,
+        0,
+        9
+      ],
+      "snapToTerrain": true,
+      "jitter": 4,
+      "yawJitter": 180,
+      "scaleJitter": 0.4,
+      "scale": 1.5,
+      "seed": 6
+    },
+    {
+      "prefab": "rw_pine_02",
+      "pose": {
+        "position": [
+          96,
+          0,
+          -94
+        ],
+        "yaw": 0
+      },
+      "count": 28,
+      "step": [
+        0,
+        0,
+        7
+      ],
+      "snapToTerrain": true,
+      "jitter": 6,
+      "yawJitter": 180,
+      "scaleJitter": 0.5,
+      "scale": 2.2,
+      "seed": 14
+    },
+    {
+      "prefab": "rw_pine_02",
+      "pose": {
+        "position": [
+          112,
+          0,
+          -90
+        ],
+        "yaw": 0
+      },
+      "count": 26,
+      "step": [
+        0,
+        0,
+        7.3
+      ],
+      "snapToTerrain": true,
+      "jitter": 7,
+      "yawJitter": 180,
+      "scaleJitter": 0.5,
+      "scale": 2.6,
+      "seed": 15
+    },
+    {
+      "prefab": "rw_rock_01",
+      "pose": {
+        "position": [
+          13,
+          0,
+          -40
+        ],
+        "yaw": 0
+      },
+      "count": 4,
+      "step": [
+        0,
+        0,
+        9
+      ],
+      "snapToTerrain": true,
+      "jitter": 3,
+      "yawJitter": 180,
+      "scaleJitter": 0.5,
+      "seed": 7
+    },
+    {
+      "prefab": "rw_rock_01",
+      "pose": {
+        "position": [
+          13,
+          0,
+          16
+        ],
+        "yaw": 0
+      },
+      "count": 4,
+      "step": [
+        0,
+        0,
+        9
+      ],
+      "snapToTerrain": true,
+      "jitter": 3,
+      "yawJitter": 180,
+      "scaleJitter": 0.5,
+      "seed": 8
+    },
+    {
+      "prefab": "rw_rock_02",
+      "pose": {
+        "position": [
+          22,
+          0,
+          -40
+        ],
+        "yaw": 0
+      },
+      "count": 4,
+      "step": [
+        0,
+        0,
+        9
+      ],
+      "snapToTerrain": true,
+      "jitter": 4,
+      "yawJitter": 180,
+      "scaleJitter": 0.6,
+      "seed": 9
+    },
+    {
+      "prefab": "rw_rock_02",
+      "pose": {
+        "position": [
+          22,
+          0,
+          16
+        ],
+        "yaw": 0
+      },
+      "count": 4,
+      "step": [
+        0,
+        0,
+        9
+      ],
+      "snapToTerrain": true,
+      "jitter": 4,
+      "yawJitter": 180,
+      "scaleJitter": 0.6,
+      "seed": 10
+    },
+    {
+      "prefab": "rw_rock_03",
+      "pose": {
+        "position": [
+          9,
+          0,
+          -36
+        ],
+        "yaw": 0
+      },
+      "count": 3,
+      "step": [
+        0,
+        0,
+        9
+      ],
+      "snapToTerrain": true,
+      "jitter": 1.4,
+      "yawJitter": 180,
+      "scaleJitter": 0.5,
+      "seed": 11
+    },
+    {
+      "prefab": "rw_rock_03",
+      "pose": {
+        "position": [
+          9,
+          0,
+          18
+        ],
+        "yaw": 0
+      },
+      "count": 3,
+      "step": [
+        0,
+        0,
+        9
+      ],
+      "snapToTerrain": true,
+      "jitter": 1.4,
+      "yawJitter": 180,
+      "scaleJitter": 0.5,
+      "seed": 12
+    },
+    {
+      "prefab": "rw_rock_02",
+      "pose": {
+        "position": [
+          12.2,
+          0,
+          6.2
+        ],
+        "yaw": 200
+      },
+      "scale": 1.25,
+      "snapToTerrain": true
+    },
+    {
+      "prefab": "rw_rock_01",
+      "pose": {
+        "position": [
+          23.2,
+          0,
+          -6.6
+        ],
+        "yaw": 40,
+        "pitch": 0,
+        "roll": 0
+      },
+      "scale": 1.5,
+      "snapToTerrain": true
+    },
+    {
+      "prefab": "rw_rock_03",
+      "pose": {
+        "position": [
+          22.8,
+          0,
+          6.8
+        ],
+        "yaw": 110,
+        "pitch": 0,
+        "roll": 0
+      },
+      "scale": 1.3,
+      "snapToTerrain": true
+    }
+  ],
+  "staticAnchors": [],
+  "solutions": [
+    {
+      "name": "direct_pull",
+      "summary": "Back the truck into the broken-guardrail gap, a few metres from the edge, with the rear winch facing the debris ramp: the line lies along the ramp and drags the car straight up onto the road between the truck and the cliff.",
+      "truck": {
+        "position": [
+          -2.5,
+          0.06,
+          3.5
+        ],
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0
+      },
+      "tools": [],
+      "link": [
+        "winch",
+        "target:rear"
+      ],
+      "winchSeconds": 75,
+      "settleSeconds": 1.5
+    },
+    {
+      "name": "anchor_pulley",
+      "summary": "Plant an anchor at the gap, clip a pulley onto it and route the line through it: the truck pulls from the road far behind the edge and the car still comes straight up the ramp.",
+      "truck": {
+        "position": [
+          -1.0,
+          0.06,
+          -14.0
+        ],
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0
+      },
+      "tools": [
+        {
+          "type": "anchor",
+          "position": [
+            -1.2,
+            0.0,
+            0.0
+          ],
+          "yaw": 0,
+          "onAnchor": 0
+        },
+        {
+          "type": "pulley",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "onAnchor": 0
+        }
+      ],
+      "link": [
+        "winch",
+        "pulley0:sheave",
+        "target:rear"
+      ],
+      "winchSeconds": 75,
+      "settleSeconds": 1.5
+    }
+  ],
+  "hints": [
+    "Drive to the broken guardrail. The winch is on the back of the truck: reverse in so the rear faces the gap, a few metres from the edge.",
+    "Press B to open Build mode. Click the winch on the back of the truck, then the car's tow hook; the line connects as soon as the hook is clicked.",
+    "Press B to drive again, then hold E to winch. Watch the tension meter; the line should lie along the debris ramp, not across the guardrail.",
+    "No room to park? In Build mode press 2 to plant an anchor at the gap, 3 to clip a pulley onto it, then route the line through the pulley."
+  ]
+}

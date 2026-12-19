@@ -1,0 +1,13 @@
+{
+ "task": "T00",
+ "branch": "main",
+ "baselineRef": "refs/tags/t00-baseline",
+ "note": "The baseline is the root commit on main, tagged t00-baseline. Its full SHA, the remote and the push result are recorded by the status commit that follows the first push.",
+ "identity": {
+  "name": "Rapen-Z",
+  "email": "235746599+Rapen-Z@users.noreply.github.com",
+  "scope": "repository-local git config"
+ },
+ "remote": null,
+ "push": "IN_PROGRESS"
+}

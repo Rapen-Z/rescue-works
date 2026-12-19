@@ -1,0 +1,7 @@
+2026-12-05T07:29:33 L01_cliff_rescue
+direct_pull: state=Running after 75.0s stars=0 peakTensionKN=32.0 damageCar=1.000 damageTruck=1.000 toolsUsed=0
+    car=(13.91, -6.94, 1.29) yaw=121 pitch=29
+    truck=(-1.88, -0.59, 59.94) yaw=180 pitch=-1 truckMoved=51.95m inZone=False fail=None
+anchor_pulley: state=Won after 4.0s stars=2 peakTensionKN=32.0 damageCar=1.000 damageTruck=0.224 toolsUsed=2
+    car=(-1.65, -0.40, 1.22) yaw=-5 pitch=2
+    truck=(-1.00, -0.59, -11.26) yaw=0 pitch=2 truckMoved=1.51m inZone=True fail=None

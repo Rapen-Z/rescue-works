@@ -1,0 +1,522 @@
+{
+ "frames": 494,
+ "draws": 107941,
+ "tris": 29091396,
+ "glErrors": [],
+ "programs": [
+  {
+   "id": 0,
+   "draws": 42834,
+   "tris": 13205456,
+   "lines": 0,
+   "link": true,
+   "targets": {
+    "fbo depth=tex#1 DEPTH_COMPONENT16 1024x1024 color=tex#2 0x400 1024xundefined": 42834
+   },
+   "samplers": [
+    "_ShadowBias:(type 35666)"
+   ],
+   "vs": [
+    "unity_SHAr",
+    "hlslcc",
+    "_ShadowBias",
+    "_LightDirection"
+   ],
+   "fs": [],
+   "fsLen": 232,
+   "vsLen": 3411,
+   "fbStatus": 36053,
+   "overrideCompare": null,
+   "stage": [
+    {
+     "t": 3824,
+     "frame": 420,
+     "prog": 0,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1024x1024",
+     "fb": "fbo",
+     "depthFunc": 515,
+     "depthMask": true,
+     "colorMask": "falsefalsefalsefalse",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    },
+    {
+     "t": 4325,
+     "frame": 480,
+     "prog": 0,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1024x1024",
+     "fb": "fbo",
+     "depthFunc": 515,
+     "depthMask": true,
+     "colorMask": "falsefalsefalsefalse",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "draws": 61235,
+   "tris": 15311432,
+   "lines": 0,
+   "link": true,
+   "targets": {
+    "fbo depth=tex#3 DEPTH32F_STENCIL8 1024x576 color=tex#4 0x8c3a 1024x576": 61235
+   },
+   "samplers": [
+    "hlslcc_zcmp_MainLightShadowmapTexture:2DShadow@unit5 -> tex#1 DEPTH_COMPONENT16 1024x1024 compareMode=34894 compareFunc=515 min=9729 mag=9729",
+    "hlslcc_mtx4x4_MainLightWorldToShadow:(type 35666)",
+    "Xhlslcc_UnusedX_CascadeShadowSplitSpheres0:(type 35666)",
+    "Xhlslcc_UnusedX_CascadeShadowSplitSpheres1:(type 35666)",
+    "Xhlslcc_UnusedX_CascadeShadowSplitSpheres2:(type 35666)",
+    "Xhlslcc_UnusedX_CascadeShadowSplitSpheres3:(type 35666)",
+    "Xhlslcc_UnusedX_CascadeShadowSplitSphereRadii:(type 35666)",
+    "Xhlslcc_UnusedX_MainLightShadowOffset0:(type 35666)",
+    "Xhlslcc_UnusedX_MainLightShadowOffset1:(type 35666)",
+    "_MainLightShadowParams:(type 35666)",
+    "Xhlslcc_UnusedX_MainLightShadowmapSize:(type 35666)",
+    "Xhlslcc_UnusedX_AdditionalShadowOffset0:(type 35666)",
+    "Xhlslcc_UnusedX_AdditionalShadowOffset1:(type 35666)",
+    "Xhlslcc_UnusedX_AdditionalShadowFadeParams:(type 35666)",
+    "Xhlslcc_UnusedX_AdditionalShadowmapSize:(type 35666)"
+   ],
+   "vs": [
+    "unity_SHAr",
+    "_BaseMap",
+    "hlslcc",
+    "_MainLightShadowParams",
+    "_MainLightWorldToShadow",
+    "_MainLightShadowOffset0",
+    "_AdditionalShadowOffset0"
+   ],
+   "fs": [
+    "_MainLightPosition",
+    "_MainLightColor",
+    "unity_SHAr",
+    "_BaseMap",
+    "hlslcc",
+    "_MainLightShadowParams",
+    "_MainLightWorldToShadow",
+    "_MainLightShadowOffset0",
+    "_AdditionalShadowOffset0",
+    "hlslcc_zcmp_MainLightShadowmapTexture"
+   ],
+   "fsLen": 15655,
+   "vsLen": 5146,
+   "fbStatus": 36053,
+   "overrideCompare": null,
+   "stage": [
+    {
+     "t": 3825,
+     "frame": 420,
+     "prog": 1,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1024x576",
+     "fb": "fbo",
+     "depthFunc": 515,
+     "depthMask": true,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    },
+    {
+     "t": 4327,
+     "frame": 480,
+     "prog": 1,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1024x576",
+     "fb": "fbo",
+     "depthFunc": 515,
+     "depthMask": true,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "draws": 242,
+   "tris": 406560,
+   "lines": 0,
+   "link": true,
+   "targets": {
+    "fbo depth=tex#3 DEPTH32F_STENCIL8 1024x576 color=tex#4 0x8c3a 1024x576": 242
+   },
+   "samplers": [],
+   "vs": [
+    "hlslcc"
+   ],
+   "fs": [],
+   "fsLen": 1892,
+   "vsLen": 9557,
+   "fbStatus": 36053,
+   "overrideCompare": null,
+   "stage": [
+    {
+     "t": 3826,
+     "frame": 420,
+     "prog": 2,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1024x576",
+     "fb": "fbo",
+     "depthFunc": 515,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    },
+    {
+     "t": 4328,
+     "frame": 480,
+     "prog": 2,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1024x576",
+     "fb": "fbo",
+     "depthFunc": 515,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "draws": 242,
+   "tris": 484,
+   "lines": 0,
+   "link": true,
+   "targets": {
+    "fbo depth=tex#3 DEPTH32F_STENCIL8 1024x576 color=tex#4 0x8c3a 1024x576": 242
+   },
+   "samplers": [],
+   "vs": [
+    "unity_SHAr",
+    "_BaseMap",
+    "hlslcc"
+   ],
+   "fs": [
+    "_BaseMap",
+    "hlslcc"
+   ],
+   "fsLen": 1019,
+   "vsLen": 3226,
+   "fbStatus": 36053,
+   "overrideCompare": null,
+   "stage": [
+    {
+     "t": 3826,
+     "frame": 420,
+     "prog": 3,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1024x576",
+     "fb": "fbo",
+     "depthFunc": 515,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    },
+    {
+     "t": 4330,
+     "frame": 480,
+     "prog": 3,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1024x576",
+     "fb": "fbo",
+     "depthFunc": 515,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "draws": 242,
+   "tris": 242,
+   "lines": 0,
+   "link": true,
+   "targets": {
+    "fbo depth=renderbuffer color=tex#5 B10G11R11F 1280x720": 242
+   },
+   "samplers": [],
+   "vs": [],
+   "fs": [
+    "_BlitTexture"
+   ],
+   "fsLen": 409,
+   "vsLen": 697,
+   "fbStatus": 36053,
+   "overrideCompare": null,
+   "stage": [
+    {
+     "t": 3827,
+     "frame": 420,
+     "prog": 4,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1280x720",
+     "fb": "fbo",
+     "depthFunc": 519,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    },
+    {
+     "t": 4331,
+     "frame": 480,
+     "prog": 4,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1280x720",
+     "fb": "fbo",
+     "depthFunc": 519,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "draws": 2420,
+   "tris": 41624,
+   "lines": 0,
+   "link": true,
+   "targets": {
+    "fbo depth=renderbuffer color=tex#5 B10G11R11F 1280x720": 2420
+   },
+   "samplers": [],
+   "vs": [
+    "_Color",
+    "hlslcc"
+   ],
+   "fs": [],
+   "fsLen": 754,
+   "vsLen": 3100,
+   "fbStatus": 36053,
+   "overrideCompare": null,
+   "stage": [
+    {
+     "t": 3828,
+     "frame": 420,
+     "prog": 5,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1280x720",
+     "fb": "fbo",
+     "depthFunc": 519,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": true,
+     "stencilFunc": 519,
+     "stencilRef": 0,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    },
+    {
+     "t": 4332,
+     "frame": 480,
+     "prog": 5,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1280x720",
+     "fb": "fbo",
+     "depthFunc": 519,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": true,
+     "stencilFunc": 519,
+     "stencilRef": 0,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "draws": 484,
+   "tris": 125356,
+   "lines": 0,
+   "link": true,
+   "targets": {
+    "fbo depth=renderbuffer color=tex#5 B10G11R11F 1280x720": 484
+   },
+   "samplers": [],
+   "vs": [
+    "hlslcc"
+   ],
+   "fs": [],
+   "fsLen": 564,
+   "vsLen": 6492,
+   "fbStatus": 36053,
+   "overrideCompare": null,
+   "stage": [
+    {
+     "t": 3829,
+     "frame": 420,
+     "prog": 6,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1280x720",
+     "fb": "fbo",
+     "depthFunc": 519,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": true,
+     "stencilFunc": 519,
+     "stencilRef": 0,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    },
+    {
+     "t": 4333,
+     "frame": 480,
+     "prog": 6,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1280x720",
+     "fb": "fbo",
+     "depthFunc": 519,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": true,
+     "stencilFunc": 519,
+     "stencilRef": 0,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "draws": 242,
+   "tris": 242,
+   "lines": 0,
+   "link": null,
+   "targets": {
+    "default": 242
+   },
+   "samplers": [],
+   "vs": [],
+   "fs": [],
+   "fsLen": 335,
+   "vsLen": 237,
+   "fbStatus": null,
+   "overrideCompare": null,
+   "stage": [
+    {
+     "t": 3830,
+     "frame": 420,
+     "prog": 7,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1280x720",
+     "fb": "default",
+     "depthFunc": 519,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    },
+    {
+     "t": 4334,
+     "frame": 480,
+     "prog": 7,
+     "what": "first-draw-in-tick",
+     "vp": "0x0x1280x720",
+     "fb": "default",
+     "depthFunc": 519,
+     "depthMask": false,
+     "colorMask": "truetruetruetrue",
+     "stencil": false,
+     "stencilFunc": -1,
+     "stencilRef": -1,
+     "px": [
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000",
+      "000000 000000 000000 000000 000000"
+     ]
+    }
+   ]
+  }
+ ]
+}

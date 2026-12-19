@@ -1,0 +1,273 @@
+{
+ "task": "T00",
+ "generatedAtUTC": "2026-12-19 04:08 UTC",
+ "workspace": "~/Downloads/zcode数据/Rescue Works",
+ "machine": {
+  "cpu": "Apple M6",
+  "os": "macOS 27.2.1"
+ },
+ "engine": {
+  "unity": "6000.3.30f1",
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app",
+  "webglModule": "/Applications/Unity/Hub/Editor/6000.3.30f1/PlaybackEngines/WebGLSupport"
+ },
+ "packages": {
+  "com.unity.burst": {
+   "version": "1.8.31",
+   "source": "registry",
+   "depth": 2
+  },
+  "com.unity.collections": {
+   "version": "2.7.1",
+   "source": "registry",
+   "depth": 2
+  },
+  "com.unity.ext.nunit": {
+   "version": "2.0.5",
+   "source": "builtin",
+   "depth": 1
+  },
+  "com.unity.mathematics": {
+   "version": "1.3.3",
+   "source": "registry",
+   "depth": 2
+  },
+  "com.unity.nuget.mono-cecil": {
+   "version": "1.11.6",
+   "source": "registry",
+   "depth": 3
+  },
+  "com.unity.render-pipelines.core": {
+   "version": "17.3.0",
+   "source": "builtin",
+   "depth": 1
+  },
+  "com.unity.render-pipelines.universal": {
+   "version": "17.3.0",
+   "source": "builtin",
+   "depth": 0
+  },
+  "com.unity.render-pipelines.universal-config": {
+   "version": "17.0.3",
+   "source": "builtin",
+   "depth": 1
+  },
+  "com.unity.searcher": {
+   "version": "4.9.5",
+   "source": "registry",
+   "depth": 2
+  },
+  "com.unity.shadergraph": {
+   "version": "17.3.0",
+   "source": "builtin",
+   "depth": 1
+  },
+  "com.unity.test-framework": {
+   "version": "1.6.0",
+   "source": "builtin",
+   "depth": 0
+  },
+  "com.unity.test-framework.performance": {
+   "version": "3.7.0",
+   "source": "registry",
+   "depth": 3
+  },
+  "com.unity.ugui": {
+   "version": "2.0.0",
+   "source": "builtin",
+   "depth": 0
+  }
+ },
+ "unityModulesInManifest": [
+  "com.unity.modules.accessibility",
+  "com.unity.modules.adaptiveperformance",
+  "com.unity.modules.ai",
+  "com.unity.modules.androidjni",
+  "com.unity.modules.animation",
+  "com.unity.modules.assetbundle",
+  "com.unity.modules.audio",
+  "com.unity.modules.cloth",
+  "com.unity.modules.director",
+  "com.unity.modules.imageconversion",
+  "com.unity.modules.imgui",
+  "com.unity.modules.jsonserialize",
+  "com.unity.modules.particlesystem",
+  "com.unity.modules.physics",
+  "com.unity.modules.physics2d",
+  "com.unity.modules.screencapture",
+  "com.unity.modules.terrain",
+  "com.unity.modules.terrainphysics",
+  "com.unity.modules.tilemap",
+  "com.unity.modules.ui",
+  "com.unity.modules.uielements",
+  "com.unity.modules.umbra",
+  "com.unity.modules.unityanalytics",
+  "com.unity.modules.unitywebrequest",
+  "com.unity.modules.unitywebrequestassetbundle",
+  "com.unity.modules.unitywebrequestaudio",
+  "com.unity.modules.unitywebrequesttexture",
+  "com.unity.modules.unitywebrequestwww",
+  "com.unity.modules.vectorgraphics",
+  "com.unity.modules.vehicles",
+  "com.unity.modules.video",
+  "com.unity.modules.vr",
+  "com.unity.modules.wind",
+  "com.unity.modules.xr"
+ ],
+ "lockFilePresent": true,
+ "source": {
+  "runtime": {
+   "files": 20,
+   "lines": 5936,
+   "path": "unity/RescueWorks/Assets/RescueWorks/Scripts/Runtime"
+  },
+  "editor": {
+   "files": 4,
+   "lines": 1924,
+   "path": "unity/RescueWorks/Assets/RescueWorks/Scripts/Editor"
+  },
+  "tests": {
+   "files": 4,
+   "lines": 1522,
+   "path": "unity/RescueWorks/Assets/RescueWorks/Tests"
+  },
+  "levels": 1,
+  "prefabs": 19,
+  "uiPng": 14,
+  "toolsScripts": 10
+ },
+ "metaFiles": {
+  "root": "unity/RescueWorks/Assets",
+  "entries": 468,
+  "missing": 0
+ },
+ "git": {
+  "version": "git version 2.54.0 (Apple Git-157)",
+  "branch": "main",
+  "remotes": [],
+  "user": "Rapen-Z",
+  "stagedFiles": 1152,
+  "stagedBytes": 53486485,
+  "stagedByTopLevel": {
+   "unity": 915,
+   "evidence": 105,
+   "artkit_v0.1": 46,
+   "游戏规划": 44,
+   "docs": 15,
+   "tools": 12,
+   "handoff": 4,
+   "art_source": 3,
+   "release": 2,
+   ".gitignore": 1,
+   "CHANGELOG.md": 1,
+   "DECISIONS.md": 1,
+   "PROJECT_STATUS.md": 1,
+   "README.md": 1,
+   "RescueWorks_Developer_Handoff.zip": 1
+  },
+  "largest": [
+   {
+    "bytes": 5655212,
+    "path": "evidence/tests/iterations/playmode-7.xml"
+   },
+   {
+    "bytes": 3056405,
+    "path": "游戏规划/RescueWorks_Stage_Packs_All.zip"
+   },
+   {
+    "bytes": 2256862,
+    "path": "unity/RescueWorks/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"
+   },
+   {
+    "bytes": 1359568,
+    "path": "evidence/web_smoke/2026-12-12_l01/03_build_mode.png"
+   },
+   {
+    "bytes": 1345794,
+    "path": "evidence/web_smoke/2026-12-18_l01/03_build_mode.png"
+   },
+   {
+    "bytes": 1252279,
+    "path": "evidence/web_smoke/2026-12-18_l01/07_solution2_rigged.png"
+   },
+   {
+    "bytes": 1190584,
+    "path": "evidence/web_smoke/2026-12-12_l01/09_gameplay_1920x1080.png"
+   },
+   {
+    "bytes": 1128054,
+    "path": "evidence/web_smoke/2026-12-12_l01/02_driving_forward.png"
+   },
+   {
+    "bytes": 1121715,
+    "path": "evidence/web_smoke/2026-12-12_l01/07_solution2_rigged.png"
+   },
+   {
+    "bytes": 1098633,
+    "path": "evidence/web_smoke/2026-12-18_l01/07b_after_retry_solution2.png"
+   }
+  ],
+  "ignoredNotStaged": [
+   ".tools_dl/",
+   "unity/RescueWorks/{Library,Temp,Logs,UserSettings,obj}/",
+   "release/web/",
+   "release/*.zip",
+   "tools/web_probe/site/",
+   "*.DS_Store"
+  ]
+ },
+ "githubCli": "not installed",
+ "scans": {
+  "credentialPatterns": "git grep --cached -n -I -E '(ghp_|github_pat_|sk-|AKIA|PRIVATE KEY|xox|eyJ…)' -> 0 hits",
+  "keywordHitsReviewed": [
+   "tools/unity_headless.sh:32 (filters 'Licensing|Access token' lines out of the printed log)",
+   "unity/RescueWorks/ProjectSettings/ProjectSettings.asset:732 ps4NPTitleSecret: (empty)",
+   "unity/RescueWorks/ProjectSettings/ProjectSettings.asset:866 metroCertificatePassword: (empty)"
+  ],
+  "licenceOrTokenLinesInEvidenceLogs": 0,
+  "unityCloudServices": "UnityConnectSettings: analytics/purchasing/crash reporting disabled",
+  "homePathOccurrences": {
+   "files": 33,
+   "note": "evidence files carry local absolute paths with the macOS user name; fine for a private repository, scrub before anything public"
+  }
+ },
+ "backup": {
+  "path": "~/Downloads/zcode数据/RescueWorks_backups/RescueWorks_worktree_before-git_2026-12-18.zip",
+  "bytes": 57967416,
+  "sha256": "591808beec21ef17092b9d02ff8c39130f901931c7be78f8a97c15e6a4e762be",
+  "files": 1257,
+  "note": "whole working tree before git init; excludes .git, .tools_dl, Unity Library/Temp/Logs/UserSettings/obj, tools/web_probe/site, .DS_Store"
+ },
+ "buildDelivery": {
+  "zip": "release/RescueWorks_web_0.1.0_2026-12-18.zip",
+  "bytes": 10617484,
+  "sha256": "b625270c49b4989e416e8de3d8c008189bcdb449bddebb9672c4cf8abe2ecb8c",
+  "entries": [
+   {
+    "name": "index.html",
+    "bytes": 4927
+   },
+   {
+    "name": "Build/",
+    "bytes": 0
+   },
+   {
+    "name": "Build/b0f58c5b9e865dee1e9533708441cb19.data.br",
+    "bytes": 4838733
+   },
+   {
+    "name": "Build/b1f98fb3d9975cd838ee3adc7bd99652.loader.js",
+    "bytes": 27222
+   },
+   {
+    "name": "Build/386c40d38316d6aa5b71609e8fb45916.wasm.br",
+    "bytes": 5765364
+   },
+   {
+    "name": "Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br",
+    "bytes": 68874
+   }
+  ],
+  "buildReport": "evidence/logs/build_web_20261218-194957.json"
+ }
+}

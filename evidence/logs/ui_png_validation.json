@@ -1,0 +1,142 @@
+[
+ {
+  "file": "button_primary.png",
+  "w": 256,
+  "h": 64,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 2950
+ },
+ {
+  "file": "button_secondary.png",
+  "w": 256,
+  "h": 64,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 3002
+ },
+ {
+  "file": "icon_anchor.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 7234
+ },
+ {
+  "file": "icon_camera.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 4125
+ },
+ {
+  "file": "icon_check.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 3023
+ },
+ {
+  "file": "icon_coin.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 12139
+ },
+ {
+  "file": "icon_pause.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 1058
+ },
+ {
+  "file": "icon_play.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 1928
+ },
+ {
+  "file": "icon_retry.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 6088
+ },
+ {
+  "file": "icon_star.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 5236
+ },
+ {
+  "file": "icon_steer.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 9493
+ },
+ {
+  "file": "icon_warning.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 3401
+ },
+ {
+  "file": "icon_winch.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 5554
+ },
+ {
+  "file": "panel_nineslice.png",
+  "w": 128,
+  "h": 128,
+  "bitdepth": 8,
+  "colortype": "RGBA",
+  "alpha": "alpha",
+  "crc_ok": true,
+  "bytes": 3105
+ }
+]

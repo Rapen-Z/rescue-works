@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1513555e68764ccaae91b768b0cd96a, type: 3}
+  m_Name: KitLibrary
+  m_EditorClassIdentifier: RescueWorks.Runtime::RescueWorks.KitLibrary
+  prefabs:
+  - id: rw_cliff_chunk
+    prefab: {fileID: 1151333482282526753, guid: 51eb8503c0f67449e8ef58e225c7732e, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_cliff_scene_reference
+    prefab: {fileID: 8178549544344313971, guid: 8245440a0fa4d47b0b09c4b1a32f2ea6, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_ground_anchor
+    prefab: {fileID: 7862157895181243903, guid: 37e980de06cbe4d7093ea2a3a4b20f75, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_guardrail_4m
+    prefab: {fileID: 7751957609983538343, guid: f2e20f08a502f4f6bbcf51075105ea2b, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_modular_ramp
+    prefab: {fileID: 5487262889265888466, guid: e7d99b39748f444f6bce8767c134fa2a, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_pine_01
+    prefab: {fileID: 8857228105534598515, guid: 29f53fbb75ec54a55a9b637228b1282c, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_pine_02
+    prefab: {fileID: 5159138109921086600, guid: 552c43e28a9bc47ce820fb310f580901, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_pulley
+    prefab: {fileID: 622043902302611324, guid: 1ba155df8a9ff431981fb41ce68908bb, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_recovery_truck_01
+    prefab: {fileID: 5210121259407896105, guid: 1c9b525fbd1ad402d9dbd73ea1616b75, type: 3}
+    massKg: 2900
+    hasMass: 1
+  - id: rw_road_barrier
+    prefab: {fileID: 8038758492862018512, guid: ce7e0fed8d46a430092b874b143c25da, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_road_segment_8m
+    prefab: {fileID: 6688726137304135131, guid: 2bf5c7979eb8649cb81862d1135cba81, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_rock_01
+    prefab: {fileID: 7359859195767323788, guid: e1ca51750df704b1f9de1db2fd5f39bd, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_rock_02
+    prefab: {fileID: 3755707078850108093, guid: 350e6905bfba04a929a1d567839f3c46, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_rock_03
+    prefab: {fileID: 2070506542015424185, guid: b3264e26a555f43f4a9a30ed5916d326, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_stranded_car_01
+    prefab: {fileID: 8178237451472241406, guid: 326e075eff09345518eb700e885c23a2, type: 3}
+    massKg: 1250
+    hasMass: 1
+  - id: rw_supply_crate
+    prefab: {fileID: 6050640222698630945, guid: 1a18547b8a43847e8a9509b69d08843a, type: 3}
+    massKg: 60
+    hasMass: 1
+  - id: rw_tow_hook
+    prefab: {fileID: 694415088746009857, guid: f6e007322c9ee4f51832a27e8e387d5b, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_traction_plate
+    prefab: {fileID: 5220807787993510796, guid: 84b10845801df4303ad26f867732564e, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_warning_cone
+    prefab: {fileID: 390616268281125598, guid: 2fc72cc161ca543ddad526680af1df7c, type: 3}
+    massKg: 0
+    hasMass: 0
+  sprites:
+  - id: button_primary
+    sprite: {fileID: 21300000, guid: 73142f66152864a4686b10efa1c0e400, type: 3}
+  - id: button_secondary
+    sprite: {fileID: 21300000, guid: 83a43092caac44869ab51594537a7e79, type: 3}
+  - id: icon_anchor
+    sprite: {fileID: 21300000, guid: 6b5684adbbe87470fa8cdc0557296d1e, type: 3}
+  - id: icon_camera
+    sprite: {fileID: 21300000, guid: 886e55f221e7d4605a236afe73614ad9, type: 3}
+  - id: icon_check
+    sprite: {fileID: 21300000, guid: f41ac21e4ab324530bc8964a4423ae2c, type: 3}
+  - id: icon_coin
+    sprite: {fileID: 21300000, guid: 6dd7c753454ba410fa43929543d76267, type: 3}
+  - id: icon_pause
+    sprite: {fileID: 21300000, guid: d9cfe815b4ec5475888c5cb9d1712d65, type: 3}
+  - id: icon_play
+    sprite: {fileID: 21300000, guid: 47600be69faf14b758ee2e714917872e, type: 3}
+  - id: icon_retry
+    sprite: {fileID: 21300000, guid: f51b8277ca5c847ba8298ce58ca89029, type: 3}
+  - id: icon_star
+    sprite: {fileID: 21300000, guid: cfa2d43dd1ec94cd2a20a6ba800b7a1c, type: 3}
+  - id: icon_steer
+    sprite: {fileID: 21300000, guid: c2302b8e02aae41948ef18b06e2005b1, type: 3}
+  - id: icon_warning
+    sprite: {fileID: 21300000, guid: 892ab3ce3c70b40268bd8840735aac11, type: 3}
+  - id: icon_winch
+    sprite: {fileID: 21300000, guid: 1053a7a7c043740708e290a7afa947e5, type: 3}
+  - id: panel_nineslice
+    sprite: {fileID: 21300000, guid: 951a54854b089415c82251a64fc44fb7, type: 3}
+  terrainMaterial: {fileID: 2100000, guid: 9c33a44ca7d2d400fa83ded13c32b903, type: 2}
+  ropeMaterial: {fileID: 2100000, guid: 34f30e6883c0840d09f121b89883fd8a, type: 2}
+  ghostValidMaterial: {fileID: 2100000, guid: 989ab5574e84442738627fcfa2ad2e91, type: 2}
+  ghostInvalidMaterial: {fileID: 2100000, guid: bde2acff916fe432eb2517c26925b70f, type: 2}
+  safeZoneMaterial: {fileID: 2100000, guid: de79bb7401231425dbae36517493c624, type: 2}
+  markerMaterial: {fileID: 2100000, guid: 30635d74fa0c04083a85d54cad3ac003, type: 2}
+  skyboxMaterial: {fileID: 2100000, guid: 618abb8991bc24a1798197db787f30c9, type: 2}
