@@ -20,5 +20,7 @@
 | 2026-12-18 | T00 | 工程盘点：引擎、包与锁文件、源码 / 资产 / 文档 / 证据数量、`.meta` 完整性 | PASS | `evidence/T00/inventory.json`、`BASELINE.md` §4 |
 | 2026-12-18 | T00 | 密钥 / 令牌 / 个人信息 / 许可 / 大文件检查 | PASS（35 个证据文件含本机主目录路径，公开前已替换为 `~`） | `BASELINE.md` §5、`evidence/T00/publication_scrub.json` |
 | 2026-12-18 | T00 | Git 基线：`git init`（`main`）、暂存 1,152 个文件（53.5 MB，无缓存 / 构建产物）、根提交打标签 `t00-baseline`；提交身份改为 GitHub noreply 邮箱 | PASS | 提交 SHA 见任务回报与 `RescueWorks_backups/T00_baseline_shas.txt` |
-| 2026-12-18 | T00 | 远端与推送：用户决定建**公开**仓库；安装 GitHub CLI 2.108.0（官方二进制，SHA-256 已核对，装在 `~/.local/bin`），账号已登录 | IN_PROGRESS | 仓库地址与推送结果由首次推送之后的状态提交记录 |
+| 2026-12-18 | T00 | 公开前处理：文本证据里的主目录路径替换为 `~`（35 个文件 63 处）；历史重建为单个根提交；提交身份改为 GitHub noreply 邮箱 | PASS | `evidence/T00/publication_scrub.json`、`commit.json` |
+| 2026-12-18 | T00 | 建公开仓库并推送：`Rapen-Z/rescue-works`，`main` + 标签 `t00-baseline`，远端 SHA 与本地核对一致 | PASS | https://github.com/Rapen-Z/rescue-works ，基线 `ffcef990f7a241f404855e6f1d1c297d772ec5d4` |
+| 2026-12-18 | T00 | 状态文件记录远端、推送结果与基线 SHA | PASS | 提交见 `git log main`（在基线之后） |
 | — | T01–T23 | 未开始（T02–T05 的内容在 P0 已有实现与证据，按手册"已实现并有可复现证据的任务可以跳过实现，但仍须验收"，由 T01 逐项核对） | NOT_STARTED | — |

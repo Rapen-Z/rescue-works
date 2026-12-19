@@ -1,13 +1,30 @@
 {
  "task": "T00",
  "branch": "main",
- "baselineRef": "refs/tags/t00-baseline",
- "note": "The baseline is the root commit on main, tagged t00-baseline. Its full SHA, the remote and the push result are recorded by the status commit that follows the first push.",
+ "baselineCommit": "ffcef990f7a241f404855e6f1d1c297d772ec5d4",
+ "baselineTag": "t00-baseline",
+ "remote": {
+  "name": "origin",
+  "url": "https://github.com/Rapen-Z/rescue-works.git",
+  "visibility": "public",
+  "owner": "Rapen-Z"
+ },
+ "push": {
+  "result": "PASS",
+  "verified": "remote refs/heads/main and refs/tags/t00-baseline equal the local HEAD (GitHub REST API)",
+  "verifiedAtLocal": "2026-12-18 23:30 PST"
+ },
  "identity": {
   "name": "Rapen-Z",
   "email": "235746599+Rapen-Z@users.noreply.github.com",
   "scope": "repository-local git config"
  },
- "remote": null,
- "push": "IN_PROGRESS"
+ "githubCli": {
+  "version": "2.108.0",
+  "path": "~/.local/bin/gh",
+  "source": "official release asset gh_2.108.0_macOS_arm64.zip",
+  "sha256": "1d64e18a3b08c9c22109179b4c7e71efee59851afdcf36a67f0dbedbb77dc509",
+  "verifiedAgainst": "release checksums file and the GitHub API asset digest"
+ },
+ "note": "The first push carried the root commit only; the commit that writes this record follows it on main."
 }

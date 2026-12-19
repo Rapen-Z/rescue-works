@@ -1,5 +1,7 @@
 # BASELINE — Rescue Works（任务 T00，2026-12-18）
 
+仓库：https://github.com/Rapen-Z/rescue-works（公开）。本文记录首次推送时的基线；之后的状态以 `PROJECT_STATUS.md` 为准。
+
 T00 的交付物：工程盘点、备份记录、仓库 / 分支 / SHA、构建交付与检查结果。**本任务只保存，不新增功能。** 详细数据见 `evidence/T00/inventory.json`。
 
 ## 1. 工程与版本控制
@@ -12,8 +14,8 @@ T00 的交付物：工程盘点、备份记录、仓库 / 分支 / SHA、构建�
 | 其他工具 | Python 3.9（标准库）、headless Chrome 158（浏览器测试）、Blender 5.2.5 LTS（已安装，P0 未产出）。Meshy / Tripo 插件未在工程中使用，付费额度未消耗 |
 | 仓库 | 本地 Git 2.54.0，新建于本任务（此前没有版本控制） |
 | 分支 | `main` |
-| 基线提交 | 根提交，标签 `t00-baseline` 指向它；完整 SHA 记在后续的状态提交、工程目录外的 `RescueWorks_backups/T00_baseline_shas.txt` 与任务回报里 |
-| 远端 / 推送 | 用户于 2026-12-18 决定建**公开**仓库并上传（GitHub CLI 2.108.0 已装在 `~/.local/bin/gh`，账号已登录）。仓库地址与推送结果由首次推送之后的状态提交记录 |
+| 基线提交 | `ffcef990f7a241f404855e6f1d1c297d772ec5d4` — T00: baseline（根提交；标签 `t00-baseline`） |
+| 远端 / 推送 | **PASS** — 公开仓库 https://github.com/Rapen-Z/rescue-works（用户 2026-12-18 决定公开），`origin` = https；`main` 与标签 `t00-baseline` 已推送，远端 SHA 与本地一致（`gh api repos/Rapen-Z/rescue-works/commits/main`）。GitHub CLI 2.108.0 为官方二进制（release 校验文件与 API 摘要一致），装在 `~/.local/bin/gh`，账号已在钥匙串登录，无需弹窗授权 |
 
 ## 2. 备份
 
@@ -32,7 +34,7 @@ T00 的交付物：工程盘点、备份记录、仓库 / 分支 / SHA、构建�
 | 大小 | 10,617,484 B（解压后 10,705,120 B / 5 个文件） |
 | SHA-256 | `b625270c49b4989e416e8de3d8c008189bcdb449bddebb9672c4cf8abe2ecb8c`（同名 `.sha256` 文件已入库） |
 | 构建报告 | `evidence/logs/build_web_20261218-194957.json`（IL2CPP、Brotli、WASM2023、无 splash） |
-| 对应源码 | 基线提交（标签 `t00-baseline`）：构建之后只改了测试与文档，运行时代码没有再动 |
+| 对应源码 | 基线提交 `ffcef990f7a241f404855e6f1d1c297d772ec5d4`：构建之后只改了测试与文档，运行时代码没有再动 |
 | 运行 | `python3 -I tools/serve_web.py release/web --port 8765` → http://127.0.0.1:8765/ （必须由发送 `Content-Encoding: br` 的服务器托管；直接打开 `index.html` 不行） |
 | 状态 | 本地验证用。**未公开部署、未提交 CrazyGames 或任何商店** |
 

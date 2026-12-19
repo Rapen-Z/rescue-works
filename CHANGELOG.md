@@ -37,6 +37,7 @@
 **工程管理**
 
 - 按用户的续开发手册（`游戏规划/`，2026-12-15）执行 **T00**：本地备份、Git 基线（`main`）、构建以 ZIP + SHA-256 单独交付（不再入库）、`BASELINE.md` / `TASK_LOG.md` / 模板化 `PROJECT_STATUS.md`、`evidence/T00/`。
+- 仓库按用户决定建为**公开**：<https://github.com/Rapen-Z/rescue-works>，基线 = 标签 `t00-baseline`（根提交 `ffcef990…`），首次推送已核对远端 SHA。公开前清洗了证据中的主目录路径，提交身份改用 GitHub noreply 邮箱（`DECISIONS.md` D-017）。
 
 ### 已知问题
 

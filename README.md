@@ -2,7 +2,7 @@
 
 《极限工程救援》 — a single-player 3D physics rescue sandbox for the browser (CrazyGames first; a paid Steam edition later). You drive a recovery truck, place anchors and pulleys, rig a winch line and pull stranded vehicles back to safety. *No road? Build one. No way? Make one.*
 
-This repository is the whole project: Unity project, level data, art sources, tools, tests, evidence and documents. The Web build is delivered next to it as a ZIP (see `release/`).
+Repository: <https://github.com/Rapen-Z/rescue-works> (public; baseline = tag `t00-baseline`). This repository is the whole project: Unity project, level data, art sources, tools, tests, evidence and documents. The Web build is delivered next to it as a ZIP with a SHA-256 record (see `release/`).
 
 **Current stage: P0 / V0.1 — playable Web slice** (first level *Cliff Edge Rescue*, one truck, one stranded car, winch + anchors + pulleys, two verified rescue solutions). Baseline commit for task T00. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what passed, what failed and what was not tested, and [BASELINE.md](BASELINE.md) for the inventory.
 
@@ -66,9 +66,13 @@ Latest results (2026-12-18): EditMode 12 / 12 passed, PlayMode 17 passed + 1 ign
 
 Root documents: [BASELINE](BASELINE.md) · [PROJECT_STATUS](PROJECT_STATUS.md) · [TASK_LOG](TASK_LOG.md) · [DECISIONS](DECISIONS.md) · [CHANGELOG](CHANGELOG.md). Design documents: [GAME_DESIGN](docs/GAME_DESIGN.md) · [MARKET_RESEARCH](docs/MARKET_RESEARCH.md) · [COMPETITOR_ANALYSIS](docs/COMPETITOR_ANALYSIS.md) · [CRAZYGAMES_REQUIREMENTS](docs/CRAZYGAMES_REQUIREMENTS.md) · [STEAM_RELEASE_PLAN](docs/STEAM_RELEASE_PLAN.md) · [ART_BIBLE](docs/ART_BIBLE.md) · [ASSET_LICENSES](docs/ASSET_LICENSES.md) · [TECH_ARCHITECTURE](docs/TECH_ARCHITECTURE.md) · [PHYSICS_DESIGN](docs/PHYSICS_DESIGN.md) · [LEVEL_DESIGN](docs/LEVEL_DESIGN.md) · [RETENTION_DESIGN](docs/RETENTION_DESIGN.md) · [TEST_PLAN](docs/TEST_PLAN.md) · [PERFORMANCE_REPORT](docs/PERFORMANCE_REPORT.md)
 
+## License
+
+No licence is granted: the owner keeps all rights to this project's code, levels, art and documents. The repository is public so that the work can be reviewed; it is not open source. Third-party components keep their own licences (Unity packages under the Unity Companion License, the TextMeshPro font under the SIL Open Font License) — see [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md). `游戏规划/` contains the owner's planning material and is not edited by the agent.
+
 ## Conventions
 
 - Engine version, tool versions and every decision with its reason are recorded in [DECISIONS.md](DECISIONS.md).
 - Nothing is called done without a measurement: each document separates **passed**, **failed** and **not tested**.
 - Work follows the task cards in `游戏规划/RescueWorks_Continuation_Plan/tasks/` (one card per run, commit messages `Txx: …`, work on `work/…` branches, evidence in `evidence/Txx/`).
-- No paid service, public deployment, repository push or store submission happens without the owner's approval.
+- No paid service, public deployment or store submission happens without the owner's approval; pushes go only to the repository the owner authorised.
