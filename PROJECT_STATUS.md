@@ -1,30 +1,37 @@
 # PROJECT_STATUS — Rescue Works
 
-- Updated UTC: 2026-12-19 07:31 UTC（本机 2026-12-18 23:31 PST）
+- Updated UTC: 2026-12-19 08:40 UTC（本机 2026-12-19 00:40 PST）
 - Engine / version / platform: Unity 6000.3.30f1 LTS（arm64 macOS）/ URP 17.3.0 / 目标平台 WebGL（IL2CPP、Brotli）；产品版本 0.1.0
-- Stable branch / SHA: `main` / `ffcef990f7a241f404855e6f1d1c297d772ec5d4`（基线提交，标签 `t00-baseline`；其后 main 上只有记录状态用的提交）
-- Working branch / SHA: `main` / HEAD（尚无 `work/…` 分支；T01 起在新分支上做）
-- Remote push: **PASS** — https://github.com/Rapen-Z/rescue-works（公开，用户决定）；`main` 与 `t00-baseline` 已推送并核对远端 SHA
-- Current stage / task / subtask: S0 / **T00 完成；T01 恢复现状并建立缺陷清单** / 进行中（见文末 NEXT_ACTION）
-- Task status: T00 **PASS**；T01 IN_PROGRESS
-- Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_2026-12-18.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `b625270c49b4989e416e8de3d8c008189bcdb449bddebb9672c4cf8abe2ecb8c` / `ffcef990f7a241f404855e6f1d1c297d772ec5d4`
-- Last verified playable version: 上述构建，2026-12-18 19:51 本地冒烟 19/19（Chrome 158，Apple M6，localhost）
+- Stable branch / SHA: `main` / `d08315a0324b1b2fb24ba0029031f7ff76282697`（基线标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`；其后 `main` 上只有记录状态用的提交）
+- Working branch / SHA: `work/t01-audit` / 分支最新提交见 `git log work/t01-audit -1`（提交后推送到远端并核对；最终 SHA 写在任务回报里）
+- Remote push: `main` **PASS**；`work/t01-audit` 见 NEXT_ACTION 上方的"推送记录"。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
+- Current stage / task / subtask: **S0 完成（T00 + T01），停在 G0，等用户验收**。没有开始 S1
+- Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 待用户独立验收
+- Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_2026-12-18.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `b625270c49b4989e416e8de3d8c008189bcdb449bddebb9672c4cf8abe2ecb8c` / `ffcef990f7a241f404855e6f1d1c297d772ec5d4`（T01 没有改动 `unity/`）
+- Last verified playable version: 上述构建，2026-12-18 23:47 本机冒烟 19/19（Chrome 158，Apple M6，localhost），同一次构建录屏 72.8 s
 
 ## 现状一句话
 
-首关 L01「Cliff Edge Rescue」在浏览器里完整可玩：驾驶、建造模式（钢缆 / 锚点 / 滑轮 / 删除）、绞盘（12 kN 额定、过载警示）、安全区结算、星级、重试；两条结构不同的解法均为 3 星（PlayMode）。**尚未通过任何阶段门**（G0 = T01 待做）。
+首关 L01「Cliff Edge Rescue」在浏览器里完整可玩：驾驶、建造模式（钢缆 / 锚点 / 滑轮 / 删除）、绞盘（12 kN 额定、过载警示）、安全区结算、星级、重试；两条结构不同的解法都是 3 星。现状、缺口与缺陷的完整清单在 `CURRENT_STATE_AUDIT.md`（49 项功能对照：已验证 23、部分 7、未实现 12、未测 4、失败 1、待验收 2）。**尚未通过任何阶段门**（G0 待用户验收）。
+
+## 推送记录
+
+| 时间（UTC） | 分支 | 结果 | 核对方式 |
+|---|---|---|---|
+| 2026-12-19 07:3x | `main`（`d08315a`）、标签 `t00-baseline` | PASS | `gh api repos/Rapen-Z/rescue-works/commits/main --jq .sha` 与本地一致 |
+| （提交 T01 后填写） | `work/t01-audit` | — | — |
 
 ## Task board
 
 | ID | Status | Evidence / commit | Remaining |
 |---|---|---|---|
 | T00 | PASS | `BASELINE.md`、`TASK_LOG.md`、`evidence/T00/`；提交 `ffcef990f7a241f404855e6f1d1c297d772ec5d4`，已推送 | 构建 ZIP 尚未作为 Release 附件发布（需用户确认） |
-| T01 | NOT_STARTED | — | 建立功能 / 缺陷清单（`CURRENT_STATE_AUDIT.md`）；T02–T05 的已有实现逐项核对后可跳过实现 |
-| T02 | NOT_STARTED | P0 已有：`VehiclePhysics`、`ChaseCamera`、`Vehicle_*` 测试；镜头被树冠遮挡（D-CAM-1） | 验收 + 手感 |
-| T03 | NOT_STARTED | P0 已有：`CableLink` / `WinchSystem` / `BuildSystem`；D-PHYS-1（到额定不堵转） | 验收 + 绞盘物理打磨 |
-| T04 | NOT_STARTED | P0 已有：滑轮改向、`Pulley_RedirectsThePull`；两种方案对照 | 验收；其余工程组件（木板 / 钢板 / 防滑垫等）未实现 |
-| T05 | NOT_STARTED | P0 已有：首关、Web ZIP / 哈希、19 项冒烟 | 验收；录屏未做 |
-| T06–T23 | NOT_STARTED | — | 等 T01 之后的任务卡 |
+| T01 | PASS（开发方自检） | `CURRENT_STATE_AUDIT.md`、`evidence/T01/`（重新运行的冒烟 19/19、录屏与静帧、模型对比、验收表、竞品与规则复核）；分支 `work/t01-audit` | 等用户做 G0 独立验收；录屏与构建 ZIP 是否作为 Release 附件发布待用户确认 |
+| T02 | NOT_STARTED | P0 已有：`VehiclePhysics`、`ChaseCamera`、`Vehicle_*` 测试；镜头被树冠遮挡（D-CAM-1，P1） | 验收 + 镜头 + 输入配置（现在没有） |
+| T03 | NOT_STARTED | P0 已有：`CableLink` / `WinchSystem` / `BuildSystem`；D-PHYS-1、D-BAL-1（P2）、D-BAL-2（P3） | 验收 + 绞盘物理打磨 + 打滑 / 翻车提示 |
+| T04 | NOT_STARTED | P0 已有：滑轮改向、`Pulley_RedirectsThePull`、两种方案对照；**鼠标布线未验证（D-TEST-1，P1）** | 验收；补鼠标布线的冒烟检查；撤销 / 预算测试；其余工程组件 |
+| T05 | NOT_STARTED | P0 已有：首关、Web ZIP / 哈希、19 项冒烟、录屏（T01 补上） | 验收；G1 报告 |
+| T06–T23 | NOT_STARTED | T06 的头号技术项是阴影（D-SHADOW-1，P1，G2 之前） | 等用户验收 G0 后发 S1 的任务卡 |
 
 ## Latest tested results（最终构建，2026-12-18）
 
@@ -34,11 +41,16 @@
 | Unity PlayMode（18 项） | `tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 17，1 Ignored（D-SHADOW-1） | `evidence/tests/playmode-15.xml` |
 | 回归测试"红"状态 | 关闭 D-RESET-1 修复后运行 `Mission_RetryKeepsTheRigWithoutPulling` | FAIL（符合预期：张力 12,000 N，车 13.96 m） | `evidence/tests/red_retry_no_fix.xml` |
 | 浏览器冒烟（19 项） | `python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --out …`（headless Chrome 158） | PASS 19/19 | `evidence/web_smoke/2026-12-18_l01/summary.json` + 12 张截图 |
+| 浏览器冒烟（19 项，T01 重新运行） | 同上，2026-12-18 23:47 本机时间 | PASS 19/19 | `evidence/T01/web_smoke/summary.json` |
+| 录屏（T01） | `tools/web_record.py` 逐帧抓取 + Blender 编码，1280×720 | PASS：两次救援都成功、都是 3 星（72.8 s） | `evidence/T01/recording.json`、`recording_stills/`（11 张）；MP4 在工程目录之外 |
+| 模型对比（T01） | `python3 -I tools/kit_vs_project.py . --out evidence/T01/model_comparison.json` | PASS：19 / 19 一致，63,964 面 | `evidence/T01/model_comparison.json` |
+| 工程模式的鼠标布线 | — | NOT_RUN（冒烟和录屏都用 F8 / F9 布线） | D-TEST-1 |
 | Web 构建 | `tools/unity_headless.sh build-web -executeMethod RescueWorks.Editor.BuildCommands.BuildWebRelease` | PASS（10,705,120 B / 5 文件） | `evidence/logs/build_web_20261218-194957.json` |
 | 4 GB Chromebook 实机 | — | NOT_RUN（无设备） | — |
 | Edge / Safari / Firefox | — | NOT_RUN（未安装 / 未做） | — |
 | 真实 CDN、10 Mbps 冷启动 | — | NOT_RUN | — |
 | 触屏真机 | — | NOT_RUN | — |
+| 手柄 | 未实现 | NOT_RUN | — |
 | 真人试玩 | — | NOT_RUN（需用户组织） | — |
 
 ## 通过（有测量证据）
@@ -50,32 +62,39 @@
 | 浏览器按 HUD 提示操作：21.9 s、3 星；重试后无拉力（钢缆保留且松弛 / 断开且有提示） | 冒烟第 14、9、13 项 |
 | Web 构建 10.7 MB / 5 文件，加载到可玩 0.44 s（localhost），56–63 fps，0 WebGL 错误 | `build_web_20261218-194957.json`、`docs/PERFORMANCE_REPORT.md` |
 | 资产索引与授权记录（19 Prefab + 14 PNG，全部项目自有或随 Unity 许可） | `ASSET_MANIFEST.json`、`docs/ASSET_LICENSES.md` |
+| 工程里的模型就是收到的 V0.1 套件，没有降级（T01） | `evidence/T01/model_comparison.json`（19 / 19）、EditMode `ImportedPrefabs_MatchSourceTriangleCounts` |
+| 当前画面与操作有实录（T01） | `evidence/T01/recording.json`、静帧 00–10 |
 
 ## Defects
 
-| ID | P0/P1/P2/P3 | Reproduce | State / fix commit |
+分级口径（T01 确定，见 `CURRENT_STATE_AUDIT.md` §4）：P0 阻断；P1 必须在括号里的阶段门之前处理；P2 发布候选（G6）之前；P3 打磨或待试玩定夺。**P0：无。**
+
+| ID | 级别 | Reproduce | State / fix commit |
 |---|---|---|---|
-| D-RESET-1 | P1 | 重试后不按键：钢缆绷到 12 kN，3 s 内车 13.96 m、卡车 19.79 m | **Fixed**（``ffcef990f7a241f404855e6f1d1c297d772ec5d4``）：`CableLink.Reslack`；回归 `Mission_RetryKeepsTheRigWithoutPulling` |
-| D-HUD-2 | P1 | 看张力条 / 损伤条：任何数值下都是满的 | **Fixed**（``ffcef990f7a241f404855e6f1d1c297d772ec5d4``）：`GameUI.BarFill`；回归 `Hud_BarsShowTheirValues` |
-| D-HUD-3 | P3 | 车入区后按住 E：提示叫玩家"改变拉力方向" | **Fixed**（``ffcef990f7a241f404855e6f1d1c297d772ec5d4``） |
-| D-SHADOW-1 | P2 | Editor 或 Web：卡车、立杆都没有投射阴影，阴影 pass 却在跑 | **Open**；`Rendering_PoleCastsAShadowOnTheRoad`（Ignore） |
-| D-BAL-1 | P2 | 直拉时按住 E 到结算：车入区后被拖行约 4 m 撞上卡车车尾，2 星（车损 8%、卡车 4%） | Open；`L01_ReelReleasedAtTheZoneEarnsThreeStars`；候选：入区后卷筒限速 |
-| D-PHYS-1 | P2 | 钢缆卡住时按住 E：张力到 12 kN 后卷筒仍以 0.3 m/s 收绳（吃绳） | Open；候选：带滞回的堵转 |
-| D-BAL-2 | P3 | anchor_pulley 从出生点连不上（41 m > 40 m），重试后钢缆被断开需重连 | Open；绳长 42 m 或接受现状，待试玩 |
-| D-CAM-1 | P2 | 绞盘时树冠挡住卡车（截图 `05_winching.png`）；开局不易看到被困车 | Open |
-| D-HUD-1 | P3 | 907×510 下左上提示字小；"Winch" 标签与卡车重叠 | Open |
+| D-TEST-1 | P1（G1） | 工程模式的真实鼠标布线（悬停、预览、点击、右键旋转、撤销、预算拒绝）在浏览器里没有任何测试或录屏证据；冒烟和录屏都按 F8 / F9 | Open（2026-12-19 审计发现）；T04 |
+| D-CAM-1 | P1（G1） | 绞盘时树冠挡住卡车（截图 `05_winching.png`）；开局不易看到被困车 | Open；T02 |
+| D-SHADOW-1 | P1（G2） | Editor 或 Web：卡车、立杆都没有投射阴影，阴影 pass 却在跑 | Open；`Rendering_PoleCastsAShadowOnTheRoad`（Ignore）；T06 |
+| D-BAL-1 | P2 | 直拉时按住 E 到结算：车入区后被拖行约 4 m 撞上卡车车尾，2 星（车损 8%、卡车 4%） | Open；`L01_ReelReleasedAtTheZoneEarnsThreeStars`；T03 |
+| D-PHYS-1 | P2 | 钢缆卡住时按住 E：张力到 12 kN 后卷筒仍以 0.3 m/s 收绳 | Open；T03 |
+| D-HUD-1 | P2 | 907×510 下左上提示字小；"Winch" 标签与卡车重叠（截图 `08_gameplay_907x510.png`） | Open；T07 |
+| D-AUTO-1 | P2 | 页面地址加 `?autotest=1`：每秒打印遥测，F8 / F9 一键布线通关；自测开关随发布构建编译 | Open（2026-12-19 审计发现）；T17 / T21 |
+| D-BAL-2 | P3 | anchor_pulley 从出生点连不上（41 m > 40 m），重试后钢缆被断开需重连 | Open；绳长 42 m 或保持现状，待试玩；T03 |
+| D-RESET-1 | （已修） | 重试后不按键：钢缆绷到 12 kN，3 s 内车 13.96 m、卡车 19.79 m | **Fixed**（`ffcef990f7a241f404855e6f1d1c297d772ec5d4`）：`CableLink.Reslack`；回归 `Mission_RetryKeepsTheRigWithoutPulling` |
+| D-HUD-2 | （已修） | 看张力条 / 损伤条：任何数值下都是满的 | **Fixed**（`ffcef990f7a241f404855e6f1d1c297d772ec5d4`）：`GameUI.BarFill`；回归 `Hud_BarsShowTheirValues` |
+| D-HUD-3 | （已修） | 车入区后按住 E：提示叫玩家"改变拉力方向" | **Fixed**（`ffcef990f7a241f404855e6f1d1c297d772ec5d4`） |
 
 ## Asset/license and tool blockers
 
 - 资产：全部为 V0.1 套件程序化生成或 Unity 自带；TextMeshPro 字体 OFL 1.1。**名称商标（USPTO / WIPO）未查**，须人工完成后再做任何公开提交。
 - 付费生成服务（Meshy 按 Coding Plan 计费；Tripo 账号未授权）未使用，等待用户授权。
-- V0.2 及以后的美术尚未生产（Blender 已安装）；`游戏规划/RescueWorks_Stage_Packs_All/` 里有用户提供的 27 个新 GLB / 11 个图标 / 4 组序列帧 / 8 段 WAV，**未解压、未校验、未进工程**。
-- 推送：已 PASS（公开仓库 https://github.com/Rapen-Z/rescue-works）。构建 ZIP 只在本地与备份里；要给外部审查者下载需发布 Release（等用户确认）。
+- V0.2 及以后的美术尚未生产（Blender 已安装，T01 只用它给录屏编码）。`游戏规划/RescueWorks_Stage_Packs_All/` 是用户提供的分阶段任务包：S0 已解压到工程外的隔离目录（没有新模型，旧素材包与交接包相同，未导入）；S1–S7 的包（新 GLB / 图标 / 序列帧 / WAV）**未解包、未校验、未进工程**。
+- 推送：`main` 已 PASS（公开仓库 https://github.com/Rapen-Z/rescue-works）。构建 ZIP 和录屏 MP4 只在本地：要给外部审查者下载，需要作为 Release 附件发布（等用户确认）。
+- 平台规则复核（2026-12-19）：硬性数值未变；ByteBrew 分析服务按总指令**没有接入**，要接需用户同意；名称商标仍未查。
 
 ## Uncommitted changes / unsaved artifacts
 
-- 状态提交之后工作树干净（以 `git status` 为准）。工程目录之外：备份 ZIP（见 `BASELINE.md` §2）；`.tools_dl/`（1.5 GB 安装包与缓存，被忽略，不入库）。
+- T01 的文件已全部提交到 `work/t01-audit`（以 `git status` 为准）。工程目录之外：备份 ZIP（见 `BASELINE.md` §2）；录屏 MP4 与原始帧（位置见 `evidence/T01/recording.json`）；`.tools_dl/`（安装包与缓存，被忽略，不入库）。
 
 ## NEXT_ACTION
 
-T01（S0，G0）：在新分支 `work/t01-audit` 上，按 `游戏规划/RescueWorks_Continuation_Plan/tasks/T01_*.md` 与阶段包 S0 的 START_HERE 逐项核对当前工程（启动、驾驶、工程模式、钢索、物理、任务、美术、Web 构建、输入、存档），产出 `CURRENT_STATE_AUDIT.md`、缺陷表、构建/运行记录、竞品核对；证据放 `evidence/T01/`。做完 S0 停下，等用户验收（G0）。
+**没有下一步执行：S0 已完成，停在 G0，等用户验收。** 送审材料清单在 `CURRENT_STATE_AUDIT.md` §12。验收通过后：打开阶段包 S1，从 T02 开始；T02 / T04 开工时先补 D-TEST-1（给 `tools/web_smoke.py` 加真实鼠标事件的布线流程）。`work/t01-audit` 在验收结论出来之前不合并到 `main`。

@@ -39,14 +39,30 @@
 - 按用户的续开发手册（`游戏规划/`，2026-12-15）执行 **T00**：本地备份、Git 基线（`main`）、构建以 ZIP + SHA-256 单独交付（不再入库）、`BASELINE.md` / `TASK_LOG.md` / 模板化 `PROJECT_STATUS.md`、`evidence/T00/`。
 - 仓库按用户决定建为**公开**：<https://github.com/Rapen-Z/rescue-works>，基线 = 标签 `t00-baseline`（根提交 `ffcef990…`），首次推送已核对远端 SHA。公开前清洗了证据中的主目录路径，提交身份改用 GitHub noreply 邮箱（`DECISIONS.md` D-017）。
 
+### 2026-12-19 — T01 现状审计（S0，停在 G0）
+
+**新增文档**
+
+- `CURRENT_STATE_AUDIT.md`：49 项功能对照（功能 → 代码位置 → 证据 → 缺口 → 任务 ID：已验证 23、部分 7、未实现 12、未测 4、失败 1、待验收 2）；可重现的构建 / 运行记录；缺陷表（统一分级：未决 8 个，P0 0 个、P1 3 个、P2 4 个、P3 1 个）；未测项；模型对比；平台规则与竞品复核；可跳过实现的后续任务；G0 送审材料。
+
+**新增工具与证据**
+
+- `tools/web_record.py`（Chrome 逐帧抓取）和 `tools/encode_recording.py`（Blender 编码）：当前画面与操作的实录 72.8 s，两次救援都是 3 星。MP4 与原始帧在工程目录之外，不入库。
+- `tools/kit_vs_project.py`：工程里的 19 个模型、63,964 个三角面、14 张 UI 图与收到的 V0.1 套件逐字节一致，没有降级。
+- `evidence/T01/`：重新运行的浏览器冒烟 19/19、录屏元数据与 11 张静帧、模型对比、阶段包验收表 5 项（开发方自检）、竞品与规则复核记录。
+- `docs/CRAZYGAMES_REQUIREMENTS.md` §11、`docs/COMPETITOR_ANALYSIS.md` §5：2026-12-19 复核。平台硬性数值未变，补记 5 条此前没有记录的规定或风险；读过的浏览器竞品里仍没有"布置锚点 / 滑轮 + 绞盘救援"类游戏。
+
+**没有改动**：`unity/` 下的任何文件。被测构建仍是 `release/RescueWorks_web_0.1.0_2026-12-18.zip`。
+
 ### 已知问题
 
-- D-SHADOW-1 实时投射阴影不可见（Editor 与 Web 一致；未决，Ignore 测试跟踪）。
-- D-BAL-1 按住 E 不松丢第 3 星 / 滑轮组入区后顶钳制（机制已复现，P1 打磨）。
-- D-PHYS-1 绞盘到额定拉力后不堵转（吃绳），P1。
-- D-BAL-2 anchor_pulley 绳长 38.97 / 40 m：从出生点连不上，重试后需重连钢缆，P1 平衡复核。
-- 打磨项：提示字号 907×510 偏小、树冠遮挡相机。
-- 未测：4 GB Chromebook、Edge/Safari/Firefox、真实 CDN、触屏真机、wasm 堆内存、真实玩家。
+分级口径见 `CURRENT_STATE_AUDIT.md` §4。**P0：无。**
+
+- **P1（G1 之前）**：D-TEST-1 工程模式的真实鼠标布线在浏览器里没有任何验证证据（冒烟和录屏都用 F8 / F9 布线）；D-CAM-1 绞盘时树冠挡住卡车。
+- **P1（G2 之前）**：D-SHADOW-1 实时投射阴影不可见（Editor 与 Web 一致；13 项实验未解决）。
+- **P2（发布候选之前）**：D-BAL-1 按住 E 不松，车入区后被拖行约 4 m 撞上卡车、丢第 3 星；D-PHYS-1 绞盘到额定拉力后不堵转；D-HUD-1 907×510 下提示字偏小；D-AUTO-1 自测开关随发布构建编译。
+- **P3**：D-BAL-2 anchor_pulley 绳路 41 m > 40 m：从出生点连不上，重试后钢缆被断开需重连。
+- **未测**：4 GB Chromebook、Edge / Safari / Firefox、真实 CDN、触屏真机、失焦暂停、wasm 堆内存、鼠标布线、真人试玩、名称商标、Windows 构建。
 
 ### 设计对照（总指令 P0 退出条件）
 

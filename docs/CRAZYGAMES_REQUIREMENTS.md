@@ -141,3 +141,23 @@ Rescue Works has **no platform data yet**. Nothing in this repo may be read as a
 **P0 不适用**：SDK 相关条目（T18、Full Launch 表）——P0 无 SDK，`PlatformAdapter` 已按真实状态打点，P5 接入。
 
 **内部目标（非平台规则）**：平均游玩 15–20 分钟、D1 15–20%、访问→≥1 分钟游玩 85%+、CTR 争取同类前 20%——目前**没有任何平台数据**，全部为待测目标。
+
+## 11. 2026-12-19 复核（任务 T01）
+
+**读了**：`requirements/intro`、`/technical`、`/gameplay`、`/quality`、`/game-covers`、`/ads`、`/resources/basic-launch-metrics`、`/resources/getting-to-the-first-frame`、`/resources/unity-custom-build`、`/sdk/intro`、`/faq`。**没有重读**：`data-dictionary`、`artwork-experiments`、`unity-addressables-guide`、Steam 两个页面。机器可读记录在 `evidence/T01/competitor_recheck_2026-12-19.json`。
+
+**没有变化**：首包 ≤ 50 MB、总包 ≤ 250 MB / ≤ 1500 文件、无 SDK 总包 ≤ 50 MB、外部托管 ≤ 20 s、最小 iframe 907×510、Basic Launch ≥ 7 天且 ≥ 500 次游玩、封面三种尺寸、预览视频 15–20 s / ≤ 50 MB。
+
+**此前本文档没有记录的规定**：
+
+| 来源 | 原文 | 对本项目的影响 |
+|---|---|---|
+| FAQ | "You can only restart during the first 7 days of your Basic Launch."（每个游戏一次） | T21 / T22：准备好再提交，不指望反复重启 |
+| FAQ | "If you are using Unity 6.6 or newer, you can enable it to make your game start faster." | 现在是 6000.3.30f1，用不上；升级引擎时在 T17 重新评估 |
+| `requirements/intro` | Full Implementation 含 "Mute audio setting" | 现在没有音频也没有设置界面；T07 带上静音选项 |
+| `getting-to-the-first-frame` | 平台统计加载时间和体积"up to the moment your game calls the SDK `gameplayStart` method"，该时刻应是真正的游戏开始 | 现在关卡加载完成即触发（`GameBootstrap.cs:174`）；T20 接 SDK 时确认时机 |
+| `requirements/quality` | "Escape closes fullscreen"；"Ctrl / Cmd + W closes the tab" | 工程模式用 Esc 退回上一步，平台全屏下可能收不到；T20 用 Preview 验证 |
+
+**一条需要用户决定的事**：`requirements/intro` 建议用 ByteBrew 做更细的分析。总指令禁止接入未授权的追踪器，所以**没有接入**；平台后台自带的指标足够 Basic Launch。如果以后要接，先问用户。
+
+**Unity custom build**（`/resources/unity-custom-build`）：官方称为新功能，从 Unity SDK 的 `CrazySDK` 菜单使用，发布产物在 `Builds/CrazyGamesRelease`；原文说明遇到问题"you can always build your game as usual and submit it on CrazyGames"。本项目继续用标准构建，T17 / T20 时再评估。

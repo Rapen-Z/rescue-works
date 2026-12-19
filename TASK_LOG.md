@@ -23,4 +23,12 @@
 | 2026-12-18 | T00 | 公开前处理：文本证据里的主目录路径替换为 `~`（35 个文件 63 处）；历史重建为单个根提交；提交身份改为 GitHub noreply 邮箱 | PASS | `evidence/T00/publication_scrub.json`、`commit.json` |
 | 2026-12-18 | T00 | 建公开仓库并推送：`Rapen-Z/rescue-works`，`main` + 标签 `t00-baseline`，远端 SHA 与本地核对一致 | PASS | https://github.com/Rapen-Z/rescue-works ，基线 `ffcef990f7a241f404855e6f1d1c297d772ec5d4` |
 | 2026-12-18 | T00 | 状态文件记录远端、推送结果与基线 SHA | PASS | 提交见 `git log main`（在基线之后） |
-| — | T01–T23 | 未开始（T02–T05 的内容在 P0 已有实现与证据，按手册"已实现并有可复现证据的任务可以跳过实现，但仍须验收"，由 T01 逐项核对） | NOT_STARTED | — |
+| 2026-12-18 | T01 | 读取阶段包 S0（START_HERE、T01 卡、`qa/acceptance.csv`、`design/`、`art/`）；确认包内旧素材包与交接包是同一个文件（SHA-256 相同），按包内要求不导入、不覆盖 | PASS | 解压位置在工程目录之外（隔离目录）；`CURRENT_STATE_AUDIT.md` §10 |
+| 2026-12-18 | T01 | 录制当前画面与操作：新增 `tools/web_record.py`（Chrome 逐帧抓取）与 `tools/encode_recording.py`（Blender 编码）；72.8 s，两次救援均 3 星 | PASS | `evidence/T01/recording.json`、`recording_stills/`（11 张）；MP4 在工程目录之外，SHA-256 `c4e53807…2618` |
+| 2026-12-18 | T01 | 模型对比：新增 `tools/kit_vs_project.py`；19 个 GLB / 63,964 面 / 14 张 UI 图与收到的套件逐字节一致，没有降级 | PASS | `evidence/T01/model_comparison.json` |
+| 2026-12-18 | T01 | 用同一构建重新运行浏览器冒烟 | PASS 19/19 | `evidence/T01/web_smoke/summary.json`、`console.jsonl` |
+| 2026-12-19 | T01 | 竞品与平台规则复核（实际读取 5 款浏览器竞品页面、卡车标签页、11 个官方页面）；硬性数值未变，补记 5 条规定；Mechacraft.io、Ridgebound、Steam 参照作未复核 | PASS（有未复核项，已列明） | `evidence/T01/competitor_recheck_2026-12-19.json`、`docs/CRAZYGAMES_REQUIREMENTS.md` §11、`docs/COMPETITOR_ANALYSIS.md` §5 |
+| 2026-12-19 | T01 | 现状审计：49 项功能对照（代码位置 → 证据 → 缺口 → 任务 ID）、缺陷表（未决 8 个：P0 0、P1 3、P2 4、P3 1）、未测项、可跳过的后续任务、G0 送审材料 | PASS | `CURRENT_STATE_AUDIT.md` |
+| 2026-12-19 | T01 | 填写阶段包验收表 5 项 | PASS（开发方自检；G0 待用户独立验收） | `evidence/T01/acceptance_S0.csv` |
+| 2026-12-19 | T01 | 提交并推送分支 `work/t01-audit` | PASS（提交后推送并核对远端 SHA，结果记在 `PROJECT_STATUS.md` 的推送记录） | — |
+| — | T02–T23 | 未开始。T02–T05、T17、T18 的部分内容在 P0 已有实现与证据，建议跳过实现但仍须验收（`CURRENT_STATE_AUDIT.md` §9）；等用户验收 G0 | NOT_STARTED | — |

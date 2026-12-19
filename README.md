@@ -4,7 +4,7 @@
 
 Repository: <https://github.com/Rapen-Z/rescue-works> (public; baseline = tag `t00-baseline`). This repository is the whole project: Unity project, level data, art sources, tools, tests, evidence and documents. The Web build is delivered next to it as a ZIP with a SHA-256 record (see `release/`).
 
-**Current stage: P0 / V0.1 — playable Web slice** (first level *Cliff Edge Rescue*, one truck, one stranded car, winch + anchors + pulleys, two verified rescue solutions). Baseline commit for task T00. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what passed, what failed and what was not tested, and [BASELINE.md](BASELINE.md) for the inventory.
+**Current stage: S0 complete, waiting for the G0 acceptance** — the playable Web slice from P0 / V0.1 (first level *Cliff Edge Rescue*, one truck, one stranded car, winch + anchors + pulleys, two verified rescue solutions) is unchanged; task T01 audited it. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what passed, what failed and what was not tested, [CURRENT_STATE_AUDIT.md](CURRENT_STATE_AUDIT.md) for the full feature / defect audit, and [BASELINE.md](BASELINE.md) for the inventory.
 
 ## Requirements
 
@@ -60,11 +60,11 @@ Latest results (2026-12-18): EditMode 12 / 12 passed, PlayMode 17 passed + 1 ign
 | `handoff/`, `RescueWorks_Developer_Handoff.zip` | The production brief, art roadmap and the kit archive the project started from. |
 | `游戏规划/` | The continuation manual added on 2026-12-15: 24 task cards (T00–T23), stage gates G0–G6, status template, per-stage packs. Not edited by the agent. |
 | `docs/` | Design, market, technical, test, performance and release documents. |
-| `tools/` | Build wrapper, local web server, browser smoke test, GLB validator, kit preparation scripts. |
+| `tools/` | Build wrapper, local web server, browser smoke test, browser recording (`web_record.py` + `encode_recording.py`), GLB validator, kit preparation and kit-versus-project comparison scripts. |
 | `release/` | The tested Web build (`web/`, not versioned) and its ZIP with SHA-256. |
 | `evidence/` | Test results, build reports, browser smoke output, screenshots, logs. |
 
-Root documents: [BASELINE](BASELINE.md) · [PROJECT_STATUS](PROJECT_STATUS.md) · [TASK_LOG](TASK_LOG.md) · [DECISIONS](DECISIONS.md) · [CHANGELOG](CHANGELOG.md). Design documents: [GAME_DESIGN](docs/GAME_DESIGN.md) · [MARKET_RESEARCH](docs/MARKET_RESEARCH.md) · [COMPETITOR_ANALYSIS](docs/COMPETITOR_ANALYSIS.md) · [CRAZYGAMES_REQUIREMENTS](docs/CRAZYGAMES_REQUIREMENTS.md) · [STEAM_RELEASE_PLAN](docs/STEAM_RELEASE_PLAN.md) · [ART_BIBLE](docs/ART_BIBLE.md) · [ASSET_LICENSES](docs/ASSET_LICENSES.md) · [TECH_ARCHITECTURE](docs/TECH_ARCHITECTURE.md) · [PHYSICS_DESIGN](docs/PHYSICS_DESIGN.md) · [LEVEL_DESIGN](docs/LEVEL_DESIGN.md) · [RETENTION_DESIGN](docs/RETENTION_DESIGN.md) · [TEST_PLAN](docs/TEST_PLAN.md) · [PERFORMANCE_REPORT](docs/PERFORMANCE_REPORT.md)
+Root documents: [BASELINE](BASELINE.md) · [CURRENT_STATE_AUDIT](CURRENT_STATE_AUDIT.md) · [PROJECT_STATUS](PROJECT_STATUS.md) · [TASK_LOG](TASK_LOG.md) · [DECISIONS](DECISIONS.md) · [CHANGELOG](CHANGELOG.md). Design documents: [GAME_DESIGN](docs/GAME_DESIGN.md) · [MARKET_RESEARCH](docs/MARKET_RESEARCH.md) · [COMPETITOR_ANALYSIS](docs/COMPETITOR_ANALYSIS.md) · [CRAZYGAMES_REQUIREMENTS](docs/CRAZYGAMES_REQUIREMENTS.md) · [STEAM_RELEASE_PLAN](docs/STEAM_RELEASE_PLAN.md) · [ART_BIBLE](docs/ART_BIBLE.md) · [ASSET_LICENSES](docs/ASSET_LICENSES.md) · [TECH_ARCHITECTURE](docs/TECH_ARCHITECTURE.md) · [PHYSICS_DESIGN](docs/PHYSICS_DESIGN.md) · [LEVEL_DESIGN](docs/LEVEL_DESIGN.md) · [RETENTION_DESIGN](docs/RETENTION_DESIGN.md) · [TEST_PLAN](docs/TEST_PLAN.md) · [PERFORMANCE_REPORT](docs/PERFORMANCE_REPORT.md)
 
 ## License
 

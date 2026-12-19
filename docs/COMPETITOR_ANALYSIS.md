@@ -87,3 +87,25 @@
 - Steam 痛点来自每款 9 条差评样本，带“有帮助”数供判断权重，不是统计结论。
 - Poki、Epic、主机商店、非美区移动商店未查。
 - 商标数据库**未查**（USPTO/WIPO 需要交互式会话）。
+
+## 5. 复核记录
+
+### 2026-12-19（任务 T01）
+
+只读页面，没有试玩。机器可读记录：`evidence/T01/competitor_recheck_2026-12-19.json`。
+
+| 游戏 | 本轮 | 变化（对比 2026-12-05） |
+|---|---|---|
+| [Tidebound Salvage](https://www.crazygames.com/game/tidebound-salvage) | 在线；9.1；3,383 票；Godot；桌面 + 移动 + 平板 | 9.2 → 9.1；票数 2,148 → 3,383 |
+| [Offroad Delivery](https://www.crazygames.com/game/offroad-delivery-uqn) | 在线；9.1；1,661 票；HTML5；仅桌面 | 票数 1,239 → 1,661 |
+| [City Constructor](https://www.crazygames.com/game/city-constructor) | 在线；8.5；Unity 2022；2D | 8.2 → 8.5 |
+| [Build & Drive](https://www.crazygames.com/game/build-drive-jnh) | 在线；9.0；Unity 6 | 8.8 → 9.0 |
+| [Construct a Bridge](https://www.crazygames.com/game/construct-a-bridge) | 在线；7.9；18,193 票 | 票数 18,114 → 18,193 |
+| Mechacraft.io、Ridgebound、Steam 参照作、Winching Simulator、Winch It、Deadbolt Salvage | **未复核** | 沿用 2026-12-05 记录 |
+| [Truck 标签页](https://www.crazygames.com/t/truck) | 首屏 14 款，没有 winch / rescue / tow / cable / crane | 无变化 |
+| Hold My Winch!（Steam） | 搜索结果显示 2027 年发售 | 未变 |
+| Working Load: Tactical Dispatch（itch.io） | 仍在开发中 | 未变 |
+
+注意：CrazyGames 页面现在标注评分"based on last 6 months"，与 12 月 5 日的数值不完全可比。
+
+**结论不变**：读过的浏览器游戏里，没有一款同时具备"玩家布置锚点 / 滑轮 + 可控绞盘钢缆 + 驾驶救援车"。§3 的差异化机制 D1–D4 保持不变。
