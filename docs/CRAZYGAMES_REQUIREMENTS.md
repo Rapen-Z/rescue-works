@@ -23,8 +23,8 @@ A game must satisfy the Basic requirements first; Full requirements are addition
 
 | ID | Rule | Class | Source | Rescue Works status / evidence |
 |---|---|---|---|---|
-| T1 | Initial download size ≤ **50 MB** (≤ 20 MB for mobile-homepage eligibility) | M (Basic) | /requirements/technical/ | **Pass** — measured on the real Brotli build: 10,701,393 B transfer over 4 requests (`evidence/web_smoke/2026-12-18_l01/summary.json`, build log 10,705,120 B / 5 files) |
-| T2 | Total file size ≤ **250 MB**, file count ≤ **1500** | M (Basic) | /requirements/technical/ | **Pass** — 10,705,120 B / 5 files (`evidence/logs/build_web_20261218-194957.json`) |
+| T1 | Initial download size ≤ **50 MB** (≤ 20 MB for mobile-homepage eligibility) | M (Basic) | /requirements/technical/ | **Pass** — measured on the real Brotli build: 10,699,445 B transfer over 4 requests (`evidence/web_smoke/2026-12-19_l01/summary.json`, build log 10,703,172 B / 5 files) |
+| T2 | Total file size ≤ **250 MB**, file count ≤ **1500** | M (Basic) | /requirements/technical/ | **Pass** — 10,703,172 B / 5 files (`evidence/logs/build_web_20261219-005651.json`) |
 | T3 | **Without the SDK the total package must be ≤ 50 MB** (20 MB mobile). With the SDK the initial size is measured up to the first `Gameplay start` event | M (Basic) | /requirements/technical/ | **Pass** — no SDK in P0, whole build 10.7 MB ≤ 50 MB; mobile line noted but mobile not claimed |
 | T4 | Only **Brotli or Gzip** builds run on CrazyGames; uncompressed/development builds do not | M | /sdk/intro/ | Pass — release build uses Brotli (`webGLCompressionFormat`), see build log |
 | T5 | Relative paths only | M | /requirements/technical/ | Pass — Unity default loader, no absolute URLs (checked in browser test) |
@@ -35,7 +35,7 @@ A game must satisfy the Basic requirements first; Full requirements are addition
 | T10 | Physics consistent across refresh rates (144/165 Hz) | M | /requirements/gameplay/ | Pass — fixed 50 Hz physics step (`m_FixedTimestep 0.02`), controller logic in FixedUpdate |
 | T11 | Load quickly, no errors or crashes | M | /requirements/gameplay/ | **Pass (local)** — 0 rejected draws / 0 uncaught exceptions / 0 serious console messages in the smoke run; only Unity's known benign shader notices. Crash-freeness over long sessions untested |
 | T12 | English localization (other languages must be accurate; fall back to English) | M | /requirements/gameplay/ | Pass — UI is English-only |
-| T13 | Text legible at devicePixelRatio 1 on iframes from **907×510** to 1920×1080 (mobile 800×450) | M | /requirements/gameplay/ | **Pass with a note** — canvas fills both iframe sizes, screenshots captured (`evidence/web_smoke/2026-12-18_l01/08_gameplay_907x510.png`, `09_…1080.png`); the top-left hint text reads small at 907×510 → polish item D-HUD-1, not a blocker. Only these two sizes plus 1280×720 were tested; the other iframe sizes the official page lists (e.g. 1216×684, 1077×606, 821×462, 1366×768, 1536×864, 1080×607, mobile 800×450) are **untested** |
+| T13 | Text legible at devicePixelRatio 1 on iframes from **907×510** to 1920×1080 (mobile 800×450) | M | /requirements/gameplay/ | **Pass with a note** — canvas fills both iframe sizes, screenshots captured (`evidence/web_smoke/2026-12-19_l01/08_gameplay_907x510.png`, `09_…1080.png`); the top-left hint text reads small at 907×510 → polish item D-HUD-1, not a blocker. Only these two sizes plus 1280×720 were tested; the other iframe sizes the official page lists (e.g. 1216×684, 1077×606, 821×462, 1366×768, 1536×864, 1080×607, mobile 800×450) are **untested** |
 | T14 | No in-game fullscreen button (platform provides fullscreen) | M | /requirements/gameplay/ | Pass — no such button exists |
 | T15 | No cross-promotion; app-store links never in-game | M | /requirements/gameplay/ | Pass — none |
 | T16 | **PEGI 12** compliant; audience 13+ | M | /requirements/gameplay/, /requirements/intro/ | Pass by design — vehicle rescue, no people, no blood |
@@ -132,7 +132,7 @@ Rescue Works has **no platform data yet**. Nothing in this repo may be read as a
 
 ## 10. 中文摘要（详见上方英文矩阵与 docs/research/crazygames_requirements_raw.md 原始引用）
 
-规则复核：本页的官方条目于 2026-12-05 取自官方文档并在当天人工复核关键数字，实测值更新到 2026-12-18 的最终构建。用户的续开发手册（`游戏规划/RescueWorks_Continuation_Plan/06_PLATFORM_REQUIREMENTS.md`）于 2026-12-15 另行核对过官方规则（体积上限、压缩格式、iframe 尺寸清单、Basic Launch 口径），未发现与本页冲突之处；T01 将按手册逐条再核一遍，提交当天以官方原文为准。
+规则复核：本页的官方条目于 2026-12-05 取自官方文档并在当天人工复核关键数字，实测值更新到 2026-12-19 的当前构建。用户的续开发手册（`游戏规划/RescueWorks_Continuation_Plan/06_PLATFORM_REQUIREMENTS.md`）于 2026-12-15 另行核对过官方规则（体积上限、压缩格式、iframe 尺寸清单、Basic Launch 口径），未发现与本页冲突之处；T01 将按手册逐条再核一遍，提交当天以官方原文为准。
 
 **已通过（有测量证据）**：初始下载 10.2 MB（≤50 MB）、总包 10.7 MB/5 文件（≤250 MB/1500 文件）、无 SDK 总包线、Brotli、相对路径、Chrome 158 冒烟 19/19 无报错、固定 50 Hz 物理（144/165 Hz 一致性）、英文 UI、无全屏按钮、无外链/无交叉推广、PEGI 12 内容定位、资产原创。907×510 与 1920×1080 布局通过（提示字号偏小记打磨项）。
 

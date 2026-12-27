@@ -48,7 +48,7 @@ python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --out evidence
 tools/web_console.sh http://127.0.0.1:8765/ 20 evidence/logs/web_console.log
 ```
 
-Latest results (2026-12-18): EditMode 12 / 12 passed, PlayMode 17 passed + 1 ignored (open defect D-SHADOW-1), browser smoke 19 / 19 passed. Details and the manual test matrix: [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
+Latest results (2026-12-19): EditMode 12 / 12 passed, PlayMode 19 passed + 1 ignored (open defect D-SHADOW-1), browser smoke 19 / 19 passed. Details and the manual test matrix: [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
 
 ## Layout
 

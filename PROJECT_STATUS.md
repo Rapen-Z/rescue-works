@@ -1,18 +1,18 @@
 # PROJECT_STATUS — Rescue Works
 
-- Updated UTC: 2026-12-19 08:14 UTC（本机 2026-12-19 00:14 PST）
+- Updated UTC: 2026-12-27 02:50 UTC（本机 2026-12-26 18:50 PST）
 - Engine / version / platform: Unity 6000.3.30f1 LTS（arm64 macOS）/ URP 17.3.0 / 目标平台 WebGL（IL2CPP、Brotli）；产品版本 0.1.0
 - Stable branch / SHA: `main` / `d08315a0324b1b2fb24ba0029031f7ff76282697`（基线标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`；其后 `main` 上只有记录状态用的提交）
-- Working branch / SHA: `work/t01-audit` / `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`（T01 内容提交，已推送并核对；其后只有一个把这一行写进状态文件的提交，最终 SHA 见 `git rev-parse work/t01-audit` 与任务回报）
+- Working branch / SHA: `work/t01-audit` / `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`（T01 审计提交）；其后是 G0 反馈修复 D-RENDER-1 的提交，最终 SHA 见 `git rev-parse work/t01-audit` 与任务回报
 - Remote push: `main` **PASS**；`work/t01-audit` **PASS**（远端 SHA 与本地一致）。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
-- Current stage / task / subtask: **S0 完成（T00 + T01），停在 G0，等用户验收**。没有开始 S1
-- Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 待用户独立验收
-- Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_2026-12-18.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `b625270c49b4989e416e8de3d8c008189bcdb449bddebb9672c4cf8abe2ecb8c` / `ffcef990f7a241f404855e6f1d1c297d772ec5d4`（T01 没有改动 `unity/`）
-- Last verified playable version: 上述构建，2026-12-18 23:47 本机冒烟 19/19（Chrome 158，Apple M6，localhost），同一次构建录屏 72.8 s
+- Current stage / task / subtask: **S0 完成（T00 + T01）；停在 G0。用户验收中试玩发现路面逐帧闪烁（D-RENDER-1），已修复并重新交付，等用户继续验收**。没有开始 S1
+- Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 进行中（第 1 条反馈已处理）
+- Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_2026-12-19.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `021a0692a83d6f6710f74ad9fd8db0a0ca1b6e705eedc1a35dcde960be72a594` / `work/t01-audit` 上修复 D-RENDER-1 的提交（见 `TASK_LOG.md`；基线 `ffcef990…` 之上只改了这一处）。2026-12-18 的 ZIP（`b625270c…ecb8c`）是修复前的构建，只作对照
+- Last verified playable version: 上述构建，2026-12-19 01:09 本机冒烟 19/19（Chrome 158，Apple M6，localhost），同一构建录屏 72.9 s
 
 ## 现状一句话
 
-首关 L01「Cliff Edge Rescue」在浏览器里完整可玩：驾驶、建造模式（钢缆 / 锚点 / 滑轮 / 删除）、绞盘（12 kN 额定、过载警示）、安全区结算、星级、重试；两条结构不同的解法都是 3 星。现状、缺口与缺陷的完整清单在 `CURRENT_STATE_AUDIT.md`（49 项功能对照：已验证 23、部分 7、未实现 12、未测 4、失败 1、待验收 2）。**尚未通过任何阶段门**（G0 待用户验收）。
+首关 L01「Cliff Edge Rescue」在浏览器里完整可玩：驾驶、建造模式（钢缆 / 锚点 / 滑轮 / 删除）、绞盘（12 kN 额定、过载警示）、安全区结算、星级、重试；两条结构不同的解法都是 3 星。现状、缺口与缺陷的完整清单在 `CURRENT_STATE_AUDIT.md`（49 项功能对照：已验证 23、部分 7、未实现 12、未测 4、失败 1、待验收 2）。**尚未通过任何阶段门**（G0 进行中：用户试玩发现的路面闪烁已修复，见 `evidence/T01/flicker/`）。
 
 ## 推送记录
 
@@ -26,26 +26,28 @@
 | ID | Status | Evidence / commit | Remaining |
 |---|---|---|---|
 | T00 | PASS | `BASELINE.md`、`TASK_LOG.md`、`evidence/T00/`；提交 `ffcef990f7a241f404855e6f1d1c297d772ec5d4`，已推送 | 构建 ZIP 尚未作为 Release 附件发布（需用户确认） |
-| T01 | PASS（开发方自检） | `CURRENT_STATE_AUDIT.md`、`evidence/T01/`（重新运行的冒烟 19/19、录屏与静帧、模型对比、验收表、竞品与规则复核）；分支 `work/t01-audit` | 等用户做 G0 独立验收；录屏与构建 ZIP 是否作为 Release 附件发布待用户确认 |
+| T01 | PASS（开发方自检） | `CURRENT_STATE_AUDIT.md`、`evidence/T01/`（重新运行的冒烟 19/19、录屏与静帧、模型对比、验收表、竞品与规则复核）；分支 `work/t01-audit` | G0 验收进行中：第 1 条反馈（路面闪烁 D-RENDER-1）已修复；录屏与构建 ZIP 是否作为 Release 附件发布待用户确认 |
 | T02 | NOT_STARTED | P0 已有：`VehiclePhysics`、`ChaseCamera`、`Vehicle_*` 测试；镜头被树冠遮挡（D-CAM-1，P1） | 验收 + 镜头 + 输入配置（现在没有） |
 | T03 | NOT_STARTED | P0 已有：`CableLink` / `WinchSystem` / `BuildSystem`；D-PHYS-1、D-BAL-1（P2）、D-BAL-2（P3） | 验收 + 绞盘物理打磨 + 打滑 / 翻车提示 |
 | T04 | NOT_STARTED | P0 已有：滑轮改向、`Pulley_RedirectsThePull`、两种方案对照；**鼠标布线未验证（D-TEST-1，P1）** | 验收；补鼠标布线的冒烟检查；撤销 / 预算测试；其余工程组件 |
 | T05 | NOT_STARTED | P0 已有：首关、Web ZIP / 哈希、19 项冒烟、录屏（T01 补上） | 验收；G1 报告 |
 | T06–T23 | NOT_STARTED | T06 的头号技术项是阴影（D-SHADOW-1，P1，G2 之前） | 等用户验收 G0 后发 S1 的任务卡 |
 
-## Latest tested results（最终构建，2026-12-18）
+## Latest tested results（当前构建，2026-12-19）
 
 | Test | Environment / command | PASS / FAIL / NOT_RUN | Evidence |
 |---|---|---|---|
-| Unity EditMode（12 项） | `tools/unity_headless.sh tests-editmode --no-quit -runTests -testPlatform EditMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 12/12 | `evidence/tests/editmode-12.xml` |
-| Unity PlayMode（18 项） | `tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 17，1 Ignored（D-SHADOW-1） | `evidence/tests/playmode-15.xml` |
+| Unity EditMode（12 项） | `tools/unity_headless.sh tests-editmode --no-quit -runTests -testPlatform EditMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 12/12 | `evidence/tests/editmode-13.xml` |
+| Unity PlayMode（20 项） | `tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 19，1 Ignored（D-SHADOW-1） | `evidence/tests/playmode-16.xml` |
 | 回归测试"红"状态 | 关闭 D-RESET-1 修复后运行 `Mission_RetryKeepsTheRigWithoutPulling` | FAIL（符合预期：张力 12,000 N，车 13.96 m） | `evidence/tests/red_retry_no_fix.xml` |
-| 浏览器冒烟（19 项） | `python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --out …`（headless Chrome 158） | PASS 19/19 | `evidence/web_smoke/2026-12-18_l01/summary.json` + 12 张截图 |
-| 浏览器冒烟（19 项，T01 重新运行） | 同上，2026-12-18 23:47 本机时间 | PASS 19/19 | `evidence/T01/web_smoke/summary.json` |
-| 录屏（T01） | `tools/web_record.py` 逐帧抓取 + Blender 编码，1280×720 | PASS：两次救援都成功、都是 3 星（72.8 s） | `evidence/T01/recording.json`、`recording_stills/`（11 张）；MP4 在工程目录之外 |
+| 回归测试"红"状态（路面） | 修复 D-RENDER-1 之前运行两个新测试 | FAIL（符合预期：板下间隙 0.000 m，镜头微移后 8.60% 像素变化） | `evidence/tests/red_road_flicker_no_fix.xml` |
+| 浏览器冒烟（19 项） | `python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --out …`（headless Chrome 158） | PASS 19/19 | `evidence/web_smoke/2026-12-19_l01/summary.json` + 12 张截图 |
+| 浏览器冒烟（19 项，2026-12-18 构建） | 同上，2026-12-18 | PASS 19/19（截图是单帧，当时没有发现路面闪烁） | `evidence/T01/web_smoke/summary.json`、`evidence/web_smoke/2026-12-18_l01/` |
+| 录屏（T01） | `tools/web_record.py` 逐帧抓取 + Blender 编码，1280×720 | PASS：两次救援都成功、都是 3 星（72.9 s） | `evidence/T01/recording.json`、`recording_stills/`（11 张）；MP4 在工程目录之外 |
 | 模型对比（T01） | `python3 -I tools/kit_vs_project.py . --out evidence/T01/model_comparison.json` | PASS：19 / 19 一致，63,964 面 | `evidence/T01/model_comparison.json` |
+| 路面稳定性（D-RENDER-1） | `tools/frame_flicker.py`（Blender 里运行）比较录屏的相邻帧；PlayMode 两项回归 | PASS：镜头静止时逐帧平均差异 1.33 → 0.05；测试里像素变化 8.60% → 0.04% | `evidence/T01/flicker/`、`playmode-16.xml` |
 | 工程模式的鼠标布线 | — | NOT_RUN（冒烟和录屏都用 F8 / F9 布线） | D-TEST-1 |
-| Web 构建 | `tools/unity_headless.sh build-web -executeMethod RescueWorks.Editor.BuildCommands.BuildWebRelease` | PASS（10,705,120 B / 5 文件） | `evidence/logs/build_web_20261218-194957.json` |
+| Web 构建 | `tools/unity_headless.sh build-web -executeMethod RescueWorks.Editor.BuildCommands.BuildWebRelease` | PASS（10,703,172 B / 5 文件） | `evidence/logs/build_web_20261219-005651.json` |
 | 4 GB Chromebook 实机 | — | NOT_RUN（无设备） | — |
 | Edge / Safari / Firefox | — | NOT_RUN（未安装 / 未做） | — |
 | 真实 CDN、10 Mbps 冷启动 | — | NOT_RUN | — |
@@ -57,13 +59,14 @@
 
 | 项 | 证据 |
 |---|---|
-| 首关真实可玩：驾驶、建造、绞盘、结算、星级、重试（0.1–0.3 ms） | `playmode-15.xml`、`evidence/web_smoke/2026-12-18_l01/` |
+| 首关真实可玩：驾驶、建造、绞盘、结算、星级、重试（0.1–0.3 ms） | `playmode-16.xml`、`evidence/web_smoke/2026-12-19_l01/` |
 | 两条结构不同的解法均 3 星：direct_pull 任务计时 19.5 s、anchor_pulley 21.3 s；直线硬拉 60 s 不通关（反例） | `L01_ReferenceSolutions_CompleteTheRescue`、`L01_LazyPullFromSpawn_DoesNotComplete` |
-| 浏览器按 HUD 提示操作：21.9 s、3 星；重试后无拉力（钢缆保留且松弛 / 断开且有提示） | 冒烟第 14、9、13 项 |
-| Web 构建 10.7 MB / 5 文件，加载到可玩 0.44 s（localhost），56–63 fps，0 WebGL 错误 | `build_web_20261218-194957.json`、`docs/PERFORMANCE_REPORT.md` |
+| 浏览器按 HUD 提示操作：21.6 s、3 星；重试后无拉力（钢缆保留且松弛 / 断开且有提示） | 冒烟第 14、9、13 项 |
+| Web 构建 10.7 MB / 5 文件，加载到可玩 0.41 s（localhost），56–67 fps，0 WebGL 错误 | `build_web_20261219-005651.json`、`docs/PERFORMANCE_REPORT.md` |
 | 资产索引与授权记录（19 Prefab + 14 PNG，全部项目自有或随 Unity 许可） | `ASSET_MANIFEST.json`、`docs/ASSET_LICENSES.md` |
 | 工程里的模型就是收到的 V0.1 套件，没有降级（T01） | `evidence/T01/model_comparison.json`（19 / 19）、EditMode `ImportedPrefabs_MatchSourceTriangleCounts` |
 | 当前画面与操作有实录（T01） | `evidence/T01/recording.json`、静帧 00–10 |
+| 路面不再逐帧翻转（D-RENDER-1） | `evidence/T01/flicker/`（修复前后对比）；`Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel` |
 
 ## Defects
 
@@ -71,6 +74,7 @@
 
 | ID | 级别 | Reproduce | State / fix commit |
 |---|---|---|---|
+| D-RENDER-1 | （已修） | 路面逐帧闪烁：素材路面板的顶面与地形路基面同在 y = 0，两层面共面争夺深度；镜头一动整条路就在深色沥青和地形灰之间翻转。用户在 G0 验收试玩时发现 | **Fixed**（2026-12-19，提交见 `TASK_LOG.md`）：显示用的地形网格在路面板下压低，碰撞网格不变；回归 `Rendering_TerrainSeenUnderTheRoadTilesSitsBelowTheirTopFace`、`Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel`；`evidence/T01/flicker/` |
 | D-TEST-1 | P1（G1） | 工程模式的真实鼠标布线（悬停、预览、点击、右键旋转、撤销、预算拒绝）在浏览器里没有任何测试或录屏证据；冒烟和录屏都按 F8 / F9 | Open（2026-12-19 审计发现）；T04 |
 | D-CAM-1 | P1（G1） | 绞盘时树冠挡住卡车（截图 `05_winching.png`）；开局不易看到被困车 | Open；T02 |
 | D-SHADOW-1 | P1（G2） | Editor 或 Web：卡车、立杆都没有投射阴影，阴影 pass 却在跑 | Open；`Rendering_PoleCastsAShadowOnTheRoad`（Ignore）；T06 |
@@ -97,4 +101,4 @@
 
 ## NEXT_ACTION
 
-**没有下一步执行：S0 已完成，停在 G0，等用户验收。** 送审材料清单在 `CURRENT_STATE_AUDIT.md` §12。验收通过后：打开阶段包 S1，从 T02 开始；T02 / T04 开工时先补 D-TEST-1（给 `tools/web_smoke.py` 加真实鼠标事件的布线流程）。`work/t01-audit` 在验收结论出来之前不合并到 `main`。
+**没有下一步执行：S0 已完成，停在 G0，等用户继续验收。** 用户试玩报告的路面闪烁（D-RENDER-1）已修复，当前构建是 `release/RescueWorks_web_0.1.0_2026-12-19.zip`。送审材料清单在 `CURRENT_STATE_AUDIT.md` §12。验收通过后：打开阶段包 S1，从 T02 开始；T02 / T04 开工时先补 D-TEST-1（给 `tools/web_smoke.py` 加真实鼠标事件的布线流程）。`work/t01-audit` 在验收结论出来之前不合并到 `main`。

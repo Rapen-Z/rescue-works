@@ -4,20 +4,29 @@
 |---|---|
 | 审计日期 | 2026-12-19 UTC（本机 2026-12-18 晚间 PST） |
 | 分支 | `work/t01-audit`（从 `main` @ `d08315a0324b1b2fb24ba0029031f7ff76282697` 开出）；提交 SHA 见 `PROJECT_STATUS.md` |
-| 被测源码 | 标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`。T01 只新增文档、工具和证据，`unity/` 下没有任何改动 |
-| 被测构建 | `release/RescueWorks_web_0.1.0_2026-12-18.zip`，SHA-256 `b625270c49b4989e416e8de3d8c008189bcdb449bddebb9672c4cf8abe2ecb8c`（解压 10,705,120 B / 5 个文件） |
-| 录屏 | `~/Downloads/zcode数据/RescueWorks_recordings/2026-12-18_l01_take1/l01_gameplay_2026-12-18.mp4`（工程目录之外，不入库），SHA-256 `c4e53807cdcb3be2df9eb763382a65c11cf4d33b37131715718fd60acc226618` |
+| 被测源码 | 标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`，加上 G0 反馈后的路面闪烁修复（`TerrainBuilder` / `LevelBuilder` 一处改动和两个回归测试）。除此之外 T01 只新增文档、工具和证据 |
+| 被测构建 | 当前：`release/RescueWorks_web_0.1.0_2026-12-19.zip`，SHA-256 `021a0692a83d6f6710f74ad9fd8db0a0ca1b6e705eedc1a35dcde960be72a594`（解压 10,703,172 B / 5 个文件）。审计初稿时测的是 2026-12-18 的构建（SHA-256 `b625270c49b4989e416e8de3d8c008189bcdb449bddebb9672c4cf8abe2ecb8c`），它带着 D-RENDER-1 |
+| 录屏 | 当前：`~/Downloads/zcode数据/RescueWorks_recordings/2026-12-19_l01_take1/l01_gameplay_2026-12-19.mp4`（工程目录之外，不入库），SHA-256 `385be418837860529a7414a7073e954a01e06fa45d2ee8da9833485174540a50`。修复前的录屏（同一目录下 `2026-12-18_l01_take1/l01_gameplay_2026-12-18.mp4`，SHA-256 `c4e53807cdcb3be2df9eb763382a65c11cf4d33b37131715718fd60acc226618`）是 D-RENDER-1 的证据 |
 | 对照文件 | `handoff/RescueWorks_MASTER_PROMPT.md`（总开发指令 v1.0）；阶段包 S0：`tasks/T01`、`qa/acceptance.csv`、`design/STAGE_DESIGN.md`、`art/README.md`；路线图 T00–T23 |
-| 性质 | **开发方自检**。"已验证"只表示仓库里有对应的测试结果或日志；G0 独立验收尚未进行，本文不宣称验收通过 |
+| 性质 | **开发方自检**。"已验证"只表示仓库里有对应的测试结果或日志；G0 独立验收进行中（用户试玩提出的第 1 条反馈已处理，见 §0），本文不宣称验收通过 |
 
 状态用词：**已验证**（有测试或日志）／**部分**（功能在，但有缺口或只验证了一部分）／**未实现**（代码里没有）／**未测**（代码在，没有任何运行证据）／**失败**（有缺陷，测试不通过）／**待验收**（主观项，要用户确认）。
 
+## 0. G0 验收反馈（2026-12-19）
+
+用户试玩 2026-12-18 的构建后报告"路面渲染一直在闪"。原因、修复和证据见 `evidence/T01/flicker/README.md`，要点：
+
+- **原因**：关卡把 16 块素材路面板铺在 y = 0 的路基上，而板子的顶面也在 y = 0。两层完全共面，深度打平后谁露出来取决于浮点舍入，镜头每帧的微小移动就让整片路面翻转。全场冻结时（结算面板出现）画面完全稳定，说明不是材质或阴影在闪。
+- **修复**：只把显示用的地形网格在路面板下压低（中间 4 cm、板边 1 cm），碰撞网格不动，车轮仍然贴在路面的可见表面上；没有改素材模型，没有移动任何道具。
+- **验证**：两个回归测试在修复前失败（板下间隙 0.000 m；镜头微移 0.4 mm 后 8.60% 的像素变化），修复后通过（0.040 m / 0.013 m；0.04%）。浏览器录屏逐帧对比：镜头静止时整幅画面的逐帧平均差异 1.33 → 0.05。
+- **全量回归**：EditMode 12/12，PlayMode 19 通过 + 1 Ignored，冒烟 19/19。新构建、新录屏见上表。
+
 ## 1. 结论
 
-1. **现在的游戏是什么**：一个可玩的 Web 切片——首关 L01「Cliff Edge Rescue」，一辆救援卡车、一辆被困轿车、绞盘钢缆、可布置的锚点和滑轮、安全区结算、三星评价、即时重试。在本机 Chrome 158 上从加载到可玩约 0.43 s，1920×1080 下 56–63 fps，包体 10.7 MB。
+1. **现在的游戏是什么**：一个可玩的 Web 切片——首关 L01「Cliff Edge Rescue」，一辆救援卡车、一辆被困轿车、绞盘钢缆、可布置的锚点和滑轮、安全区结算、三星评价、即时重试。在本机 Chrome 158 上从加载到可玩约 0.41 s，1920×1080 下 56–67 fps，包体 10.7 MB。
 2. **对照总指令 §2 的 15 个共享模块**：10 个已有代码（其中 3 个只做了一部分），5 个完全没有（经济、车库、成长、沙盒、存档）。
 3. **对照"Web 1.0"目标**：车辆 1/6、工具 2/12、关卡 1/40、区域 1/4；无音频、无存档、无设置界面、无新手引导、无触屏实测。这些都在路线图 S2–S5 的任务里，不属于 S0 的缺口。
-4. **未决缺陷 8 个，没有 P0**。三个 P1 里，两个应在 S1 处理：绞盘时镜头被树冠遮挡（D-CAM-1），以及"用真实鼠标在工程模式里布线"这件事在浏览器里从来没有被任何测试或录屏验证过（D-TEST-1）；第三个是阴影不可见（D-SHADOW-1），要在 S2 的美术切片之前解决。
+4. **未决缺陷 8 个，没有 P0**（另有 1 个在 G0 验收中发现并已修复：D-RENDER-1 路面闪烁，见 §0）。三个 P1 里，两个应在 S1 处理：绞盘时镜头被树冠遮挡（D-CAM-1），以及"用真实鼠标在工程模式里布线"这件事在浏览器里从来没有被任何测试或录屏验证过（D-TEST-1）；第三个是阴影不可见（D-SHADOW-1），要在 S2 的美术切片之前解决。
 5. **模型没有降级**：工程里 19 个模型、63,964 个三角面、14 张 UI 图与收到的 V0.1 套件逐字节一致；阶段包 S0 里的旧素材包与交接包是同一个文件（SHA-256 相同），按包内要求没有导入、没有覆盖。
 6. **市场与规则复核**：CrazyGames 卡车标签页仍没有"布置锚点/滑轮 + 绞盘救援"类游戏；最接近的 Tidebound Salvage 已涨到 3,383 票。平台硬性数值没有变化，另外补记 5 条此前文档没有的规定或风险（§7）。
 
@@ -136,16 +145,18 @@ python3 -I tools/kit_vs_project.py . --out evidence/T01/model_comparison.json
 
 | 检查 | 环境 | 结果 | 证据 |
 |---|---|---|---|
-| Web 构建 | 本机 Unity batchmode | **PASS**：Succeeded，0 错误 3 警告，52 s，10,705,120 B / 5 文件 | `evidence/logs/build_web_20261218-194957.json` |
-| Unity EditMode | 12 项 | **PASS 12 / 12** | `evidence/tests/editmode-12.xml` |
-| Unity PlayMode | 18 项 | **PASS 17**，1 项 Ignored（D-SHADOW-1 的阴影测试） | `evidence/tests/playmode-15.xml` |
+| Web 构建 | 本机 Unity batchmode | **PASS**：Succeeded，0 错误 3 警告，52.6 s，10,703,172 B / 5 文件 | `evidence/logs/build_web_20261219-005651.json` |
+| Unity EditMode | 12 项 | **PASS 12 / 12** | `evidence/tests/editmode-13.xml` |
+| Unity PlayMode | 20 项 | **PASS 19**，1 项 Ignored（D-SHADOW-1 的阴影测试） | `evidence/tests/playmode-16.xml` |
 | 回归测试的红色状态 | 关闭 D-RESET-1 修复后运行 | **FAIL（预期）**：张力 12,000 N，车被拖 13.96 m | `evidence/tests/red_retry_no_fix.xml` |
-| 浏览器冒烟（最终构建） | Chrome 158，1920×1080 与 907×510 | **PASS 19 / 19** | `evidence/web_smoke/2026-12-18_l01/` |
-| 浏览器冒烟（T01 重新运行） | 同上，2026-12-18 23:47 | **PASS 19 / 19**；就绪 425 ms | `evidence/T01/web_smoke/` |
-| 录屏 | Chrome 158，1280×720，逐帧 4,368 张 / 72.78 s / 60 fps | **两次救援都成功，都是三星** | `evidence/T01/recording.json`、`recording_stills/` |
+| 回归测试的红色状态（路面） | 修复 D-RENDER-1 之前运行两个新测试 | **FAIL（预期）**：板下间隙 0.000 m；镜头微移后 8.60% 像素变化 | `evidence/tests/red_road_flicker_no_fix.xml` |
+| 浏览器冒烟（当前构建） | Chrome 158，1920×1080 与 907×510，2026-12-19 01:09 | **PASS 19 / 19**；就绪 413 ms | `evidence/web_smoke/2026-12-19_l01/` |
+| 浏览器冒烟（2026-12-18 构建） | 同上，2026-12-18 | **PASS 19 / 19**；当时的截图是单帧，所以没有发现路面闪烁 | `evidence/web_smoke/2026-12-18_l01/`、`evidence/T01/web_smoke/` |
+| 录屏 | Chrome 158，1280×720，逐帧 4,375 张 / 72.9 s / 60 fps | **两次救援都成功，都是三星** | `evidence/T01/recording.json`、`recording_stills/`（修复前的录屏摘要和静帧在 `evidence/T01/iterations/`） |
 | 模型对比 | 脚本 + EditMode | **PASS**：19 / 19 一致 | `evidence/T01/model_comparison.json` |
+| 路面稳定性（D-RENDER-1） | 录屏逐帧比较（镜头静止的 140 帧）+ PlayMode | **PASS**：逐帧平均差异 1.33 → 0.05；测试里像素变化 8.60% → 0.04% | `evidence/T01/flicker/` |
 
-冒烟里三次绞盘工况（任务计时）：直拉、按住 E 不松——31.6 s，2 星；滑轮组、按住 E 不松——29.1 s，3 星，其中 9 s 顶在 12 kN 上限；直拉、入区即松开 E——21.3 s，3 星。两次重试后都没有拉力（0.0 kN），车停在起点 0.00 / 0.02 m 内。
+冒烟里三次绞盘工况（任务计时）：直拉、按住 E 不松——31.6 s，2 星；滑轮组、按住 E 不松——29.0 s，3 星，其中 9 s 顶在 12 kN 上限；直拉、入区即松开 E——21.6 s，3 星。两次重试后都没有拉力（0.0 kN），车停在起点 0.00 m 内。
 
 录屏里的操作顺序：加载 → 前进、倒车 → 开关工程模式 → 套用解法 1（直拉）→ 按住 E 绞盘、入区后松开 → 结算面板 → 重试 → 套用解法 2（锚点 + 滑轮）→ 绞盘 → 结算面板 → 重试（钢缆被断开，HUD 说明原因）。**录屏和冒烟一样，布线用的是自测键 F8 / F9**，走的是玩家点击背后的同一套方法，但不是鼠标操作本身（见 D-TEST-1）。
 
@@ -156,7 +167,7 @@ python3 -I tools/kit_vs_project.py . --out evidence/T01/model_comparison.json
 | 当前场景摄像机 | `ChaseCamera`：跟随距离 8.8 m、高度 3.6 m；工程模式 Orbit 默认偏航 38°、俯仰 50°、距离 30 m |
 | 测过的分辨率 | 1920×1080、1280×720（录屏）、907×510（CrazyGames 最小 iframe）；DPR 1 |
 | 引擎版本 | Unity 6000.3.30f1 LTS，URP 17.3.0 |
-| 当前构建大小 | 10,705,120 B（5 个文件）；ZIP 10,617,484 B |
+| 当前构建大小 | 10,703,172 B（5 个文件）；ZIP 10,617,841 B |
 | 画面满意度 | 由用户确认（阶段包原文："当前美术满意度由用户提供，不代表功能通过"） |
 
 ## 4. 缺陷表
@@ -170,6 +181,7 @@ python3 -I tools/kit_vs_project.py . --out evidence/T01/model_comparison.json
 
 | ID | 级别 | 现象 | 复现 | 影响 | 状态 | 处理任务 |
 |---|---|---|---|---|---|---|
+| D-RENDER-1 | （已修） | 路面逐帧闪烁：素材路面板的顶面与地形路基面同在 y = 0，两层面共面争夺深度 | 开着游戏看路面；全场冻结时不闪 | 整条路每帧在两种外观之间翻转 | **Fixed**（2026-12-19）：显示用的地形网格在路面板下压低，碰撞网格不变；回归 `Rendering_TerrainSeenUnderTheRoadTilesSitsBelowTheirTopFace`、`Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel`；见 `evidence/T01/flicker/` | — |
 | D-TEST-1 | **P1（G1）** | 工程模式的真实鼠标操作在浏览器里没有验证证据 | 冒烟和录屏都用 F8 / F9 布线；Unity 测试直接调用方法 | 核心卖点"自己布置锚点和滑轮"的交互路径（悬停高亮、预览、点击、右键旋转、撤销、预算拒绝）没有证据 | Open（本次审计新发现） | T04：给冒烟加真实鼠标事件的布线流程 |
 | D-CAM-1 | **P1（G1）** | 绞盘时树冠挡住卡车；开局不易看到被困车 | 直拉解法绞盘中段 | 核心操作过程看不清 | Open | T02 |
 | D-SHADOW-1 | **P1（G2）** | 卡车、立杆都不投射阴影，阴影 pass 却在运行 | Editor 与 Web 一致 | 画面发平，商业级美术切片过不了 | Open；13 项实验未解决（2026-12-12） | T06：继续查，或改用假阴影 / 烘焙 AO |
@@ -290,7 +302,7 @@ S0 到此为止，停在 **G0**，等用户验收。验收通过后从阶段包 
 ## 12. G0 送审材料
 
 - 仓库：<https://github.com/Rapen-Z/rescue-works>（公开）；分支 `work/t01-audit`；完整 SHA 见 `PROJECT_STATUS.md`。
-- 构建：`release/RescueWorks_web_0.1.0_2026-12-18.zip`（本地文件，不入库）；SHA-256 `b625270c49b4989e416e8de3d8c008189bcdb449bddebb9672c4cf8abe2ecb8c`。运行方法见 §3.2。
-- 录屏：`l01_gameplay_2026-12-18.mp4`（本地文件）；SHA-256 `c4e53807cdcb3be2df9eb763382a65c11cf4d33b37131715718fd60acc226618`；静帧在 `evidence/T01/recording_stills/`。
+- 构建：`release/RescueWorks_web_0.1.0_2026-12-19.zip`（本地文件，不入库）；SHA-256 `021a0692a83d6f6710f74ad9fd8db0a0ca1b6e705eedc1a35dcde960be72a594`。运行方法见 §3.2。2026-12-18 的 ZIP（SHA-256 `b625270c…ecb8c`）是修复前的构建，只作对照。
+- 录屏：`l01_gameplay_2026-12-19.mp4`（本地文件）；SHA-256 `385be418837860529a7414a7073e954a01e06fa45d2ee8da9833485174540a50`；静帧在 `evidence/T01/recording_stills/`。
 - 测试：§3.3。缺陷：§4。未测：§6。验收表：`evidence/T01/acceptance_S0.csv`。
 - 已知未完成项：§2 里所有"部分 / 未实现 / 未测"，§4 的 8 个未决缺陷，§6 的未测项。

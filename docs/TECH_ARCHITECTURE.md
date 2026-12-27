@@ -88,7 +88,7 @@ MissionSystem（判定/星级）◄── BuildSystem（绳/锚点/滑轮）◄�
 | 层 | 位置 | 机制 |
 |---|---|---|
 | 资产/数据校验 | `Tests/Editor/AssetTests.cs`、`RenderSetupTests.cs` | 直接读 Prefab/JSON/RendererData 断言（12 项） |
-| 物理/流程 | `Tests/PlayMode/GameplayTests.cs`、`VehicleTests.cs` | 真实关卡 + `Physics.Simulate` 手动推进，关键结论另有真实玩家循环复核（18 项，17 通过 + 1 Ignore；`evidence/tests/playmode-15.xml`） |
+| 物理/流程 | `Tests/PlayMode/GameplayTests.cs`、`VehicleTests.cs` | 真实关卡 + `Physics.Simulate` 手动推进，关键结论另有真实玩家循环复核（20 项，19 通过 + 1 Ignore；`evidence/tests/playmode-16.xml`） |
 | 浏览器 | `tools/web_smoke.py`（19 项检查） | headless Chrome + CDP 管道：真实 keyDown/keyUp、截图、控制台（含浏览器自身的 WebGL 报错）、传输/帧率 |
 
 测试结果 XML 落 `evidence/tests/`，冒烟输出落 `evidence/web_smoke/<日期>/`。

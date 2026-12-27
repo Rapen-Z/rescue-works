@@ -30,5 +30,9 @@
 | 2026-12-19 | T01 | 竞品与平台规则复核（实际读取 5 款浏览器竞品页面、卡车标签页、11 个官方页面）；硬性数值未变，补记 5 条规定；Mechacraft.io、Ridgebound、Steam 参照作未复核 | PASS（有未复核项，已列明） | `evidence/T01/competitor_recheck_2026-12-19.json`、`docs/CRAZYGAMES_REQUIREMENTS.md` §11、`docs/COMPETITOR_ANALYSIS.md` §5 |
 | 2026-12-19 | T01 | 现状审计：49 项功能对照（代码位置 → 证据 → 缺口 → 任务 ID）、缺陷表（未决 8 个：P0 0、P1 3、P2 4、P3 1）、未测项、可跳过的后续任务、G0 送审材料 | PASS | `CURRENT_STATE_AUDIT.md` |
 | 2026-12-19 | T01 | 填写阶段包验收表 5 项 | PASS（开发方自检；G0 待用户独立验收） | `evidence/T01/acceptance_S0.csv` |
-| 2026-12-19 | T01 | 提交并推送分支 `work/t01-audit`（两个提交：工具与证据 `14025bc`，审计与状态 `436460f`）；远端 SHA 与本地核对一致 | PASS | `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`；其后只有一个记录推送结果的提交 | — |
+| 2026-12-19 | T01 | 提交并推送分支 `work/t01-audit`（两个提交：工具与证据 `14025bc`，审计与状态 `436460f`）；远端 SHA 与本地核对一致 | PASS | `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`；其后只有记录推送结果的提交 |
+| 2026-12-19 | T01（G0 反馈） | 用户试玩 2026-12-18 构建后报告"路面渲染一直在闪"。用已有录屏逐帧量化复现：镜头静止时路面区域逐帧差异 4.4–11.7（其余画面 0.0）；全场冻结时 0.00。根因：素材路面板的顶面与地形路基面同在 y = 0，两层面共面 | PASS（定位） | `evidence/T01/flicker/README.md`、`static/`、`static_after/`、`result_panel_frozen/`；新增 `tools/frame_flicker.py` |
+| 2026-12-19 | T01（G0 反馈） | 两个回归测试先在未修复的代码上跑红（板下间隙 0.000 m；镜头微移 0.4 mm 后 8.60% 像素变化），修复后转绿（0.040 m / 0.013 m；0.04%）。修复：显示用的地形网格在路面板下压低，碰撞网格不变 | PASS | `evidence/tests/red_road_flicker_no_fix.xml`、`playmode-16.xml`；`DECISIONS.md` D-019 |
+| 2026-12-19 | T01（G0 反馈） | 重新构建、全量回归、浏览器冒烟、重新录屏、闪烁指标复测（1.33 → 0.05） | PASS：EditMode 12/12；PlayMode 19 通过 + 1 Ignored；冒烟 19/19 | `editmode-13.xml`、`playmode-16.xml`、`evidence/web_smoke/2026-12-19_l01/`、`evidence/logs/build_web_20261219-005651.json`、`evidence/T01/recording.json` |
+| 2026-12-27 | T01（G0 反馈） | 提交并推送路面闪烁的修复（修复、构建、测试和文档在 2026-12-19 完成，提交在 2026-12-27）：新构建 ZIP 与哈希、文档同步到新构建 | PASS | `release/RescueWorks_web_0.1.0_2026-12-19.zip`（SHA-256 `021a0692…a594`）；推送结果见 `PROJECT_STATUS.md` |
 | — | T02–T23 | 未开始。T02–T05、T17、T18 的部分内容在 P0 已有实现与证据，建议跳过实现但仍须验收（`CURRENT_STATE_AUDIT.md` §9）；等用户验收 G0 | NOT_STARTED | — |

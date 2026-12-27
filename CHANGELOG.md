@@ -54,6 +54,15 @@
 
 **没有改动**：`unity/` 下的任何文件。被测构建仍是 `release/RescueWorks_web_0.1.0_2026-12-18.zip`。
 
+### 2026-12-19 — G0 验收反馈：路面闪烁（D-RENDER-1）
+
+用户试玩 2026-12-18 的构建时发现"路面渲染一直在闪"。
+
+- **原因**：关卡把 16 块素材路面板（`rw_road_segment_8m`，顶面在板子自身的原点高度）铺在 y = 0 的路基上。两层完全共面，每个像素属于深度比较的胜者，而胜负随镜头每帧的微小移动翻转，整条路就在深色沥青和地形灰色之间跳。之前的冒烟和截图复核没有发现，因为截图是单帧。
+- **修复**：只把显示用的地形网格在路面板下压低（`TerrainBuilder.ShelfDip`：中间 4 cm、板边 1 cm、板外 1 m 内回到原高度）；碰撞网格保持真实高度，车轮仍贴在路面的可见表面上。素材模型和道具都没有动。
+- **验证**：PlayMode 新增 `Rendering_TerrainSeenUnderTheRoadTilesSitsBelowTheirTopFace`（几何间隙）和 `Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel`（画面稳定性），修复前失败、修复后通过（红色结果 `evidence/tests/red_road_flicker_no_fix.xml`）。浏览器录屏逐帧对比（新工具 `tools/frame_flicker.py`）：镜头静止时整幅画面的逐帧平均差异 1.33 → 0.05。全量回归 EditMode 12/12、PlayMode 19 + 1 Ignored、冒烟 19/19。
+- **交付**：`release/RescueWorks_web_0.1.0_2026-12-19.zip`（10,703,172 B / 5 文件；SHA-256 见同名 `.sha256`），新录屏 72.9 s（`evidence/T01/recording.json`）。证据与前后对比在 `evidence/T01/flicker/`。
+
 ### 已知问题
 
 分级口径见 `CURRENT_STATE_AUDIT.md` §4。**P0：无。**

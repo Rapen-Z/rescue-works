@@ -5,7 +5,7 @@
 ## web/ — P0 / V0.1（0.1.0）
 
 - Unity 6000.3.30f1 / URP 17.3.0 / IL2CPP（High stripping，OptimizeSize）/ Brotli / WASM2023；5 个文件，约 10.7 MB。
-- 构建报告（含逐文件字节数与全部构建设置）：`evidence/logs/build_web_20261218-*.json` 中最新的一份。
+- 构建报告（含逐文件字节数与全部构建设置）：`evidence/logs/build_web_20261219-*.json` 中最新的一份。
 - 首关 L01「Cliff Edge Rescue」：驾驶、建造（钢缆/锚点/滑轮/删除）、绞盘、结算、重试。操作见根目录 `README.md`。
 - **状态**：仅供本地与平台预览工具验证。**未公开部署、未提交 CrazyGames 或任何商店**；未接入 CrazyGames SDK（计划 P5）。
 
@@ -34,10 +34,11 @@ tools/unity_headless.sh build-web -executeMethod RescueWorks.Editor.BuildCommand
 shasum -a 256 release/RescueWorks_web_0.1.0_$(date +%Y%m%d).zip | tee release/RescueWorks_web_0.1.0_$(date +%Y%m%d).zip.sha256
 ```
 
-ZIP 本身不入库（`.gitignore` 的 `release/*.zip`）；`.sha256` 记录入库。当前交付：`RescueWorks_web_0.1.0_2026-12-18.zip`（哈希见同名 `.sha256` 与 `BASELINE.md`）。
+ZIP 本身不入库（`.gitignore` 的 `release/*.zip`）；`.sha256` 记录入库。当前交付：`RescueWorks_web_0.1.0_2026-12-19.zip`（哈希见同名 `.sha256` 与 `PROJECT_STATUS.md`）。2026-12-18 的 ZIP 是修复路面闪烁（D-RENDER-1）之前的基线构建，只作对照保留。
 
 ### 已知限制（随构建一起交付的说明）
 
 - 实时投射阴影在本机不可见（D-SHADOW-1，`PROJECT_STATUS.md`）。
+- 2026-12-18 构建里路面逐帧闪烁（D-RENDER-1），2026-12-19 的构建已修复（`evidence/T01/flicker/`）。
 - 只在 Chrome 158 / Apple M6 上验证；4 GB Chromebook、Edge/Safari/Firefox、触屏、真实 CDN 均未测。
 - 无音频（P2 计划）。
