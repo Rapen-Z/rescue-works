@@ -22,3 +22,7 @@ release/*.zip
 # OS
 .DS_Store
 Thumbs.db
+
+# Per-run logs written by the PlayMode tests; the copies cited as evidence live under evidence/T*/
+evidence/logs/winch_tension_*.csv
+evidence/logs/reference_solutions_*.txt

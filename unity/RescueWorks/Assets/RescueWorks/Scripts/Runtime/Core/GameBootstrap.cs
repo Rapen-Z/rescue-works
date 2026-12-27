@@ -56,16 +56,36 @@ namespace RescueWorks
         /// <summary>Number of notices shown so far, so the UI shows each of them once.</summary>
         public int NoticeCount { get; private set; }
         public float LoadMs { get; private set; }
+        /// <summary>True from the moment the truck was seen lying on its side or roof until the next retry.</summary>
+        public bool TruckOverturned { get; private set; }
 
         void Awake()
         {
             Instance = this;
             // must be in place before the first camera renders (see ShadowOffVariants)
             ShadowOffVariants.KeepAllLoaded();
-            AutoTest = (Application.absoluteURL ?? string.Empty).IndexOf("autotest=1", StringComparison.Ordinal) >= 0;
+            string url = Application.absoluteURL ?? string.Empty;
+            AutoTest = url.IndexOf("autotest=1", StringComparison.Ordinal) >= 0;
             if (AutoTest)
             {
-                Debug.Log("[AutoTest] enabled: telemetry every second; F8/F9 apply scripted solution 1/2");
+                // the recorder steers the truck by telemetry: it may ask for a faster line with &telemetry=0.25
+                int at = url.IndexOf("telemetry=", StringComparison.Ordinal);
+                float period;
+                if (at >= 0)
+                {
+                    string value = url.Substring(at + 10);
+                    int end = value.IndexOfAny(new[] { '&', '#' });
+                    if (end >= 0)
+                    {
+                        value = value.Substring(0, end);
+                    }
+                    if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out period))
+                    {
+                        _telemetryPeriod = Mathf.Clamp(period, 0.1f, 5f);
+                    }
+                }
+                Debug.Log("[AutoTest] enabled: telemetry every " + _telemetryPeriod.ToString("0.00") + " s; F8/F9 apply scripted solution 1/2; "
+                          + "connection points on screen in Build mode");
             }
             Physics.defaultSolverIterations = Mathf.Max(12, Physics.defaultSolverIterations);
             Physics.defaultSolverVelocityIterations = Mathf.Max(6, Physics.defaultSolverVelocityIterations);
@@ -171,6 +191,7 @@ namespace RescueWorks
             Rig.OrbitDistance = Mathf.Clamp(Vector3.Distance(a, b) * 1.7f, 18f, 44f);
             Rig.CurrentMode = ChaseCamera.Mode.Follow;
             Rig.SnapToTarget();
+            World.Truck.Flipped += OnTruckFlipped;
 
             if (CreateUi)
             {
@@ -313,6 +334,7 @@ namespace RescueWorks
         /// </summary>
         public bool AutoTest { get; private set; }
         private float _telemetryAt;
+        private float _telemetryPeriod = 1f;
 
         private void RunAutoTest()
         {
@@ -328,10 +350,17 @@ namespace RescueWorks
             {
                 return;
             }
-            _telemetryAt = Time.unscaledTime + 1f;
+            _telemetryAt = Time.unscaledTime + _telemetryPeriod;
             Vector3 truck = Truck.Body.position, car = Target.Body.position;
+            Vector3 forward = Truck.Body.rotation * Vector3.forward;
+            float heading = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
+            if (BuildMode)
+            {
+                LogPickTargets();
+            }
             Debug.Log("[AutoTest] t=" + Mission.Elapsed.ToString("0.0", CultureInfo.InvariantCulture) + " state=" + Mission.State + " mode=" + (BuildMode ? "Build" : "Drive")
-                      + " paused=" + Paused + " truck=(" + Num(truck.x) + "," + Num(truck.y) + "," + Num(truck.z) + ") speed="
+                      + " paused=" + Paused + " truck=(" + Num(truck.x) + "," + Num(truck.y) + "," + Num(truck.z) + ") yaw="
+                      + heading.ToString("0.0", CultureInfo.InvariantCulture) + " speed="
                       + (Truck.Body.linearVelocity.magnitude * 3.6f).ToString("0.0", CultureInfo.InvariantCulture) + "km/h car=(" + Num(car.x) + ","
                       + Num(car.y) + "," + Num(car.z) + ") line=" + (Winch != null && Winch.HasRope ? "on" : "none") + " tension="
                       + ((Winch != null ? Winch.Tension : 0f) / 1000f).ToString("0.0", CultureInfo.InvariantCulture) + "kN winch="
@@ -340,7 +369,56 @@ namespace RescueWorks
                       + (Winch != null ? Winch.OverloadReleases : 0) + " tools="
                       + (Build != null ? Build.ToolsUsed : 0) + " stars=" + Mission.Stars + " resets=" + Resets + " resetMs="
                       + LastResetMs.ToString("0.00", CultureInfo.InvariantCulture) + " fps="
-                      + (1f / Mathf.Max(Time.unscaledDeltaTime, 1e-4f)).ToString("0", CultureInfo.InvariantCulture));
+                      + (1f / Mathf.Max(Time.unscaledDeltaTime, 1e-4f)).ToString("0", CultureInfo.InvariantCulture) + " hidden="
+                      + (Rig != null ? Rig.HiddenOccluders : 0));
+        }
+
+        /// <summary>
+        /// Self-test: where the connection points are on screen while in Build mode, in Unity screen
+        /// pixels (origin bottom-left), plus a few spots of road and the truck. A browser harness uses
+        /// them to click with a real mouse.
+        /// </summary>
+        private void LogPickTargets()
+        {
+            if (Build == null || Camera == null || Truck == null)
+            {
+                return;
+            }
+            var sb = new System.Text.StringBuilder("[AutoTest] pick W=").Append(Screen.width).Append(" H=").Append(Screen.height);
+            foreach (CableNode n in Build.Nodes)
+            {
+                if (n == null || n.kind == CableNodeKind.PulleyAttach)
+                {
+                    continue;
+                }
+                AppendScreen(sb, n.nodeId, n.WorldPosition);
+            }
+            AppendScreen(sb, "spot:gap", new Vector3(-1.2f, 0f, 0f));
+            AppendScreen(sb, "spot:road", new Vector3(-1.2f, 0f, -4f));
+            AppendScreen(sb, "spot:road2", new Vector3(-1.2f, 0f, -8f));
+            AppendScreen(sb, "truck", Truck.Body.position);
+            Debug.Log(sb.ToString());
+        }
+
+        private void AppendScreen(System.Text.StringBuilder sb, string name, Vector3 world)
+        {
+            Vector3 sp = Camera.WorldToScreenPoint(world);
+            sb.Append(' ').Append(name).Append('=');
+            if (sp.z > 0f)
+            {
+                sb.Append(Mathf.RoundToInt(sp.x)).Append(',').Append(Mathf.RoundToInt(sp.y));
+            }
+            else
+            {
+                sb.Append("-1,-1");
+            }
+        }
+
+        /// <summary>The truck lay on its side or roof for two seconds: the player has to be told how to get going again.</summary>
+        private void OnTruckFlipped()
+        {
+            TruckOverturned = true;
+            ShowNotice("Truck overturned - press R or the retry button to start again.");
         }
 
         /// <summary>Shows a message once on the HUD (the UI keys off <see cref="NoticeCount"/>).</summary>
@@ -410,6 +488,7 @@ namespace RescueWorks
                 Paused = false;
             }
             Time.timeScale = 1f;
+            TruckOverturned = false;
             Truck.SetPose(Truck.InitialPosition, Truck.InitialRotation);
             Target.SetPose(Target.InitialPosition, Target.InitialRotation);
             // The rope wound in during the attempt is far shorter than the distance between the start

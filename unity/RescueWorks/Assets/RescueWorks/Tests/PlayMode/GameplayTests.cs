@@ -369,6 +369,102 @@ namespace RescueWorks.Tests
             Assert.Greater(_game.Winch.Tension, 1000f, "the new line pulls");
         }
 
+        /// <summary>
+        /// Task T02, rollover recovery: a truck that lies on its side or roof for two seconds is recognised
+        /// and the player is told; the mission is not lost, and a retry puts the truck back on the road,
+        /// where it drives again.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Truck_RolloverIsDetectedAndRetryPutsItBackOnTheRoad()
+        {
+            yield return Boot();
+            Sim(1.0f, null);
+            Assert.IsFalse(_game.TruckOverturned);
+            // laid on its left side: the body's flank 2 cm above the road, a hair past the balance point
+            // (dropped from higher, the truck bounces off its flank and rocks back onto its wheels)
+            Vector3 onRoad = _game.Truck.Body.position + Vector3.up * 0.94f;
+            Quaternion onItsSide = Quaternion.AngleAxis(92f, Vector3.forward) * _game.Truck.Body.rotation;
+            _game.Truck.SetPose(onRoad, onItsSide);
+            Sim(1.0f, null);
+            Assert.IsFalse(_game.TruckOverturned, "one second on its side does not count as a rollover yet");
+            Assert.Less(Vector3.Dot(_game.Truck.Body.rotation * Vector3.up, Vector3.up), 0.35f, "it came to rest on its side");
+            Sim(1.5f, null);
+            Assert.IsTrue(_game.Truck.IsFlipped, "the truck knows that it is lying on its side");
+            Assert.IsTrue(_game.TruckOverturned, "and the game knows it");
+            StringAssert.Contains("overturned", _game.Notice);
+            Assert.AreEqual(MissionState.Running, _game.Mission.State, "a truck on its side is not a lost mission: the player may retry");
+            Debug.Log("[Test] rollover: on its side at " + Pose(_game.Truck) + " up=" + Vector3.Dot(_game.Truck.Body.rotation * Vector3.up, Vector3.up).ToString("0.00")
+                      + ", notice \"" + _game.Notice + "\"");
+
+            var sw = new System.Diagnostics.Stopwatch();
+            sw.Start();
+            _game.Retry();
+            sw.Stop();
+            Sim(1.0f, null);
+            Debug.Log("[Test] rollover: retry took " + ((float)sw.Elapsed.TotalMilliseconds).ToString("0.00") + " ms; truck " + Pose(_game.Truck) + " (spawn " + _game.Truck.InitialPosition.ToString("0.00") + ")");
+            Assert.IsFalse(_game.TruckOverturned);
+            Assert.IsFalse(_game.Truck.IsFlipped);
+            Assert.Less(Vector3.Distance(_game.Truck.InitialPosition, _game.Truck.Body.position), 0.3f, "back on its wheels on the spawn");
+            Assert.Greater(Vector3.Dot(_game.Truck.Body.rotation * Vector3.up, Vector3.up), 0.99f, "upright");
+            Vector3 start = _game.Truck.Body.position;
+            _game.Truck.Command = new DriveCommand { throttle = 1f, steer = 0f, brake = 0f };
+            Sim(2.0f, null);
+            _game.Truck.Command = DriveCommand.None;
+            Assert.Greater(Vector3.Distance(start, _game.Truck.Body.position), 2f, "and it drives away");
+        }
+
+        /// <summary>
+        /// Defect D-CAM-1: while winching, a tree crown covered the truck. A tree that stands between the
+        /// camera and what it looks at is not drawn; it stays hidden a moment after the camera has moved
+        /// on (no flicker at the edge of the view) and is drawn again afterwards.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Camera_HidesATreeThatStandsBetweenItAndTheTruck()
+        {
+            yield return Boot();
+            CameraOccluder[] trees = UnityEngine.Object.FindObjectsByType<CameraOccluder>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Assert.Greater(trees.Length, 0, "the level's pines can be looked through");
+            CameraOccluder tree = trees[0];
+            yield return null;     // the occluder measures its crown in Start
+            Renderer[] parts = tree.GetComponentsInChildren<Renderer>();
+            Camera cam = _game.Camera;
+            _game.Rig.enabled = false;
+            Vector3 pivot = _game.Truck.transform.position + Vector3.up * 1.5f;     // the follow camera's look point at boot
+            // stand beyond the tree, on the line from the truck through its crown
+            Vector3 crown = tree.Crown.center;
+            cam.transform.position = crown + (crown - pivot).normalized * 4f + Vector3.up * 0.5f;
+            cam.transform.LookAt(pivot);
+            _game.Rig.RefreshOccluders();
+            Debug.Log("[Test] camera occlusion: " + trees.Length + " pines; crown of " + tree.name + " at " + crown.ToString("0.00") + " radius " + tree.Crown.extents.x.ToString("0.00")
+                      + "; camera at " + cam.transform.position.ToString("0.00") + " looking at the truck " + pivot.ToString("0.00") + ": " + _game.Rig.HiddenOccluders + " in the way");
+            Assert.GreaterOrEqual(_game.Rig.HiddenOccluders, 1, "the camera notices the crown in its way");
+            Assert.IsTrue(tree.Hidden, "the tree is hidden");
+            foreach (Renderer r in parts)
+            {
+                Assert.IsTrue(r.forceRenderingOff, r.name + " is not drawn while it covers the truck");
+            }
+
+            // from the road side nothing is in the way; the tree stays hidden a moment, then comes back
+            cam.transform.position = pivot + new Vector3(5f, 3f, -7f);
+            cam.transform.LookAt(pivot);
+            _game.Rig.RefreshOccluders();
+            Assert.AreEqual(0, _game.Rig.HiddenOccluders, "nothing between the camera and the truck from the road side");
+            Assert.IsTrue(tree.Hidden, "still hidden right after the camera moved on");
+            yield return new WaitForSecondsRealtime(0.7f);
+            yield return null;
+            Assert.IsFalse(tree.Hidden, "drawn again once it has stopped being in the way");
+            foreach (Renderer r in parts)
+            {
+                Assert.IsFalse(r.forceRenderingOff, r.name + " is drawn again");
+            }
+            // and the trunk is still solid for everything except the camera's query
+            foreach (Renderer r in parts)
+            {
+                r.enabled = true;
+            }
+            _game.Rig.enabled = true;
+        }
+
         [UnityTest]
         public IEnumerator Pulley_RedirectsThePull()
         {

@@ -29,7 +29,7 @@ python3 -I tools/serve_web.py release/web --port 8765
 
 A full build takes 2–4 minutes (IL2CPP); later builds about a minute. The build report lands in `evidence/logs/build_web_<timestamp>.json`. To play the delivered ZIP instead: unpack it into an empty folder and serve that folder the same way (the files are Brotli-compressed; opening `index.html` directly or using `python -m http.server` does not work).
 
-Controls: **W/S** drive and reverse, **A/D** steer, **Space** brake, **B** or **Tab** build mode, **1–4** tool, left click place, right-drag orbit, **E** winch in, **Q** pay out, **R** retry (vehicles back to their start; placed anchors and pulleys stay; the line stays when it still reaches), **Z** / **Ctrl+Y** undo, **Esc** cancel, **P** pause. Touch controls appear on touch devices.
+Controls: **W/S** drive and reverse, **A/D** steer, **Space** brake, **B** build mode, **1–4** tool, left click place, right-drag orbit, **E** winch in, **Q** pay out, **R** retry (vehicles back to their start; placed anchors and pulleys stay; the line stays when it still reaches), **Z** / **Ctrl+Y** undo, **Esc** cancel, **P** pause. Touch controls appear on touch devices.
 
 The build has a self-test mode for automated checks: add `?autotest=1` to the URL and the game prints a telemetry line every second; **F8** / **F9** apply the two scripted rescue solutions.
 

@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Failed(Child)" total="11" passed="9" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 04:19:30Z" end-time="2026-12-27 04:19:54Z" duration="23.3134669">
+  <test-suite type="TestSuite" id="1041" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="31" result="Failed" site="Child" start-time="2026-12-27 04:19:30Z" end-time="2026-12-27 04:19:54Z" duration="23.313467" total="11" passed="9" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1036" name="RescueWorks.Tests.PlayMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.PlayMode.dll" runstate="Runnable" testcasecount="31" result="Failed" site="Child" start-time="2026-12-27 04:19:30Z" end-time="2026-12-27 04:19:54Z" duration="23.311082" total="11" passed="9" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="45165" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1037" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="31" result="Failed" site="Child" start-time="2026-12-27 04:19:30Z" end-time="2026-12-27 04:19:54Z" duration="23.310868" total="11" passed="9" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1038" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="31" result="Failed" site="Child" start-time="2026-12-27 04:19:30Z" end-time="2026-12-27 04:19:54Z" duration="23.310646" total="11" passed="9" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="DrivingTests" fullname="RescueWorks.Tests.DrivingTests" classname="RescueWorks.Tests.DrivingTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-27 04:19:30Z" end-time="2026-12-27 04:19:48Z" duration="17.364495" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1004" name="Vehicle_DrivesTheSameAt60And144And165FramesPerSecond" fullname="RescueWorks.Tests.DrivingTests.Vehicle_DrivesTheSameAt60And144And165FramesPerSecond" methodname="Vehicle_DrivesTheSameAt60And144And165FramesPerSecond" classname="RescueWorks.Tests.DrivingTests" runstate="Runnable" seed="1718654589" result="Passed" start-time="2026-12-27 04:19:30Z" end-time="2026-12-27 04:19:31Z" duration="0.136804" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] scripted 10 s drive at three frame rates (500 physics steps each), 60 Hz run: end (9.59, 0.00, 31.26), top speed 9.38 m/s, lowest up=0.998
+    144 Hz against 60 Hz: speed differs by at most 0.425 m/s, heading by 2.19 degrees, position by 0.608 m
+    165 Hz against 60 Hz: speed differs by at most 0.271 m/s, heading by 1.65 degrees, position by 0.449 m
+
+]]></output>
+            </test-case>
+            <test-case id="1002" name="Vehicle_HoldsOnASlopeAndStartsOnIt" fullname="RescueWorks.Tests.DrivingTests.Vehicle_HoldsOnASlopeAndStartsOnIt" methodname="Vehicle_HoldsOnASlopeAndStartsOnIt" classname="RescueWorks.Tests.DrivingTests" runstate="Runnable" seed="646944595" result="Passed" start-time="2026-12-27 04:19:31Z" end-time="2026-12-27 04:19:31Z" duration="0.053024" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] slope 15 deg: parked 5 s -> moved 0.001 m, pitch 15.6, wheels: 7.0kN/0rpm  7.0kN/0rpm  4.1kN/0rpm  4.1kN/0rpm  
+[Test] slope: reverse uphill from standstill: 5.05 m in 4 s (1.31 m of height), speed 2.23 m/s
+    t=0 dz=0.00 dy=0.00 v=0.00 7.0kN/0rpm  7.0kN/0rpm  4.1kN/0rpm  4.1kN/0rpm  
+    t=1 dz=-0.32 dy=0.09 v=0.67 7.5kN/15rpm  7.6kN/-28rpm  3.5kN/-40rpm  3.5kN/-11rpm  
+    t=2 dz=-1.29 dy=0.35 v=1.32 7.5kN/-35rpm  7.5kN/1rpm  3.6kN/-57rpm  3.6kN/-61rpm  
+    t=3 dz=-2.87 dy=0.77 v=1.91 7.3kN/-15rpm  7.3kN/-17rpm  3.8kN/-28rpm  3.7kN/-47rpm  
+
+[Test] slope: stopped, controls released: rolled 0.001 m in 3 s, speed 0.000 m/s
+[Test] slope: forward uphill from standstill: 6.46 m in 4 s (1.15 m of height), speed 1.24 m/s; climbable grade forward 39 %, reverse 33 % (tan 15 deg = 27 %)
+]]></output>
+            </test-case>
+            <test-case id="1005" name="Vehicle_Realtime_At60And144And165FramesPerSecond" fullname="RescueWorks.Tests.DrivingTests.Vehicle_Realtime_At60And144And165FramesPerSecond" methodname="Vehicle_Realtime_At60And144And165FramesPerSecond" classname="RescueWorks.Tests.DrivingTests" runstate="Runnable" seed="911441459" result="Passed" start-time="2026-12-27 04:19:31Z" end-time="2026-12-27 04:19:48Z" duration="17.146118" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] real player loop at three frame rates:
+    asked 60 fps: measured 60.0 fps (worst frame 17 ms), 20.63 m in 4 s, top speed 9.34 m/s, lowest up=1.000
+    asked 144 fps: measured 144.0 fps (worst frame 7 ms), 20.50 m in 4 s, top speed 9.34 m/s, lowest up=1.000
+    asked 165 fps: measured 165.0 fps (worst frame 6 ms), 20.52 m in 4 s, top speed 9.31 m/s, lowest up=1.000
+
+]]></output>
+            </test-case>
+            <test-case id="1003" name="Vehicle_SharpTurnsStayOnTheirWheels" fullname="RescueWorks.Tests.DrivingTests.Vehicle_SharpTurnsStayOnTheirWheels" methodname="Vehicle_SharpTurnsStayOnTheirWheels" classname="RescueWorks.Tests.DrivingTests" runstate="Runnable" seed="383318051" result="Failed" start-time="2026-12-27 04:19:48Z" end-time="2026-12-27 04:19:48Z" duration="0.024960" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  full lock at parking speed keeps turning the truck
+  Expected: greater than 140.0f
+  But was:  -41.7739258f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.DrivingTests+<Vehicle_SharpTurnsStayOnTheirWheels>d__10.MoveNext () [0x002d0] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/DrivingTests.cs:204
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Test] tight turn at parking speed: -42 degrees over 4.77 m (radius 6.5 m), steer angle 27.3 degrees, speed 4.74 m/s, lowest up=1.000
+    t=0 speed=0.00 heading=0 steer=0.0 up=1.000
+    t=1 speed=1.07 heading=6 steer=32.6 up=1.000
+    t=2 speed=1.94 heading=23 steer=31.3 up=1.000
+    t=3 speed=2.67 heading=47 steer=30.4 up=1.000
+    t=4 speed=3.20 heading=78 steer=29.6 up=1.000
+    t=5 speed=3.61 heading=113 steer=29.0 up=1.000
+    t=6 speed=3.93 heading=150 steer=28.5 up=1.000
+    t=7 speed=4.18 heading=-170 steer=28.2 up=1.000
+    t=8 speed=4.37 heading=-129 steer=27.8 up=1.000
+    t=9 speed=4.56 heading=-86 steer=27.6 up=1.000
+
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1006" name="GameplayTests" fullname="RescueWorks.Tests.GameplayTests" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" testcasecount="17" result="Failed" site="Child" start-time="2026-12-27 04:19:48Z" end-time="2026-12-27 04:19:49Z" duration="0.871404" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1011" name="Camera_HidesATreeThatStandsBetweenItAndTheTruck" fullname="RescueWorks.Tests.GameplayTests.Camera_HidesATreeThatStandsBetweenItAndTheTruck" methodname="Camera_HidesATreeThatStandsBetweenItAndTheTruck" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="738184636" result="Passed" start-time="2026-12-27 04:19:48Z" end-time="2026-12-27 04:19:49Z" duration="0.789512" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=18.08
+[Game] Level L01_cliff_rescue ready in 81 ms  tris(terrain)=18880
+[Test] camera occlusion: 125 pines; crown of rw_pine_02_25 at (117.80, 31.09, 88.76) radius 4.24; camera at (120.73, 32.33, 91.38) looking at the truck (0.90, 1.56, -16.00): 1 in the way
+]]></output>
+            </test-case>
+            <test-case id="1010" name="Truck_RolloverIsDetectedAndRetryPutsItBackOnTheRoad" fullname="RescueWorks.Tests.GameplayTests.Truck_RolloverIsDetectedAndRetryPutsItBackOnTheRoad" methodname="Truck_RolloverIsDetectedAndRetryPutsItBackOnTheRoad" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="1257860920" result="Failed" start-time="2026-12-27 04:19:49Z" end-time="2026-12-27 04:19:49Z" duration="0.079943" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the truck knows that it is lying on its side
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.GameplayTests+<Truck_RolloverIsDetectedAndRetryPutsItBackOnTheRoad>d__16.MoveNext () [0x00201] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:401
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=18.85
+[Game] Level L01_cliff_rescue ready in 66 ms  tris(terrain)=18880
+[Test] rollover: set down on its side, first second
+    t=0.2 truck (-0.17, 0.01, -15.98) yaw=2 pitch=0 up=1.00 flipped=0
+    t=0.4 truck (-0.02, 0.05, -15.98) yaw=2 pitch=0 up=0.98 flipped=0
+    t=0.6 truck (-0.01, 0.08, -15.98) yaw=2 pitch=0 up=0.99 flipped=0
+    t=0.8 truck (0.00, 0.01, -15.98) yaw=2 pitch=0 up=1.00 flipped=0
+    t=1.0 truck (-0.03, -0.01, -15.98) yaw=2 pitch=0 up=1.00 flipped=0
+
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1024" name="VehicleTests" fullname="RescueWorks.Tests.VehicleTests" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 04:19:49Z" end-time="2026-12-27 04:19:54Z" duration="5.073827" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1028" name="Suspension_RestHeightFollowsTheTargetNotTheSpring" fullname="RescueWorks.Tests.VehicleTests.Suspension_RestHeightFollowsTheTargetNotTheSpring" methodname="Suspension_RestHeightFollowsTheTargetNotTheSpring" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="2100024107" result="Passed" start-time="2026-12-27 04:19:49Z" end-time="2026-12-27 04:19:49Z" duration="0.017177" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] ride height: truck y=-0.0008 pitch=0.0 car y=-0.0008 | with 4x springs: truck y=-0.0008 car y=-0.0008
+[Test] FL modelY=0.490 originY=0.629 ext=0.1392  FR modelY=0.490 originY=0.629 ext=0.1392  RL modelY=0.490 originY=0.629 ext=0.1392  RR modelY=0.490 originY=0.629 ext=0.1392  
+]]></output>
+            </test-case>
+            <test-case id="1029" name="Vehicle_Realtime_TruckDrivesAndTheCarRollsDownhill" fullname="RescueWorks.Tests.VehicleTests.Vehicle_Realtime_TruckDrivesAndTheCarRollsDownhill" methodname="Vehicle_Realtime_TruckDrivesAndTheCarRollsDownhill" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="738722073" result="Passed" start-time="2026-12-27 04:19:49Z" end-time="2026-12-27 04:19:54Z" duration="5.002069" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] realtime: truck dz=12.65 v=7.42 | car on a 25 degree slope moved 14.96 m in 3 s
+[Test] wheels: 6.73kN/269rpm/750Nm/0Nm 6.81kN/226rpm/750Nm/0Nm 7.42kN/-21rpm/750Nm/0Nm 7.48kN/-19rpm/750Nm/0Nm 
+]]></output>
+            </test-case>
+            <test-case id="1027" name="Vehicle_ReleasedCarParksOnGentleSlopeAndRollsOnSteepOne" fullname="RescueWorks.Tests.VehicleTests.Vehicle_ReleasedCarParksOnGentleSlopeAndRollsOnSteepOne" methodname="Vehicle_ReleasedCarParksOnGentleSlopeAndRollsOnSteepOne" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="1681280717" result="Passed" start-time="2026-12-27 04:19:54Z" end-time="2026-12-27 04:19:54Z" duration="0.015527" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] released cars: 12 degree slope moved 0.001 m, 20 degree slope moved 13.18 m in 3 s
+
+]]></output>
+            </test-case>
+            <test-case id="1026" name="Vehicle_TowedCarRollsWhereverTheCablePullsIt" fullname="RescueWorks.Tests.VehicleTests.Vehicle_TowedCarRollsWhereverTheCablePullsIt" methodname="Vehicle_TowedCarRollsWhereverTheCablePullsIt" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="1681813258" result="Passed" start-time="2026-12-27 04:19:54Z" end-time="2026-12-27 04:19:54Z" duration="0.020880" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] towed car: moved 6.80 m in 5 s, truck moved 0.000 m, peak tension 14.2 kN
+    final car pose (0.00, 0.00, 8.20) yaw 180
+]]></output>
+            </test-case>
+            <test-case id="1025" name="Vehicle_TruckDrivesBrakesAndReverses" fullname="RescueWorks.Tests.VehicleTests.Vehicle_TruckDrivesBrakesAndReverses" methodname="Vehicle_TruckDrivesBrakesAndReverses" classname="RescueWorks.Tests.VehicleTests" runstate="Runnable" seed="1163624067" result="Passed" start-time="2026-12-27 04:19:54Z" end-time="2026-12-27 04:19:54Z" duration="0.016360" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] drive: forward 6.21 m in 2 s (v 5.39), full brake from there: stopped (v 0.00) within 1.19 m, then reverse -5.49 m in 2 s
+-- forward
+    t=0.26 v=1.00 dz=0.17 4.30kN/42rpm/1350Nm/0Nm 4.29kN/49rpm/1350Nm/0Nm 7.18kN/17rpm/1350Nm/0Nm 7.18kN/80rpm/1350Nm/0Nm 
+    t=0.50 v=1.90 dz=0.53 4.94kN/46rpm/1273Nm/0Nm 4.95kN/47rpm/1273Nm/0Nm 6.54kN/27rpm/1273Nm/0Nm 6.54kN/55rpm/1273Nm/0Nm 
+    t=0.76 v=2.74 dz=1.14 5.21kN/40rpm/1070Nm/0Nm 5.20kN/45rpm/1070Nm/0Nm 6.28kN/52rpm/1070Nm/0Nm 6.27kN/49rpm/1070Nm/0Nm 
+    t=1.02 v=3.41 dz=1.94 5.25kN/79rpm/906Nm/0Nm 5.25kN/74rpm/906Nm/0Nm 6.22kN/52rpm/906Nm/0Nm 6.22kN/98rpm/906Nm/0Nm 
+    t=1.26 v=3.96 dz=2.83 5.50kN/67rpm/773Nm/0Nm 5.50kN/64rpm/773Nm/0Nm 5.98kN/104rpm/773Nm/0Nm 5.98kN/69rpm/773Nm/0Nm 
+    t=1.52 v=4.46 dz=3.93 5.41kN/107rpm/750Nm/0Nm 5.41kN/108rpm/750Nm/0Nm 6.07kN/77rpm/750Nm/0Nm 6.07kN/109rpm/750Nm/0Nm 
+    t=1.76 v=4.95 dz=5.07 5.40kN/109rpm/750Nm/0Nm 5.40kN/111rpm/750Nm/0Nm 6.07kN/91rpm/750Nm/0Nm 6.07kN/112rpm/750Nm/0Nm 
+-- brake
+    t=2.00 v=5.57 dz=6.32 6.89kN/0rpm/0Nm/5200Nm 6.90kN/0rpm/0Nm/5200Nm 7.25kN/0rpm/0Nm/5200Nm 7.25kN/0rpm/0Nm/5200Nm 
+    t=2.02 v=5.32 dz=6.43 6.06kN/0rpm/0Nm/5200Nm 6.01kN/0rpm/0Nm/5200Nm 8.14kN/0rpm/0Nm/5200Nm 8.10kN/0rpm/0Nm/5200Nm 
+    t=2.04 v=5.07 dz=6.52 7.85kN/0rpm/0Nm/5200Nm 7.99kN/0rpm/0Nm/5200Nm 6.23kN/0rpm/0Nm/5200Nm 6.35kN/0rpm/0Nm/5200Nm 
+    t=2.06 v=4.81 dz=6.61 9.52kN/0rpm/0Nm/5200Nm 9.57kN/0rpm/0Nm/5200Nm 4.67kN/0rpm/0Nm/5200Nm 4.71kN/0rpm/0Nm/5200Nm 
+    t=2.08 v=4.55 dz=6.70 9.81kN/0rpm/0Nm/5200Nm 9.81kN/0rpm/0Nm/5200Nm 1.86kN/0rpm/0Nm/5200Nm 1.86kN/0rpm/0Nm/5200Nm 
+    t=2.10 v=4.30 dz=6.78 10.70kN/0rpm/0Nm/5200Nm 10.71kN/0rpm/0Nm/5200Nm 0.94kN/0rpm/0Nm/5200Nm 0.95kN/0rpm/0Nm/5200Nm 
+    t=2.12 v=4.05 dz=6.85 11.44kN/0rpm/0Nm/5200Nm 11.46kN/0rpm/0Nm/5200Nm 0.16kN/0rpm/0Nm/5200Nm 0.18kN/0rpm/0Nm/5200Nm 
+    t=2.14 v=3.79 dz=6.92 12.04kN/0rpm/0Nm/5200Nm 12.06kN/0rpm/0Nm/5200Nm -0.47kN/0rpm/0Nm/5200Nm -0.45kN/0rpm/0Nm/5200Nm 
+    t=2.26 v=2.19 dz=7.24 13.77kN/0rpm/0Nm/5200Nm 13.80kN/0rpm/0Nm/5200Nm -2.30kN/0rpm/0Nm/5200Nm -2.27kN/0rpm/0Nm/5200Nm 
+    t=2.52 v=0.17 dz=7.38 8.80kN/0rpm/0Nm/5200Nm 8.80kN/0rpm/0Nm/5200Nm 2.78kN/0rpm/0Nm/5200Nm 2.78kN/0rpm/0Nm/5200Nm 
+    t=2.76 v=0.10 dz=7.40 5.04kN/0rpm/0Nm/5200Nm 5.04kN/0rpm/0Nm/5200Nm 6.33kN/0rpm/0Nm/5200Nm 6.33kN/0rpm/0Nm/5200Nm 
+    t=3.02 v=0.02 dz=7.40 6.19kN/0rpm/0Nm/5200Nm 6.19kN/0rpm/0Nm/5200Nm 5.31kN/0rpm/0Nm/5200Nm 5.31kN/0rpm/0Nm/5200Nm 
+    t=3.26 v=0.01 dz=7.40 6.48kN/0rpm/0Nm/5200Nm 6.48kN/0rpm/0Nm/5200Nm 5.00kN/0rpm/0Nm/5200Nm 5.00kN/0rpm/0Nm/5200Nm 
+    t=3.52 v=0.00 dz=7.40 6.33kN/0rpm/0Nm/5200Nm 6.33kN/0rpm/0Nm/5200Nm 5.15kN/0rpm/0Nm/5200Nm 5.15kN/0rpm/0Nm/5200Nm 
+    t=3.76 v=0.00 dz=7.40 6.32kN/0rpm/0Nm/5200Nm 6.32kN/0rpm/0Nm/5200Nm 5.16kN/0rpm/0Nm/5200Nm 5.16kN/0rpm/0Nm/5200Nm 
+-- reverse
+    t=4.00 v=0.08 dz=7.39 6.57kN/17rpm/-1148Nm/0Nm 6.57kN/17rpm/-1148Nm/0Nm 4.91kN/16rpm/-1148Nm/0Nm 4.91kN/16rpm/-1148Nm/0Nm 
+    t=4.02 v=0.10 dz=7.39 6.60kN/-29rpm/-1148Nm/0Nm 6.60kN/-29rpm/-1148Nm/0Nm 4.88kN/-11rpm/-1148Nm/0Nm 4.88kN/-11rpm/-1148Nm/0Nm 
+    t=4.04 v=0.18 dz=7.39 6.90kN/-18rpm/-1148Nm/0Nm 6.90kN/-18rpm/-1148Nm/0Nm 4.57kN/-6rpm/-1148Nm/0Nm 4.57kN/-6rpm/-1148Nm/0Nm 
+    t=4.06 v=0.26 dz=7.38 7.20kN/17rpm/-1148Nm/0Nm 7.20kN/17rpm/-1148Nm/0Nm 4.28kN/-13rpm/-1148Nm/0Nm 4.28kN/-13rpm/-1148Nm/0Nm 
+    t=4.08 v=0.31 dz=7.37 7.31kN/-6rpm/-1148Nm/0Nm 7.31kN/-7rpm/-1148Nm/0Nm 4.16kN/-18rpm/-1148Nm/0Nm 4.16kN/-18rpm/-1148Nm/0Nm 
+    t=4.10 v=0.37 dz=7.36 7.59kN/12rpm/-1148Nm/0Nm 7.58kN/-61rpm/-1148Nm/0Nm 3.89kN/-4rpm/-1148Nm/0Nm 3.88kN/-2rpm/-1148Nm/0Nm 
+    t=4.12 v=0.43 dz=7.35 7.73kN/-9rpm/-1148Nm/0Nm 7.72kN/-51rpm/-1148Nm/0Nm 3.75kN/2rpm/-1148Nm/0Nm 3.74kN/-22rpm/-1148Nm/0Nm 
+    t=4.14 v=0.48 dz=7.34 7.76kN/-51rpm/-1148Nm/0Nm 7.76kN/-33rpm/-1148Nm/0Nm 3.71kN/-36rpm/-1148Nm/0Nm 3.71kN/-10rpm/-1148Nm/0Nm 
+    t=4.16 v=0.58 dz=7.33 7.83kN/33rpm/-1148Nm/0Nm 7.83kN/3rpm/-1148Nm/0Nm 3.64kN/-13rpm/-1148Nm/0Nm 3.64kN/-10rpm/-1148Nm/0Nm 
+    t=4.18 v=0.62 dz=7.32 7.85kN/-1rpm/-1148Nm/0Nm 7.86kN/-18rpm/-1148Nm/0Nm 3.61kN/-5rpm/-1148Nm/0Nm 3.63kN/-49rpm/-1148Nm/0Nm 
+    t=4.20 v=0.67 dz=7.30 7.88kN/-31rpm/-1148Nm/0Nm 7.89kN/-14rpm/-1148Nm/0Nm 3.58kN/-51rpm/-1148Nm/0Nm 3.59kN/-16rpm/-1148Nm/0Nm 
+    t=4.22 v=0.73 dz=7.29 7.91kN/-37rpm/-1148Nm/0Nm 7.91kN/-53rpm/-1148Nm/0Nm 3.57kN/-27rpm/-1148Nm/0Nm 3.56kN/-18rpm/-1148Nm/0Nm 
+    t=4.24 v=0.82 dz=7.27 7.84kN/15rpm/-1148Nm/0Nm 7.83kN/-40rpm/-1148Nm/0Nm 3.65kN/-14rpm/-1148Nm/0Nm 3.64kN/-13rpm/-1148Nm/0Nm 
+    t=4.26 v=0.89 dz=7.25 7.99kN/23rpm/-1148Nm/0Nm 8.00kN/22rpm/-1148Nm/0Nm 3.48kN/-51rpm/-1148Nm/0Nm 3.48kN/-44rpm/-1148Nm/0Nm 
+    t=4.28 v=0.96 dz=7.23 7.95kN/11rpm/-1148Nm/0Nm 7.96kN/22rpm/-1148Nm/0Nm 3.52kN/-21rpm/-1148Nm/0Nm 3.53kN/-45rpm/-1148Nm/0Nm 
+    t=4.30 v=1.00 dz=7.21 7.95kN/17rpm/-1148Nm/0Nm 7.94kN/-56rpm/-1148Nm/0Nm 3.54kN/-18rpm/-1148Nm/0Nm 3.53kN/-42rpm/-1148Nm/0Nm 
+    t=4.32 v=1.06 dz=7.19 7.81kN/-64rpm/-1148Nm/0Nm 7.81kN/-13rpm/-1148Nm/0Nm 3.67kN/-19rpm/-1148Nm/0Nm 3.67kN/-31rpm/-1148Nm/0Nm 
+    t=4.52 v=1.69 dz=6.91 7.71kN/-9rpm/-1122Nm/0Nm 7.72kN/-3rpm/-1122Nm/0Nm 3.76kN/-66rpm/-1122Nm/0Nm 3.77kN/-64rpm/-1122Nm/0Nm 
+    t=4.76 v=2.37 dz=6.42 7.33kN/-44rpm/-977Nm/0Nm 7.33kN/-58rpm/-977Nm/0Nm 4.15kN/-66rpm/-977Nm/0Nm 4.15kN/-51rpm/-977Nm/0Nm 
+    t=5.02 v=3.01 dz=5.71 7.29kN/-78rpm/-847Nm/0Nm 7.29kN/-40rpm/-847Nm/0Nm 4.19kN/-76rpm/-847Nm/0Nm 4.19kN/-69rpm/-847Nm/0Nm 
+    t=5.26 v=3.51 dz=4.92 7.16kN/-62rpm/-740Nm/0Nm 7.16kN/-92rpm/-740Nm/0Nm 4.32kN/-84rpm/-740Nm/0Nm 4.32kN/-86rpm/-740Nm/0Nm 
+    t=5.52 v=4.00 dz=3.93 7.07kN/-116rpm/-646Nm/0Nm 7.07kN/-74rpm/-646Nm/0Nm 4.41kN/-75rpm/-646Nm/0Nm 4.41kN/-74rpm/-646Nm/0Nm 
+    t=5.76 v=4.41 dz=2.92 7.04kN/-70rpm/-638Nm/0Nm 7.04kN/-119rpm/-638Nm/0Nm 4.43kN/-90rpm/-638Nm/0Nm 4.44kN/-91rpm/-638Nm/0Nm 
+
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

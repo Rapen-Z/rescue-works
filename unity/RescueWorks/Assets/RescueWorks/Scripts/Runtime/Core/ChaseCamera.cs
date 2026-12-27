@@ -24,6 +24,8 @@ namespace RescueWorks
         public float OrbitDistance = 30f;
         public float FollowDistance = 8.8f;
         public float FollowHeight = 3.6f;
+        /// <summary>Seconds the camera takes to settle behind what it follows (design seed camera_smooth_seconds).</summary>
+        public float SmoothSeconds = 0.18f;
         public LayerMask CollisionMask = ~0;
         /// <summary>Set by the UI; orbit drag is ignored while the pointer is on a control.</summary>
         public Func<bool> PointerOverUi;
@@ -33,7 +35,11 @@ namespace RescueWorks
         private Vector3 _posVel;
         private Vector3 _lookVel;
         private Vector3 _look = Vector3.zero;
+        private Vector3 _pivot = Vector3.zero;
         private bool _init;
+        private static readonly RaycastHit[] OccluderHits = new RaycastHit[16];
+        /// <summary>How many props the camera is looking through this frame, and therefore keeps hidden.</summary>
+        public int HiddenOccluders { get; private set; }
 
         public void SnapToTarget()
         {
@@ -55,6 +61,39 @@ namespace RescueWorks
             else
             {
                 OrbitTick(dt, snap);
+            }
+            RefreshOccluders();
+        }
+
+        /// <summary>
+        /// Trees that stand between the camera and what it looks at are not drawn (defect D-CAM-1: a
+        /// crown covered the truck while winching). Only the crown triggers of <see cref="CameraOccluder"/>
+        /// are asked for; everything with a real collider still pushes the camera in front of it.
+        /// </summary>
+        public void RefreshOccluders()
+        {
+            HiddenOccluders = 0;
+            Vector3 delta = transform.position - _pivot;
+            float len = delta.magnitude;
+            if (len < 0.2f)
+            {
+                return;
+            }
+            int n = Physics.RaycastNonAlloc(_pivot, delta / len, OccluderHits, len, ~0, QueryTriggerInteraction.Collide);
+            for (int i = 0; i < n; i++)
+            {
+                Collider c = OccluderHits[i].collider;
+                if (!c.isTrigger)
+                {
+                    continue;
+                }
+                CameraOccluder occluder = c.GetComponent<CameraOccluder>();
+                if (occluder == null)
+                {
+                    continue;
+                }
+                occluder.Seen();
+                HiddenOccluders++;
             }
         }
 
@@ -87,6 +126,7 @@ namespace RescueWorks
                 dist = Mathf.Clamp(6f + sep * 0.5f, FollowDistance, 24f);
                 height = dist * 0.52f;
             }
+            _pivot = pivot;
             Vector3 desired = pivot - fwd * dist + Vector3.up * height;
             Vector3 dir = desired - pivot;
             float len = dir.magnitude;
@@ -105,14 +145,15 @@ namespace RescueWorks
             }
             else
             {
-                transform.position = Vector3.SmoothDamp(transform.position, desired, ref _posVel, 0.22f, 80f, dt);
-                _look = Vector3.SmoothDamp(_look, look, ref _lookVel, 0.14f, 80f, dt);
+                transform.position = Vector3.SmoothDamp(transform.position, desired, ref _posVel, SmoothSeconds, 80f, dt);
+                _look = Vector3.SmoothDamp(_look, look, ref _lookVel, SmoothSeconds, 80f, dt);
             }
             transform.LookAt(_look);
         }
 
         private void OrbitTick(float dt, bool snap)
         {
+            _pivot = OrbitTarget;
             bool overUi = PointerOverUi != null && PointerOverUi();
             if (!overUi && Input.GetMouseButton(1))
             {

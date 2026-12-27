@@ -608,6 +608,10 @@ namespace RescueWorks
             {
                 return "";
             }
+            if (g.TruckOverturned)
+            {
+                return "Truck overturned - press R or the retry button to start again.";
+            }
             if (g.BuildMode)
             {
                 if (g.Build.HasPendingPath)

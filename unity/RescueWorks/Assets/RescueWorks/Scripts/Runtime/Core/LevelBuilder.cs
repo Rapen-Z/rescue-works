@@ -206,6 +206,11 @@ namespace RescueWorks
                             UnityEngine.Object.Destroy(col);
                         }
                     }
+                    // a tree's crown has no collider of its own: give the camera something to notice (D-CAM-1)
+                    if (!p.dynamicObject && p.prefab.StartsWith("rw_pine", StringComparison.Ordinal))
+                    {
+                        go.AddComponent<CameraOccluder>();
+                    }
                     if (p.dynamicObject)
                     {
                         Rigidbody rb = go.AddComponent<Rigidbody>();

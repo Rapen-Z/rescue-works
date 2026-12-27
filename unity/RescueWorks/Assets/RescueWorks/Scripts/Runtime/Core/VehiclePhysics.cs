@@ -108,6 +108,19 @@ namespace RescueWorks
             public float forceAppPointDistance = 0.25f;
             public float antiRoll = 0.5f;
             public float motorTorqueTotal = 3000f;
+            /// <summary>
+            /// Torque multiplier at a standstill, fading to 1 at <see cref="ratedSpeed"/>: the drive's
+            /// torque curve (an electric drive, or first gear, pulls hardest from rest). It is what lets the
+            /// truck start on a slope; the flat-road acceleration above walking pace and the top speed are
+            /// set by motorTorqueTotal.
+            /// </summary>
+            public float stallTorqueFactor = 1.8f;
+            /// <summary>Speed (m/s) up to which the full stall torque is available.</summary>
+            public float stallTorqueBelowSpeed = 0.8f;
+            /// <summary>Speed (m/s) from which the torque is motorTorqueTotal.</summary>
+            public float ratedSpeed = 2.5f;
+            /// <summary>Share of the forward torque available in reverse: the winch is on the back, so reversing is a working direction.</summary>
+            public float reverseTorqueFraction = 0.85f;
             public float brakeTorque = 5200f;
             public float holdBrakeTorque = 4500f;
             /// <summary>
@@ -242,6 +255,8 @@ namespace RescueWorks
         public float SteerAngleDeg => _steerAngle;
         public float Speed => Body ? Body.linearVelocity.magnitude : 0f;
         public float ForwardSpeed => Body ? Vector3.Dot(Body.linearVelocity, transform.forward) : 0f;
+        // SetPose() moved the body: GetGroundHit() still answers with the contacts of the old pose
+        private bool _poseChanged;
         public bool IsFlipped { get; private set; }
         public float FlipSeconds { get; private set; }
         public Vector3 InitialPosition { get; private set; }
@@ -476,9 +491,10 @@ namespace RescueWorks
             if (tuning.drivable)
             {
                 float throttle = Mathf.Clamp(Command.throttle, -1f, 1f);
+                float torque = tuning.motorTorqueTotal * TorqueAtSpeed(tuning, Mathf.Abs(speed));
                 if (throttle > 0.02f)
                 {
-                    motor = speed < tuning.maxForwardSpeed ? throttle * tuning.motorTorqueTotal : 0f;
+                    motor = speed < tuning.maxForwardSpeed ? throttle * torque : 0f;
                     brake = 0f;
                 }
                 else if (throttle < -0.02f)
@@ -489,7 +505,7 @@ namespace RescueWorks
                     }
                     else
                     {
-                        motor = speed > -tuning.maxReverseSpeed ? throttle * tuning.motorTorqueTotal * 0.7f : 0f;
+                        motor = speed > -tuning.maxReverseSpeed ? throttle * torque * tuning.reverseTorqueFraction : 0f;
                     }
                 }
                 else
@@ -557,6 +573,7 @@ namespace RescueWorks
             CablePull = Vector3.zero;
 
             ApplyAntiRoll();
+            _poseChanged = false;
             GuardVelocities();
 
             _spinDeg += speed / Mathf.Max(0.1f, _wheels[0].radius) * Mathf.Rad2Deg * dt;
@@ -583,6 +600,22 @@ namespace RescueWorks
             {
                 IsFlipped = false;
             }
+        }
+
+        /// <summary>
+        /// The drive's torque curve: stallTorqueFactor at a standstill, falling to 1 at the tuning's
+        /// rated speed. Without it the truck (3000 Nm on 2.9 t) could not start on a 15 degree slope.
+        /// </summary>
+        public static float TorqueAtSpeed(Tuning tuning, float speed)
+        {
+            return Mathf.Lerp(tuning.stallTorqueFactor, 1f, Mathf.InverseLerp(tuning.stallTorqueBelowSpeed, Mathf.Max(tuning.stallTorqueBelowSpeed + 0.01f, tuning.ratedSpeed), speed));
+        }
+
+        /// <summary>Grade (rise over run) the truck can just start on with full throttle: drive force over weight.</summary>
+        public static float ClimbableGrade(Tuning tuning, bool reverse)
+        {
+            float force = tuning.motorTorqueTotal * tuning.stallTorqueFactor * (reverse ? tuning.reverseTorqueFraction : 1f) / Mathf.Max(0.01f, tuning.wheels[0].radius);
+            return force / (tuning.massKg * 9.81f);
         }
 
         /// <summary>Move the visual wheel nodes onto the physics wheels (uses interpolated transforms).</summary>
@@ -685,6 +718,13 @@ namespace RescueWorks
 
         private void ApplyAntiRoll()
         {
+            // The hits belong to the step before this one. After a teleport they lie metres away from the
+            // wheels and a left/right difference of several suspension travels kicks the body: measured as
+            // 10.5 rad/s about the roll axis, in mid-air. The bar waits one step for fresh contacts.
+            if (_poseChanged)
+            {
+                return;
+            }
             for (int i = 0; i + 1 < _wheels.Count; i += 2)
             {
                 WheelState l = _wheels[i], r = _wheels[i + 1];
@@ -693,13 +733,13 @@ namespace RescueWorks
                 float travelL = 1f;
                 if (gl)
                 {
-                    travelL = (-l.collider.transform.InverseTransformPoint(hit.point).y - l.radius) / l.collider.suspensionDistance;
+                    travelL = Mathf.Clamp01((-l.collider.transform.InverseTransformPoint(hit.point).y - l.radius) / l.collider.suspensionDistance);
                 }
                 bool gr = r.collider.GetGroundHit(out hit);
                 float travelR = 1f;
                 if (gr)
                 {
-                    travelR = (-r.collider.transform.InverseTransformPoint(hit.point).y - r.radius) / r.collider.suspensionDistance;
+                    travelR = Mathf.Clamp01((-r.collider.transform.InverseTransformPoint(hit.point).y - r.radius) / r.collider.suspensionDistance);
                 }
                 if (!gl || !gr)
                 {
@@ -761,6 +801,7 @@ namespace RescueWorks
             _steerAngle = 0f;
             IsFlipped = false;
             FlipSeconds = 0f;
+            _poseChanged = true;
         }
 
         /// <summary>World position of a physics wheel centre (for zone and support tests).</summary>

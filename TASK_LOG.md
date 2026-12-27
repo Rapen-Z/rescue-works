@@ -40,4 +40,7 @@
 | 2026-12-26 | T03 | 绞盘：绳在额定拉力上且绳路不再变短时卷筒停转；卡住 0.35 s 报过载、持续 4 s 松开钢缆，倒计时内松开 E 则保留；车四轮入安全区后不再收绳；绳长 42 m；失焦 / 暂停释放全部输入；`WinchState` 状态机；设计种子值映射（每帧最多 4 个物理步、松绳卷速 1.5 m/s、入区保持 2 s、静止阈值 0.35 m/s） | PASS | `evidence/T03/README.md`、`evidence/tests/playmode-17.xml` |
 | 2026-12-26 | T03 | 20 轮布线 → 牵引 → 清空 / 重试保留 / 删除 / 过载保护，每轮后无残留的钢缆、渲染器、刚体、关节；张力日志（每 0.1 s）；出生点直拉的过载时序 | PASS（PlayMode 25 项：24 通过 + 1 忽略 D-SHADOW-1） | `evidence/T03/tension/`、`evidence/T03/reference_solutions_2026-12-26.txt` |
 | — | T03（浏览器） | 过载保护、入区停拉、重试保留钢缆在 Web 构建上的遥测与录屏 | NOT_RUN（随 T05 的新构建一起做） | — |
+| 2026-12-26 | T02 | 驾驶：15° 坡道停车 / 坡起（加驱动扭矩曲线）、平地起步 / 刹车 / 倒车实测、慢车与高速急转不翻、60 / 144 / 165 Hz 一致性（输入斜坡 + 真实播放循环）；翻车判定与提示、重试回出生点；传送后防倾杆不再用旧接触（D-PHYS-2，先红后绿 10.54 → 0.00 rad/s） | PASS（PlayMode 33 项：32 通过 + 1 忽略 D-SHADOW-1） | `evidence/T02/README.md`、`evidence/tests/playmode-18.xml`、`evidence/tests/red_teleport_kick_no_fix.xml` |
+| 2026-12-26 | T02 | 输入配置 `ControlMap`（一张表管按键、屏幕按钮、HUD 键名；去掉 Tab、不占浏览器按键；失焦 / 暂停释放输入）；镜头平滑 0.18 s；树冠遮挡时隐藏（D-CAM-1，Editor）；遥测加朝向、绞盘状态、遮挡数和工程模式的可点目标坐标 | PASS（EditMode 16/16，其中 `Controls_*` 4 项；`Camera_HidesATreeThatStandsBetweenItAndTheTruck`） | `evidence/tests/editmode-19.xml`、`evidence/T02/README.md` |
+| — | T02（浏览器） | 驾驶手感、镜头遮挡的观感、触屏按钮、录屏 | NOT_RUN（随 T05 的新构建一起做） | — |
 | — | T06–T23 | 未开始。T17、T18 的部分内容在 P0 已有实现与证据，建议跳过实现但仍须验收（`CURRENT_STATE_AUDIT.md` §9） | NOT_STARTED | — |

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 04:40:59Z" end-time="2026-12-27 04:40:59Z" duration="0.133442">
+  <test-suite type="TestSuite" id="1043" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="33" result="Failed" site="Child" start-time="2026-12-27 04:40:59Z" end-time="2026-12-27 04:40:59Z" duration="0.133442" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1038" name="RescueWorks.Tests.PlayMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.PlayMode.dll" runstate="Runnable" testcasecount="33" result="Failed" site="Child" start-time="2026-12-27 04:40:59Z" end-time="2026-12-27 04:40:59Z" duration="0.131039" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="48591" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1039" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="33" result="Failed" site="Child" start-time="2026-12-27 04:40:59Z" end-time="2026-12-27 04:40:59Z" duration="0.130811" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1040" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="33" result="Failed" site="Child" start-time="2026-12-27 04:40:59Z" end-time="2026-12-27 04:40:59Z" duration="0.130603" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="DrivingTests" fullname="RescueWorks.Tests.DrivingTests" classname="RescueWorks.Tests.DrivingTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-27 04:40:59Z" end-time="2026-12-27 04:40:59Z" duration="0.042990" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1005" name="Vehicle_TeleportDoesNotKickTheBody" fullname="RescueWorks.Tests.DrivingTests.Vehicle_TeleportDoesNotKickTheBody" methodname="Vehicle_TeleportDoesNotKickTheBody" classname="RescueWorks.Tests.DrivingTests" runstate="Runnable" seed="719982598" result="Failed" start-time="2026-12-27 04:40:59Z" end-time="2026-12-27 04:40:59Z" duration="0.039682" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  nothing spins the body after a teleport
+  Expected: less than 0.5f
+  But was:  10.5365343f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.DrivingTests+<Vehicle_TeleportDoesNotKickTheBody>d__12.MoveNext () [0x00280] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/DrivingTests.cs:335
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Test] teleport from the road into mid-air on its side: angular velocity at most 10.54 rad/s, up=-0.963 (laid at -0.174), height 2.74 m, air/0rpm  air/0rpm  air/0rpm  air/0rpm  
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1008" name="GameplayTests" fullname="RescueWorks.Tests.GameplayTests" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" testcasecount="17" result="Failed" site="Child" start-time="2026-12-27 04:40:59Z" end-time="2026-12-27 04:40:59Z" duration="0.086872" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1012" name="Truck_RolloverIsDetectedAndRetryPutsItBackOnTheRoad" fullname="RescueWorks.Tests.GameplayTests.Truck_RolloverIsDetectedAndRetryPutsItBackOnTheRoad" methodname="Truck_RolloverIsDetectedAndRetryPutsItBackOnTheRoad" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="179003955" result="Failed" start-time="2026-12-27 04:40:59Z" end-time="2026-12-27 04:40:59Z" duration="0.085531" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  it came to rest on its side
+  Expected: less than 0.349999994f
+  But was:  0.429210246f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.GameplayTests+<Truck_RolloverIsDetectedAndRetryPutsItBackOnTheRoad>d__16.MoveNext () [0x000e2] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:390
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=0.72
+[Game] Level L01_cliff_rescue ready in 73 ms  tris(terrain)=18880
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
