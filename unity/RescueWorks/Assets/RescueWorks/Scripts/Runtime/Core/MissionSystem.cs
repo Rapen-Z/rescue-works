@@ -122,7 +122,7 @@ namespace RescueWorks
 
             TargetInZone = IsInSafeZone(Target);
             bool upright = Vector3.Dot(tb.rotation * Vector3.up, Vector3.up) > 0.85f;
-            bool atRest = Target.Speed < 0.45f && Target.Body.angularVelocity.magnitude < 0.6f;
+            bool atRest = Target.Speed < Level.restSpeedMax && Target.Body.angularVelocity.magnitude < Level.restSpinMax;
             if (TargetInZone && upright && atRest)
             {
                 HoldSeconds += dt;

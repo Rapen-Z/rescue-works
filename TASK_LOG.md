@@ -35,4 +35,9 @@
 | 2026-12-19 | T01（G0 反馈） | 两个回归测试先在未修复的代码上跑红（板下间隙 0.000 m；镜头微移 0.4 mm 后 8.60% 像素变化），修复后转绿（0.040 m / 0.013 m；0.04%）。修复：显示用的地形网格在路面板下压低，碰撞网格不变 | PASS | `evidence/tests/red_road_flicker_no_fix.xml`、`playmode-16.xml`；`DECISIONS.md` D-019 |
 | 2026-12-19 | T01（G0 反馈） | 重新构建、全量回归、浏览器冒烟、重新录屏、闪烁指标复测（1.33 → 0.05） | PASS：EditMode 12/12；PlayMode 19 通过 + 1 Ignored；冒烟 19/19 | `editmode-13.xml`、`playmode-16.xml`、`evidence/web_smoke/2026-12-19_l01/`、`evidence/logs/build_web_20261219-005651.json`、`evidence/T01/recording.json` |
 | 2026-12-27 | T01（G0 反馈） | 提交并推送路面闪烁的修复（修复、构建、测试和文档在 2026-12-19 完成，提交在 2026-12-27）：新构建 ZIP 与哈希、文档同步到新构建 | PASS | `release/RescueWorks_web_0.1.0_2026-12-19.zip`（SHA-256 `021a0692…a594`）；推送结果见 `PROJECT_STATUS.md` |
-| — | T02–T23 | 未开始。T02–T05、T17、T18 的部分内容在 P0 已有实现与证据，建议跳过实现但仍须验收（`CURRENT_STATE_AUDIT.md` §9）；等用户验收 G0 | NOT_STARTED | — |
+| 2026-12-27 | G0 | 用户确认 S0 通过（"可以"），附条件：物理层面的问题稍微调整后继续下一阶段。合并到 `main` 仍等用户授权；S1 在新分支 `work/s1-core-physics` 上做 | PASS（用户确认） | 用户消息 2026-12-27；`PROJECT_STATUS.md` |
+| 2026-12-26 | T03 | 回归测试先在未修改的代码上跑红：到额定拉力后又被收走 2.292 m（D-PHYS-1）、按住 E 到结算 2 星（D-BAL-1）、滑轮组重试后钢缆被断开（D-BAL-2）；松索不牵引的测试通过，留作回归 | PASS（红，符合预期） | `evidence/tests/red_winch_no_fix.xml` |
+| 2026-12-26 | T03 | 绞盘：绳在额定拉力上且绳路不再变短时卷筒停转；卡住 0.35 s 报过载、持续 4 s 松开钢缆，倒计时内松开 E 则保留；车四轮入安全区后不再收绳；绳长 42 m；失焦 / 暂停释放全部输入；`WinchState` 状态机；设计种子值映射（每帧最多 4 个物理步、松绳卷速 1.5 m/s、入区保持 2 s、静止阈值 0.35 m/s） | PASS | `evidence/T03/README.md`、`evidence/tests/playmode-17.xml` |
+| 2026-12-26 | T03 | 20 轮布线 → 牵引 → 清空 / 重试保留 / 删除 / 过载保护，每轮后无残留的钢缆、渲染器、刚体、关节；张力日志（每 0.1 s）；出生点直拉的过载时序 | PASS（PlayMode 25 项：24 通过 + 1 忽略 D-SHADOW-1） | `evidence/T03/tension/`、`evidence/T03/reference_solutions_2026-12-26.txt` |
+| — | T03（浏览器） | 过载保护、入区停拉、重试保留钢缆在 Web 构建上的遥测与录屏 | NOT_RUN（随 T05 的新构建一起做） | — |
+| — | T06–T23 | 未开始。T17、T18 的部分内容在 P0 已有实现与证据，建议跳过实现但仍须验收（`CURRENT_STATE_AUDIT.md` §9） | NOT_STARTED | — |

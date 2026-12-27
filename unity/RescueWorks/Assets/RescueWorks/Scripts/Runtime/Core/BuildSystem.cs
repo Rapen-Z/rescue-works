@@ -108,6 +108,7 @@ namespace RescueWorks
         private readonly List<CableNode> _nodes = new List<CableNode>();
         private readonly List<CableNode> _path = new List<CableNode>();
         private readonly Stack<Action> _undo = new Stack<Action>();
+        private readonly List<WinchSystem> _wired = new List<WinchSystem>();
         private int _anchorCount, _pulleyCount, _fixtureCount;
         private Placeable _ghost;
         private LineRenderer _previewLine;
@@ -394,6 +395,26 @@ namespace RescueWorks
             NotifyChanged();
         }
 
+        private void OnWinchLineReleased(WinchSystem winch)
+        {
+            OnWinchReleased(winch);
+        }
+
+        /// <summary>The winch's overload cut-out let go of its line: drop it from the build's records.</summary>
+        public void OnWinchReleased(WinchSystem winch)
+        {
+            for (int i = _links.Count - 1; i >= 0; i--)
+            {
+                if (_links[i] == null || _links[i].Winch == winch)
+                {
+                    _links.RemoveAt(i);
+                }
+            }
+            CancelPath();
+            SetStatus("Winch overload: line released");
+            NotifyChanged();
+        }
+
         public void RemoveLink(CableLink link, bool pushUndo)
         {
             if (link == null)
@@ -462,6 +483,12 @@ namespace RescueWorks
             CableLink link;
             if (winch != null)
             {
+                // from now on the winch can also lose this line by itself (overload cut-out): follow it
+                if (!_wired.Contains(winch))
+                {
+                    _wired.Add(winch);
+                    winch.OverloadReleased += OnWinchLineReleased;
+                }
                 link = winch.Attach(nodes);
             }
             else
@@ -935,14 +962,10 @@ namespace RescueWorks
                         p.transform.rotation = Quaternion.RotateTowards(p.transform.rotation,
                             Quaternion.LookRotation(fwd.normalized, Vector3.up), 220f * Time.deltaTime);
                     }
-                    if (l.Winch != null)
+                    // the sheave turns with the rope actually moving, not with the key: it stands still while the winch stalls or holds
+                    if (l.Winch != null && Mathf.Abs(l.Winch.DrumSpeed) > 0.001f)
                     {
-                        float speed = l.Winch.ReelIn && !l.Winch.ReelOut ? -l.Winch.InSpeed
-                            : l.Winch.ReelOut && !l.Winch.ReelIn ? l.Winch.OutSpeed : 0f;
-                        if (Mathf.Abs(speed) > 0.001f)
-                        {
-                            n.transform.Rotate(Vector3.right, speed / 0.1f * Mathf.Rad2Deg * Time.deltaTime, Space.Self);
-                        }
+                        n.transform.Rotate(Vector3.right, l.Winch.DrumSpeed / 0.1f * Mathf.Rad2Deg * Time.deltaTime, Space.Self);
                     }
                 }
             }

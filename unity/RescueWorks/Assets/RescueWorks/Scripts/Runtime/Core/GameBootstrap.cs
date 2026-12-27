@@ -51,8 +51,10 @@ namespace RescueWorks
         public int Resets { get; private set; }
         /// <summary>What the last retry had to tell the player about the rig; empty when there was nothing to say.</summary>
         public string RetryNotice { get; private set; } = "";
-        /// <summary>Number of retries that carried a notice, so the UI shows each of them once.</summary>
-        public int RetryNoticeCount { get; private set; }
+        /// <summary>Message shown once on the HUD (retry notice, winch cut-out); empty when there was nothing to say.</summary>
+        public string Notice { get; private set; } = "";
+        /// <summary>Number of notices shown so far, so the UI shows each of them once.</summary>
+        public int NoticeCount { get; private set; }
         public float LoadMs { get; private set; }
 
         void Awake()
@@ -67,6 +69,9 @@ namespace RescueWorks
             }
             Physics.defaultSolverIterations = Mathf.Max(12, Physics.defaultSolverIterations);
             Physics.defaultSolverVelocityIterations = Mathf.Max(6, Physics.defaultSolverVelocityIterations);
+            // at most four physics steps per frame (design seed max_substeps): a slow frame costs game time
+            // instead of piling up work, and nothing below ever sees a frame delta above 80 ms
+            Time.maximumDeltaTime = 4f * Time.fixedDeltaTime;
         }
 
         void Start()
@@ -128,6 +133,13 @@ namespace RescueWorks
                     }
                     Build.PlaceFixtureAnchor(fixture.pose.Position, fixture.pose.yaw, fixture.prefab);
                 }
+            }
+
+            if (Winch != null)
+            {
+                // the car is home: holding the reel-in key must not drag it on (defect D-BAL-1)
+                Winch.PullBlocked = () => Mission != null && Mission.TargetInZone;
+                Winch.OverloadReleased += OnWinchOverload;
             }
 
             Mission = gameObject.AddComponent<MissionSystem>();
@@ -260,6 +272,11 @@ namespace RescueWorks
             }
             Paused = paused;
             Time.timeScale = paused ? 0f : 1f;
+            if (paused && InputRig != null)
+            {
+                // nothing held before the pause may go on acting after it
+                InputRig.Reset();
+            }
             if (Platform != null)
             {
                 if (paused)
@@ -317,10 +334,29 @@ namespace RescueWorks
                       + " paused=" + Paused + " truck=(" + Num(truck.x) + "," + Num(truck.y) + "," + Num(truck.z) + ") speed="
                       + (Truck.Body.linearVelocity.magnitude * 3.6f).ToString("0.0", CultureInfo.InvariantCulture) + "km/h car=(" + Num(car.x) + ","
                       + Num(car.y) + "," + Num(car.z) + ") line=" + (Winch != null && Winch.HasRope ? "on" : "none") + " tension="
-                      + ((Winch != null ? Winch.Tension : 0f) / 1000f).ToString("0.0", CultureInfo.InvariantCulture) + "kN tools="
+                      + ((Winch != null ? Winch.Tension : 0f) / 1000f).ToString("0.0", CultureInfo.InvariantCulture) + "kN winch="
+                      + (Winch != null ? Winch.State.ToString() : "-") + " stall=" + (Winch != null && Winch.IsStalled ? 1 : 0) + " spool="
+                      + (Winch != null ? Winch.SpoolLength : 0f).ToString("0.00", CultureInfo.InvariantCulture) + " cutouts="
+                      + (Winch != null ? Winch.OverloadReleases : 0) + " tools="
                       + (Build != null ? Build.ToolsUsed : 0) + " stars=" + Mission.Stars + " resets=" + Resets + " resetMs="
                       + LastResetMs.ToString("0.00", CultureInfo.InvariantCulture) + " fps="
                       + (1f / Mathf.Max(Time.unscaledDeltaTime, 1e-4f)).ToString("0", CultureInfo.InvariantCulture));
+        }
+
+        /// <summary>Shows a message once on the HUD (the UI keys off <see cref="NoticeCount"/>).</summary>
+        public void ShowNotice(string text)
+        {
+            Notice = text ?? "";
+            NoticeCount++;
+        }
+
+        /// <summary>
+        /// The winch's overload cut-out let go of the line (the build system drops its record by itself):
+        /// tell the player why the line is gone. Counted for the browser self-test.
+        /// </summary>
+        private void OnWinchOverload(WinchSystem winch)
+        {
+            ShowNotice("Overload cut-out: the winch let go of the line. Rig it again in Build mode (B).");
         }
 
         /// <summary>Autotest hook: apply a scripted solution through the same calls a player makes.</summary>
@@ -380,15 +416,15 @@ namespace RescueWorks
             // poses: left as it is, it snaps taut at the rated pull and hauls the reset car off its
             // parking spot the moment the mission restarts (measured in the browser: 12 kN, the car
             // ended up hanging from the line). Pay it out to the new path. The truck is back on its
-            // spawn, which can be farther from the rig than where the line was run (L01 anchor_pulley:
-            // 41 m from the spawn against a 40 m rope): a line that no longer fits is removed and the
-            // player is told, the anchors and pulleys stay.
+            // spawn, which can be farther from the rig than where the line was run: a line that no longer
+            // fits the rope is removed and the player is told, the anchors and pulleys stay. Both reference
+            // rigs of L01 fit (anchor_pulley needs 41 m of the 42 m rope from the spawn).
             RetryNotice = "";
             if (Winch != null && Winch.Link != null && !Winch.Link.Reslack(Winch.MaxRopeLength, out string why))
             {
                 Build.RemoveLink(Winch.Link, false);
                 RetryNotice = "Line disconnected on retry. " + why + " from the truck's start - reconnect it in Build mode (B).";
-                RetryNoticeCount++;
+                ShowNotice(RetryNotice);
                 Debug.Log("[Game] retry: line removed - " + why);
             }
             foreach (var d in new[] { Truck, Target })

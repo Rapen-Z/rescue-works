@@ -21,6 +21,10 @@ namespace RescueWorks.Tests
     {
         private GameBootstrap _game;
         private const float Dt = 0.02f;
+        /// <summary>Rows for the task's tension log (evidence/logs/winch_tension_*_l01.csv); see <see cref="LogTension"/>.</summary>
+        private readonly System.Text.StringBuilder _tensionLog = new System.Text.StringBuilder();
+        /// <summary>When set, <see cref="Sim"/> writes every fifth step to the tension log under this name.</summary>
+        private string _logScenario;
 
         private static string EvidenceDir
         {
@@ -78,6 +82,28 @@ namespace RescueWorks.Tests
             {
                 UnityEngine.Object.Destroy(tool.gameObject);
             }
+            if (_tensionLog.Length > 0)
+            {
+                string file = Path.Combine(EvidenceDir, "winch_tension_" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + "_" + TestContext.CurrentContext.Test.Name + ".csv");
+                File.WriteAllBytes(file, System.Text.Encoding.UTF8.GetBytes(
+                    "scenario,t_s,tension_N,spool_m,path_m,load_ratio,reel_in,reel_out,contacts\n" + _tensionLog.ToString()));
+                Debug.Log("[Test] tension log written to " + file);
+            }
+            _tensionLog.Length = 0;
+        }
+
+        /// <summary>One row of the tension log: time, tension, spool, path and load, every 0.1 s of simulation.</summary>
+        private void LogTension(string scenario, float t)
+        {
+            WinchSystem w = _game.Winch;
+            CableLink l = w != null ? w.Link : null;
+            _tensionLog.Append(scenario).Append(',').Append(t.ToString("0.00")).Append(',')
+                .Append((w != null ? w.Tension : 0f).ToString("0")).Append(',')
+                .Append((l != null ? l.SpoolLength : 0f).ToString("0.000")).Append(',')
+                .Append((l != null ? l.PathLength : 0f).ToString("0.000")).Append(',')
+                .Append((w != null ? w.Tension / Mathf.Max(1f, w.MaxTension) : 0f).ToString("0.000")).Append(',')
+                .Append(w != null && w.ReelIn ? 1 : 0).Append(',').Append(w != null && w.ReelOut ? 1 : 0).Append(',')
+                .Append(l != null ? l.ContactCount : 0).Append('\n');
         }
 
         private delegate bool ReelPolicy(float t);
@@ -97,6 +123,10 @@ namespace RescueWorks.Tests
                 _game.Winch.Step(Dt);
                 _game.Mission.Step(Dt);
                 Physics.Simulate(Dt);
+                if (_logScenario != null && i % 5 == 0)
+                {
+                    LogTension(_logScenario, t);
+                }
                 if (_game.Mission.State != MissionState.Running)
                 {
                     break;
@@ -164,6 +194,10 @@ namespace RescueWorks.Tests
                     _game.Winch.ReelIn = reel;
                     _game.Winch.Step(Dt);
                     _game.Mission.Step(Dt);
+                    if (i % 5 == 0)
+                    {
+                        LogTension("l01_" + s.name, t);
+                    }
                     peak = Mathf.Max(peak, _game.Winch.Tension);
                     Physics.Simulate(Dt);
                     if (t >= nextTrace)
@@ -205,10 +239,11 @@ namespace RescueWorks.Tests
         [UnityTest]
         public IEnumerator L01_ReelReleasedAtTheZoneEarnsThreeStars()
         {
-            // The HUD tells the player to release E once the car is in the safe zone. The browser smoke
-            // test also plays the direct pull with E held to the end, which came out as two stars
-            // there. Both ways are simulated here and every impact on the car is logged with its time,
-            // so a star loss can be traced to what happens after the car has arrived.
+            // The HUD tells the player to release E once the car is in the safe zone, but holding it must
+            // not spoil the rescue. Until 2026-12-27 (defect D-BAL-1) the browser smoke test played the
+            // direct pull with E held to the end and the winch dragged the arrived car about 4 m into the
+            // back of the truck: two stars. Both ways are simulated here and every impact on the car is
+            // logged with its time, so a star loss can be traced to what happens after the car has arrived.
             yield return Boot();
             SolutionData s = _game.Level.solutions[0];
             foreach (bool releaseAtZone in new[] { true, false })
@@ -223,11 +258,13 @@ namespace RescueWorks.Tests
                                                             + " car=" + Pose(_game.Target) + " v=" + _game.Target.Speed.ToString("0.00")
                                                             + (_game.Mission.TargetInZone ? " inZone" : ""));
                 monitor.OnImpact += onImpact;
+                _logScenario = releaseAtZone ? "l01_direct_pull_released" : "l01_direct_pull_held";
                 Sim(60f, t =>
                 {
                     reelT = t;
                     return !releaseAtZone || !_game.Mission.TargetInZone;
                 });
+                _logScenario = null;
                 monitor.OnImpact -= onImpact;
                 MissionResult r = _game.Mission.CurrentResult();
                 string how = releaseAtZone ? "E released at the zone" : "E held to the end";
@@ -235,27 +272,34 @@ namespace RescueWorks.Tests
                           + "s stars=" + _game.Mission.Stars + " damageCar=" + r.targetDamage.ToString("0.000") + " tools=" + r.toolsUsed
                           + " carImpacts=" + impacts.Count + (impacts.Count > 0 ? "\n    " + string.Join("\n    ", impacts.ToArray()) : ""));
                 Assert.AreEqual(MissionState.Won, _game.Mission.State, how + ": the rescue completes");
-                if (releaseAtZone)
-                {
-                    Assert.AreEqual(3, _game.Mission.Stars, how + ": three stars");
-                }
+                float gap = Vector3.Distance(_game.Target.Body.position, _game.Truck.Body.position);
+                Debug.Log("[Test] " + how + ": car " + Pose(_game.Target) + " truck " + Pose(_game.Truck) + " gap=" + gap.ToString("0.00") + "m");
+                Assert.Greater(gap, 3.2f, how + ": the car is not dragged into the truck once it is in the safe zone");
+                Assert.AreEqual(3, _game.Mission.Stars, how + ": three stars");
             }
         }
 
         [UnityTest]
-        public IEnumerator L01_LazyPullFromSpawn_DoesNotComplete()
+        public IEnumerator L01_LazyPullFromSpawn_JamsAtTheRailAndTheWinchLetsGo()
         {
-            // the guard rail funnels the rescue through the gap: a line straight from the spawn pose
-            // drags the car into the rail below the road. This documents that the level is a puzzle,
-            // not a "hold E" exercise.
+            // The guard rail funnels the rescue through the gap: a line straight from the spawn pose drags
+            // the car into the rail below the road. Holding E there is the overload case of task T03: the
+            // winch pulls up to its rated pull, warns, and lets go of the line when the stall lasts. The
+            // rescue does not complete: the level is a puzzle, not a "hold E" exercise.
             yield return Boot();
             _game.ResetMission();
             Sim(1.5f, null);
             var nodes = new List<CableNode> { _game.Build.FindNode("winch"), _game.Build.FindNode("target:rear") };
             Assert.IsNotNull(_game.Build.CreateLink(nodes), "line can be attached from the spawn pose");
-            float t = 0f, nextTrace = 0f;
+            float t = 0f, nextTrace = 0f, peak = 0f;
+            // The car is dragged 25 m over the scree in fits and starts before it jams for good under the
+            // road edge, scraping on at a few centimetres per second under the rated pull. What has to be
+            // predictable is the overload on that final jam: mark when the line is at the rated pull to stay.
+            float jamAt = -1f, jamSinceWarning = -1f, warnedAt = -1f;
+            int cutouts = 0;
+            _game.Winch.OverloadReleased += w => cutouts++;
             var trace = new System.Text.StringBuilder();
-            for (int i = 0; i < 60 * 50 && _game.Mission.State == MissionState.Running; i++, t += Dt)
+            for (int i = 0; i < 60 * 50 && _game.Mission.State == MissionState.Running && _game.Winch.HasRope; i++, t += Dt)
             {
                 _game.Truck.Step(Dt);
                 _game.Target.Step(Dt);
@@ -263,18 +307,66 @@ namespace RescueWorks.Tests
                 _game.Winch.Step(Dt);
                 _game.Mission.Step(Dt);
                 Physics.Simulate(Dt);
+                peak = Mathf.Max(peak, _game.Winch.Tension);
+                float load = _game.Winch.Tension / _game.Winch.MaxTension;
+                if (load >= _game.Winch.StallFraction)
+                {
+                    if (jamAt < 0f)
+                    {
+                        jamAt = t;
+                    }
+                }
+                else if (load < _game.Winch.StallFraction - _game.Winch.StallHysteresis)
+                {
+                    jamAt = -1f;
+                }
+                if (warnedAt < 0f && _game.Winch.IsOverloaded)
+                {
+                    warnedAt = t;
+                    jamSinceWarning = jamAt;
+                }
+                if (i % 5 == 0)
+                {
+                    LogTension("l01_lazy_pull", t);
+                }
                 if (t >= nextTrace)
                 {
-                    nextTrace += 5f;
-                    trace.Append("    t=").Append(t.ToString("0.0")).Append("s T=").Append((_game.Winch.Tension / 1000f).ToString("0.0")).Append("kN spool=")
-                        .Append(_game.Winch.SpoolLength.ToString("0.00")).Append(" path=").Append(_game.Winch.Link.PathLength.ToString("0.00"))
-                        .Append(" contacts=").Append(_game.Winch.Link.ContactCount).Append(" car=").Append(Pose(_game.Target)).Append('\n');
+                    nextTrace += 2f;
+                    trace.Append("    t=").Append(t.ToString("0.0")).Append("s winch=").Append(_game.Winch.State)
+                        .Append(" T=").Append((_game.Winch.Tension / 1000f).ToString("0.0")).Append("kN spool=")
+                        .Append(_game.Winch.SpoolLength.ToString("0.00")).Append(" car=").Append(Pose(_game.Target)).Append('\n');
                 }
             }
-            Debug.Log("[Test] lazy pull trace\n" + trace);
-            Debug.Log("[Test] lazy pull: state=" + _game.Mission.State + " after " + t.ToString("0.0") + "s car=" + Pose(_game.Target)
-                      + " peak=" + (_game.Winch.PeakTension / 1000f).ToString("0.0") + "kN truck=" + Pose(_game.Truck));
+            float releasedAt = _game.Winch.HasRope ? -1f : t;
+            Debug.Log("[Test] lazy pull: " + (releasedAt >= 0f ? "the winch let go of the line at t=" + releasedAt.ToString("0.0") + "s" : "the line is still on after " + t.ToString("0.0") + "s")
+                      + "; line at the rated pull to stay from t=" + jamSinceWarning.ToString("0.0") + "s, overload warning at t=" + warnedAt.ToString("0.0") + "s, peak " + (peak / 1000f).ToString("0.0")
+                      + " kN, cut-outs " + cutouts + ", car=" + Pose(_game.Target) + " state=" + _game.Mission.State + "\n" + trace);
+            Assert.IsFalse(_game.Winch.HasRope, "the winch let go of the jammed line");
+            Assert.AreEqual(1, cutouts, "one cut-out");
+            Assert.Greater(warnedAt - jamSinceWarning, 0.2f, "the overload warning follows the jam");
+            Assert.Less(warnedAt - jamSinceWarning, 1.5f, "and follows it promptly (the warning time is 0.35 s of stall)");
+            Assert.Greater(releasedAt - warnedAt, 3f, "the warning comes seconds before the line is released");
+            Assert.GreaterOrEqual(releasedAt - jamSinceWarning, _game.Winch.OverloadReleaseSeconds - 0.1f, "the line is released only once the stall has lasted the release time");
+            Assert.Less(releasedAt - jamSinceWarning, _game.Winch.OverloadReleaseSeconds + 2f, "and not much later");
+            Assert.AreEqual(0, _game.Build.Links.Count, "the build system no longer lists the line");
+            Assert.AreEqual(WinchState.Detached, _game.Winch.State);
             Assert.AreNotEqual(MissionState.Won, _game.Mission.State, "a pull that ignores the guard-rail gap should not rescue the car");
+            // E is still held and nothing happens any more: no line, no pull
+            yield return null;
+            Assert.AreEqual(0, UnityEngine.Object.FindObjectsByType<CableLink>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length, "no line object is left behind");
+            // The car hangs under the road edge on the scree: with the line gone it slides back down the
+            // slope under its own weight. It must not climb, and the truck must not move.
+            Vector3 carAtRelease = _game.Target.Body.position, truckAtRelease = _game.Truck.Body.position;
+            Sim(2f, t => true);
+            Debug.Log("[Test] lazy pull: 2 s after the cut-out with E still held: car " + Pose(_game.Target) + " (was " + carAtRelease.ToString("0.00")
+                      + "), truck moved " + Vector3.Distance(truckAtRelease, _game.Truck.Body.position).ToString("0.000") + " m, tension " + _game.Winch.Tension.ToString("0") + " N");
+            Assert.LessOrEqual(_game.Target.Body.position.y, carAtRelease.y + 0.05f, "nothing pulls the car up without a line");
+            Assert.Less(Vector3.Distance(truckAtRelease, _game.Truck.Body.position), 0.05f, "nothing pulls the truck without a line");
+            Assert.AreEqual(0f, _game.Winch.Tension);
+            // and the winch is not stuck: the proper rig pulls again
+            Assert.IsTrue(_game.ApplySolution(_game.Level.solutions[0]), "a new line can be rigged after the cut-out");
+            Sim(4f, t => true);
+            Assert.Greater(_game.Winch.Tension, 1000f, "the new line pulls");
         }
 
         [UnityTest]
@@ -347,10 +439,11 @@ namespace RescueWorks.Tests
             // when it does not.
             yield return Boot();
             Vector3 truckSpawn = _game.Truck.Body.position;
-            // Whether the kept line fits depends on the rig: the direct pull is 25 m from the spawn;
-            // anchor_pulley is run from a parking spot 2 m nearer the gap and would need 41 m of the
-            // 40 m rope from the spawn, so a retry has to disconnect it and keep the anchor and pulley.
-            var lineSurvives = new Dictionary<string, bool> { { "direct_pull", true }, { "anchor_pulley", false } };
+            // Both reference lines fit the rope from the spawn: the direct pull is 25 m, anchor_pulley is
+            // run from a parking spot 2 m nearer the gap and needs 41 m of the 42 m rope (defect D-BAL-2:
+            // with the 40 m rope of the first build a retry had to disconnect it and the player had to
+            // rig it again).
+            var lineSurvives = new Dictionary<string, bool> { { "direct_pull", true }, { "anchor_pulley", true } };
             foreach (SolutionData s in _game.Level.solutions)
             {
                 _game.ResetMission();
@@ -468,9 +561,10 @@ namespace RescueWorks.Tests
             }
             CableLink link = build.CreateLink(new List<CableNode> { winch.Node, endNode });
             Assert.IsNotNull(link);
+            // three seconds: long after the overload warning (0.35 s of stall), before the cut-out (4 s)
             float peak = 0f;
             Vector3 start = truck.Body.position;
-            for (int i = 0; i < 60 * 12; i++)
+            for (int i = 0; i < 60 * 3; i++)
             {
                 truck.Step(Dt);
                 winch.ReelIn = true;

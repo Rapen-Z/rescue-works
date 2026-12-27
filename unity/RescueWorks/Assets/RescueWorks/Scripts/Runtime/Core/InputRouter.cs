@@ -69,6 +69,25 @@ namespace RescueWorks
             WinchIn = WinchOut = false;
         }
 
+        // A window that loses focus never delivers the key-up events of the keys that were held, and a
+        // finger lifted outside a button leaves that button held. Everything is released here, so nothing
+        // goes on driving or winching when the player comes back and unpauses.
+        void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus)
+            {
+                Reset();
+            }
+        }
+
+        void OnApplicationPause(bool pause)
+        {
+            if (pause)
+            {
+                Reset();
+            }
+        }
+
         void Update()
         {
             float dt = Time.unscaledDeltaTime;

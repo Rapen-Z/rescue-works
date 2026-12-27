@@ -1,12 +1,12 @@
 # PROJECT_STATUS — Rescue Works
 
-- Updated UTC: 2026-12-27 02:52 UTC（本机 2026-12-26 18:52 PST）
+- Updated UTC: 2026-12-27 04:03 UTC（本机 2026-12-26 20:03 ）
 - Engine / version / platform: Unity 6000.3.30f1 LTS（arm64 macOS）/ URP 17.3.0 / 目标平台 WebGL（IL2CPP、Brotli）；产品版本 0.1.0
 - Stable branch / SHA: `main` / `d08315a0324b1b2fb24ba0029031f7ff76282697`（基线标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`；其后 `main` 上只有记录状态用的提交）
-- Working branch / SHA: `work/t01-audit` / `6a482cefff80396da9238f266cf5f40c37ff8874`（路面闪烁修复与证据；此前的 T01 审计提交是 `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`；其后只有一个记录推送结果的提交，最终 SHA 见 `git rev-parse work/t01-audit` 与任务回报）
+- Working branch / SHA: `work/s1-core-physics`（从 `work/t01-audit` 的 `5ed26ea4a20e17901085b6625429b3be49bfb86a` 开出；`main` 合并等用户授权）
 - Remote push: `main` **PASS**；`work/t01-audit` **PASS**（远端 SHA 与本地一致）。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
-- Current stage / task / subtask: **S0 完成（T00 + T01）；停在 G0。用户验收中试玩发现路面逐帧闪烁（D-RENDER-1），已修复并重新交付，等用户继续验收**。没有开始 S1
-- Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 进行中（第 1 条反馈已处理）
+- Current stage / task / subtask: **S0 完成（T00 + T01）；G0 通过**（用户 2026-12-27 确认"可以"，并要求把物理层面的问题稍微调整后再继续）。路面闪烁（D-RENDER-1）已修复。**现在执行 S1（T02–T05），到 G1 停下**
+- Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 **PASS**（用户确认）；S1 进行中
 - Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_2026-12-19.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `021a0692a83d6f6710f74ad9fd8db0a0ca1b6e705eedc1a35dcde960be72a594` / `work/t01-audit` 上修复 D-RENDER-1 的提交（见 `TASK_LOG.md`；基线 `ffcef990…` 之上只改了这一处）。2026-12-18 的 ZIP（`b625270c…ecb8c`）是修复前的构建，只作对照
 - Last verified playable version: 上述构建，2026-12-19 01:09 本机冒烟 19/19（Chrome 158，Apple M6，localhost），同一构建录屏 72.9 s
 
@@ -29,7 +29,7 @@
 | T00 | PASS | `BASELINE.md`、`TASK_LOG.md`、`evidence/T00/`；提交 `ffcef990f7a241f404855e6f1d1c297d772ec5d4`，已推送 | 构建 ZIP 尚未作为 Release 附件发布（需用户确认） |
 | T01 | PASS（开发方自检） | `CURRENT_STATE_AUDIT.md`、`evidence/T01/`（重新运行的冒烟 19/19、录屏与静帧、模型对比、验收表、竞品与规则复核）；分支 `work/t01-audit` | G0 验收进行中：第 1 条反馈（路面闪烁 D-RENDER-1）已修复；录屏与构建 ZIP 是否作为 Release 附件发布待用户确认 |
 | T02 | NOT_STARTED | P0 已有：`VehiclePhysics`、`ChaseCamera`、`Vehicle_*` 测试；镜头被树冠遮挡（D-CAM-1，P1） | 验收 + 镜头 + 输入配置（现在没有） |
-| T03 | NOT_STARTED | P0 已有：`CableLink` / `WinchSystem` / `BuildSystem`；D-PHYS-1、D-BAL-1（P2）、D-BAL-2（P3） | 验收 + 绞盘物理打磨 + 打滑 / 翻车提示 |
+| T03 | PASS（Editor 自检；浏览器复核在 T05） | 绞盘状态机、额定即堵转、过载先警示后断开、入区停拉、绳长 42 m、失焦释放输入；`evidence/T03/`、`evidence/tests/playmode-17.xml`；提交见 `TASK_LOG.md` | Web 构建上的遥测与录屏（T05）；G1 验收 |
 | T04 | NOT_STARTED | P0 已有：滑轮改向、`Pulley_RedirectsThePull`、两种方案对照；**鼠标布线未验证（D-TEST-1，P1）** | 验收；补鼠标布线的冒烟检查；撤销 / 预算测试；其余工程组件 |
 | T05 | NOT_STARTED | P0 已有：首关、Web ZIP / 哈希、19 项冒烟、录屏（T01 补上） | 验收；G1 报告 |
 | T06–T23 | NOT_STARTED | T06 的头号技术项是阴影（D-SHADOW-1，P1，G2 之前） | 等用户验收 G0 后发 S1 的任务卡 |
@@ -39,7 +39,8 @@
 | Test | Environment / command | PASS / FAIL / NOT_RUN | Evidence |
 |---|---|---|---|
 | Unity EditMode（12 项） | `tools/unity_headless.sh tests-editmode --no-quit -runTests -testPlatform EditMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 12/12 | `evidence/tests/editmode-13.xml` |
-| Unity PlayMode（20 项） | `tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 19，1 Ignored（D-SHADOW-1） | `evidence/tests/playmode-16.xml` |
+| Unity PlayMode（25 项，T03 之后） | `tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 24，1 Ignored（D-SHADOW-1） | `evidence/tests/playmode-17.xml` |
+| 回归测试"红"状态（绞盘） | 修复 D-PHYS-1 / D-BAL-1 / D-BAL-2 之前运行同一批测试 | FAIL（符合预期：吞绳 2.292 m；按住 E 2 星；滑轮组重试断缆） | `evidence/tests/red_winch_no_fix.xml` |
 | 回归测试"红"状态 | 关闭 D-RESET-1 修复后运行 `Mission_RetryKeepsTheRigWithoutPulling` | FAIL（符合预期：张力 12,000 N，车 13.96 m） | `evidence/tests/red_retry_no_fix.xml` |
 | 回归测试"红"状态（路面） | 修复 D-RENDER-1 之前运行两个新测试 | FAIL（符合预期：板下间隙 0.000 m，镜头微移后 8.60% 像素变化） | `evidence/tests/red_road_flicker_no_fix.xml` |
 | 浏览器冒烟（19 项） | `python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --out …`（headless Chrome 158） | PASS 19/19 | `evidence/web_smoke/2026-12-19_l01/summary.json` + 12 张截图 |
@@ -79,11 +80,11 @@
 | D-TEST-1 | P1（G1） | 工程模式的真实鼠标布线（悬停、预览、点击、右键旋转、撤销、预算拒绝）在浏览器里没有任何测试或录屏证据；冒烟和录屏都按 F8 / F9 | Open（2026-12-19 审计发现）；T04 |
 | D-CAM-1 | P1（G1） | 绞盘时树冠挡住卡车（截图 `05_winching.png`）；开局不易看到被困车 | Open；T02 |
 | D-SHADOW-1 | P1（G2） | Editor 或 Web：卡车、立杆都没有投射阴影，阴影 pass 却在跑 | Open；`Rendering_PoleCastsAShadowOnTheRoad`（Ignore）；T06 |
-| D-BAL-1 | P2 | 直拉时按住 E 到结算：车入区后被拖行约 4 m 撞上卡车车尾，2 星（车损 8%、卡车 4%） | Open；`L01_ReelReleasedAtTheZoneEarnsThreeStars`；T03 |
-| D-PHYS-1 | P2 | 钢缆卡住时按住 E：张力到 12 kN 后卷筒仍以 0.3 m/s 收绳 | Open；T03 |
+| D-BAL-1 | （已修） | 直拉时按住 E 到结算：车入区后被拖行约 4 m 撞上卡车车尾，2 星 | **Fixed**（2026-12-26，T03）：车四轮入区后绞盘停止收绳；按住 E 与松开 E 都是 3 星、0 次碰撞；`L01_ReelReleasedAtTheZoneEarnsThreeStars`；浏览器复核在 T05 |
+| D-PHYS-1 | （已修） | 钢缆卡住时按住 E：张力到 12 kN 后卷筒仍以 0.3 m/s 收绳 | **Fixed**（2026-12-26，T03）：到额定拉力且绳路不再变短时卷筒停转（2.29 m → 0.01 m）；卡住 0.35 s 警告、4 s 松开钢缆；`Winch_StallsAtTheRatedPullInsteadOfEatingRope`；浏览器复核在 T05 |
 | D-HUD-1 | P2 | 907×510 下左上提示字小；"Winch" 标签与卡车重叠（截图 `08_gameplay_907x510.png`） | Open；T07 |
 | D-AUTO-1 | P2 | 页面地址加 `?autotest=1`：每秒打印遥测，F8 / F9 一键布线通关；自测开关随发布构建编译 | Open（2026-12-19 审计发现）；T17 / T21 |
-| D-BAL-2 | P3 | anchor_pulley 从出生点连不上（41 m > 40 m），重试后钢缆被断开需重连 | Open；绳长 42 m 或保持现状，待试玩；T03 |
+| D-BAL-2 | （已修） | anchor_pulley 从出生点连不上（41 m > 40 m），重试后钢缆被断开需重连 | **Fixed**（2026-12-26，T03）：绳长 42 m，重试后两条解法的钢缆都保留；`Mission_RetryKeepsTheRigWithoutPulling` |
 | D-RESET-1 | （已修） | 重试后不按键：钢缆绷到 12 kN，3 s 内车 13.96 m、卡车 19.79 m | **Fixed**（`ffcef990f7a241f404855e6f1d1c297d772ec5d4`）：`CableLink.Reslack`；回归 `Mission_RetryKeepsTheRigWithoutPulling` |
 | D-HUD-2 | （已修） | 看张力条 / 损伤条：任何数值下都是满的 | **Fixed**（`ffcef990f7a241f404855e6f1d1c297d772ec5d4`）：`GameUI.BarFill`；回归 `Hud_BarsShowTheirValues` |
 | D-HUD-3 | （已修） | 车入区后按住 E：提示叫玩家"改变拉力方向" | **Fixed**（`ffcef990f7a241f404855e6f1d1c297d772ec5d4`） |

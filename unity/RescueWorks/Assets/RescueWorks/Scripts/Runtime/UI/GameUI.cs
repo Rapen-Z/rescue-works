@@ -531,7 +531,7 @@ namespace RescueWorks
                 _tensionText.text = (tension / 1000f).ToString("0.0") + " kN";
             }
             bool overload = w != null && w.IsOverloaded;
-            _overload.text = overload ? "OVERLOAD" : "";
+            _overload.text = overload ? "OVERLOAD " + w.ReleaseCountdown.ToString("0.0") + " s" : "";
             _winchInKey.color = w != null && w.ReelIn ? Amber : Orange;
             _winchOutKey.color = w != null && w.ReelOut ? Amber : Steel;
             float line = w != null && w.HasRope ? w.Link.PathLength : -1f;
@@ -575,10 +575,10 @@ namespace RescueWorks
         /// <summary>Shows the notice a retry left, once per retry, for a few seconds of unscaled time.</summary>
         private void UpdateNotice(GameBootstrap g)
         {
-            if (g.RetryNoticeCount != _noticeId)
+            if (g.NoticeCount != _noticeId)
             {
-                _noticeId = g.RetryNoticeCount;
-                _notice.text = g.RetryNotice;
+                _noticeId = g.NoticeCount;
+                _notice.text = g.Notice;
                 _noticePanel.SetActive(true);
                 _noticeUntil = Time.unscaledTime + NoticeSeconds;
             }
@@ -626,16 +626,15 @@ namespace RescueWorks
                 }
                 return "Press B to open Build mode and connect the winch line to the car.";
             }
-            // Checked first: with E still held once the car has arrived, the line goes slack (direct
-            // pull) or jams on the pulley leg at the rated pull (anchor_pulley), and neither "take up
-            // the slack" nor "change the pull direction" is what the player has to do now.
+            // Checked first: the winch holds its rope once the car is in the zone, so with E still held
+            // neither "take up the slack" nor "change the pull direction" is what the player has to do now.
             if (g.Mission.TargetInZone)
             {
                 return "The car is in the safe zone - release E and let it settle.";
             }
             if (w.IsOverloaded)
             {
-                return "Overload! Release E, pay out with Q and change the pull direction.";
+                return "Overload! Release E within " + w.ReleaseCountdown.ToString("0.0") + " s or the winch lets go. Q pays out.";
             }
             if (w.Link.Slack > 0.25f)
             {

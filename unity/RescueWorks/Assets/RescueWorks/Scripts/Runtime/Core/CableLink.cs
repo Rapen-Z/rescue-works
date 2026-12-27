@@ -352,6 +352,15 @@ namespace RescueWorks
             }
         }
 
+        /// <summary>
+        /// Unit vector along which the last physics step pulled the rope away from node
+        /// <paramref name="segment"/> toward the next node (zero when the line has not been stepped).
+        /// </summary>
+        public Vector3 SegmentDirection(int segment)
+        {
+            return segment >= 0 && segment < _dirIn.Count ? _dirIn[segment] : Vector3.zero;
+        }
+
         /// <summary>Force the last physics step applied at <paramref name="node"/> (zero when it carries none).</summary>
         public Vector3 ForceOn(CableNode node)
         {

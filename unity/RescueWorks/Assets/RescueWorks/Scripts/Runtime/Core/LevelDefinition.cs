@@ -204,7 +204,12 @@ namespace RescueWorks
         public BoxData safeZone = new BoxData();
         public BudgetData budget = new BudgetData();
         public float failY = -30f;
-        public float winHoldTime = 1.2f;
+        /// <summary>Seconds the car has to rest in the safe zone before the rescue counts (design seed stable_seconds).</summary>
+        public float winHoldTime = 2f;
+        /// <summary>Speed (m/s) below which the car counts as at rest (design seed target_speed_mps).</summary>
+        public float restSpeedMax = 0.35f;
+        /// <summary>Spin (rad/s) below which the car counts as at rest.</summary>
+        public float restSpinMax = 0.6f;
         public float ropeMaxLength = 40f;
         public float winchMaxTensionN = 32000f;
         public StarGoals stars = new StarGoals();

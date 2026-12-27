@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.4660546">
+  <test-suite type="TestSuite" id="1031" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="22" result="Failed" site="Child" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.466055" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1026" name="RescueWorks.Tests.PlayMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.PlayMode.dll" runstate="Runnable" testcasecount="22" result="Failed" site="Child" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.463591" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="36530" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1027" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="22" result="Failed" site="Child" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.463282" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1028" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="22" result="Failed" site="Child" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.463082" total="4" passed="1" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="GameplayTests" fullname="RescueWorks.Tests.GameplayTests" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.401390" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1003" name="L01_ReelReleasedAtTheZoneEarnsThreeStars" fullname="RescueWorks.Tests.GameplayTests.L01_ReelReleasedAtTheZoneEarnsThreeStars" methodname="L01_ReelReleasedAtTheZoneEarnsThreeStars" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="974821499" result="Failed" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.280570" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  E held to the end: three stars
+  Expected: 3
+  But was:  2
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.GameplayTests+<L01_ReelReleasedAtTheZoneEarnsThreeStars>d__11.MoveNext () [0x003c9] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:242
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=0.80
+[Game] Level L01_cliff_rescue ready in 142 ms  tris(terrain)=18880
+[Mission] WON L01_cliff_rescue stars=3 t=19.5s tools=0 damage=0.023
+[Platform] gameplayStop
+[Game] mission Won t=19.5s stars=3 fail=None tools=0 peakTension=12.0kN solution=direct_pull
+[Test] direct_pull, E released at the zone: state=Won after 19.5s stars=3 damageCar=0.023 tools=0 carImpacts=1
+    t=3.28s +0.023 car=(18.08, -9.27, 0.06) yaw=91 pitch=33 v=1.80
+[Test] E released at the zone: car (0.37, 0.00, 0.95) yaw=92 pitch=0 truck (-2.48, 0.00, 3.50) yaw=0 pitch=0 gap=3.83m
+[Platform] gameplayStart #2 t=0.88
+[Mission] WON L01_cliff_rescue stars=2 t=19.1s tools=0 damage=0.120
+[Platform] gameplayStop
+[Game] mission Won t=19.1s stars=2 fail=None tools=0 peakTension=12.0kN solution=direct_pull
+[Test] direct_pull, E held to the end: state=Won after 19.1s stars=2 damageCar=0.084 tools=0 carImpacts=2
+    t=3.28s +0.023 car=(18.08, -9.27, 0.06) yaw=91 pitch=33 v=1.80
+    t=17.90s +0.061 car=(0.32, 0.00, 0.95) yaw=92 pitch=0 v=0.27 inZone
+[Test] E held to the end: car (0.39, 0.00, 0.94) yaw=92 pitch=0 truck (-2.48, 0.00, 3.50) yaw=0 pitch=0 gap=3.85m
+]]></output>
+            </test-case>
+            <test-case id="1006" name="Mission_RetryKeepsTheRigWithoutPulling" fullname="RescueWorks.Tests.GameplayTests.Mission_RetryKeepsTheRigWithoutPulling" methodname="Mission_RetryKeepsTheRigWithoutPulling" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="1443868428" result="Failed" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.116492" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  anchor_pulley: whether the line survives the retry
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.GameplayTests+<Mission_RetryKeepsTheRigWithoutPulling>d__14.MoveNext () [0x00410] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:398
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=1.00
+[Game] Level L01_cliff_rescue ready in 65 ms  tris(terrain)=18880
+[Test] retry direct_pull: woundIn=4.67m carMoved=4.01m | after the retry: line=kept slack=0.60m peakTension=0N carSettle(0-1s)=0.092m carCreep(1-3s)=0.001m truckOffSpawn=0.061m toolsUsed=0 resetMs=0.09 state=Running
+[Game] retry: line removed - Not enough cable (41 m needed)
+[Test] retry anchor_pulley: woundIn=4.61m carMoved=4.02m | after the retry: line=removed peakTension=0N carSettle(0-1s)=0.092m carCreep(1-3s)=0.001m truckOffSpawn=0.061m toolsUsed=2 resetMs=0.14 state=Running notice="Line disconnected on retry. Not enough cable (41 m needed) from the truck's start - reconnect it in Build mode (B)."
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1023" name="WinchTests" fullname="RescueWorks.Tests.WinchTests" classname="RescueWorks.Tests.WinchTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.061002" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1025" name="Winch_SlackLinePullsNothingUntilTaut" fullname="RescueWorks.Tests.WinchTests.Winch_SlackLinePullsNothingUntilTaut" methodname="Winch_SlackLinePullsNothingUntilTaut" classname="RescueWorks.Tests.WinchTests" runstate="Runnable" seed="1646661641" result="Passed" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.036669" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Test] slack line: 3.60 m paid out; 3 s idle: tension peak 0 N, car moved 0.000 m, truck moved 0.000 m
+[Test] slack line tow: tension first rose with the truck 3.74 m from its start (3.60 m of slack); after 6 s: truck 24.49 m, car 21.47 m (path minus slack: 20.89 m), peak tension 12.0 kN, car speed 7.29 m/s, truck speed 7.49 m/s
+[Test] tension log written to ~/Downloads/zcode数据/Rescue Works/evidence/logs/winch_tension_20261226-193451.csv
+]]></output>
+            </test-case>
+            <test-case id="1024" name="Winch_StallsAtTheRatedPullInsteadOfEatingRope" fullname="RescueWorks.Tests.WinchTests.Winch_StallsAtTheRatedPullInsteadOfEatingRope" methodname="Winch_StallsAtTheRatedPullInsteadOfEatingRope" classname="RescueWorks.Tests.WinchTests" runstate="Runnable" seed="873196124" result="Failed" start-time="2026-12-27 03:34:51Z" end-time="2026-12-27 03:34:51Z" duration="0.023128" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  rope wound in after the tension reached the rated pull while the load did not move
+  Expected: less than 0.0599999987f
+  But was:  2.29183388f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.WinchTests+<Winch_StallsAtTheRatedPullInsteadOfEatingRope>d__13.MoveNext () [0x002f9] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/WinchTests.cs:213
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Test] stall: rated pull 12 kN, stretch at the limit 0.046 m; spool when the limit was first reached 13.524, at the end 11.232 (path 13.542): 2.292 m wound in while the load was stuck
+    t=0.0s T=0.0kN spool=14.178 path=13.578
+    t=1.0s T=12.0kN spool=13.332 path=13.548
+    t=2.0s T=12.0kN spool=13.032 path=13.548
+    t=3.0s T=12.0kN spool=12.732 path=13.547
+    t=4.0s T=12.0kN spool=12.432 path=13.546
+    t=5.0s T=12.0kN spool=12.132 path=13.545
+    t=6.0s T=12.0kN spool=11.832 path=13.544
+    t=7.0s T=12.0kN spool=11.532 path=13.543
+
+[Test] tension log written to ~/Downloads/zcode数据/Rescue Works/evidence/logs/winch_tension_20261226-193451.csv
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

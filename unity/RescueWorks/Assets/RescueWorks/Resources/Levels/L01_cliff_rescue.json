@@ -49,8 +49,8 @@
     "pulley": 2
   },
   "failY": -18.0,
-  "winHoldTime": 1.2,
-  "ropeMaxLength": 40.0,
+  "winHoldTime": 2.0,
+  "ropeMaxLength": 42.0,
   "winchMaxTensionN": 12000.0,
   "stars": {
     "leanGearMaxTools": 2,
