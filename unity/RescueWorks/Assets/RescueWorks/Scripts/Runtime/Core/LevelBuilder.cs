@@ -118,9 +118,10 @@ namespace RescueWorks
         private static GameObject BuildTerrain(LevelDefinition level, Transform parent)
         {
             TerrainData t = level.terrain;
-            // mesh + facet colours + albedo come from one pass (~0.1 s), so no baked texture is needed
+            // mesh + facet colours + albedo come from one pass (~0.1 s), so no baked texture is needed.
+            // The mesh the camera sees has the shelf lowered under the road tiles (TerrainBuilder.ShelfDip).
             Color[] facets;
-            Mesh mesh = TerrainBuilder.BuildMesh(t, out facets);
+            Mesh mesh = TerrainBuilder.BuildMesh(t, out facets, true);
             var go = new GameObject("Terrain");
             go.transform.SetParent(parent, false);
             go.layer = RwResources.Layer("Ground");
@@ -140,7 +141,8 @@ namespace RescueWorks
             SurfaceTag tag = go.AddComponent<SurfaceTag>();
             tag.terrain = t;
             MeshCollider mc = go.AddComponent<MeshCollider>();
-            mc.sharedMesh = mesh;
+            // the vehicles drive on the real heights, so the wheels rest on the tiles' visible surface
+            mc.sharedMesh = TerrainBuilder.BuildMesh(t);
             mc.sharedMaterial = SoilMaterial;
             go.isStatic = true;
             return go;

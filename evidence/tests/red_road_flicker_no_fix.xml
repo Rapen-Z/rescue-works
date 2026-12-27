@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-19 08:51:53Z" end-time="2026-12-19 08:51:54Z" duration="0.3096925">
+  <test-suite type="TestSuite" id="1028" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-12-19 08:51:53Z" end-time="2026-12-19 08:51:54Z" duration="0.309693" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1023" name="RescueWorks.Tests.PlayMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.PlayMode.dll" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-12-19 08:51:53Z" end-time="2026-12-19 08:51:54Z" duration="0.307297" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="51646" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1024" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-12-19 08:51:53Z" end-time="2026-12-19 08:51:54Z" duration="0.307079" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1025" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-12-19 08:51:53Z" end-time="2026-12-19 08:51:54Z" duration="0.306858" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="GameplayTests" fullname="RescueWorks.Tests.GameplayTests" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-12-19 08:51:53Z" end-time="2026-12-19 08:51:54Z" duration="0.306323" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1016" name="Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel" fullname="RescueWorks.Tests.GameplayTests.Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel" methodname="Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="1981807960" result="Failed" start-time="2026-12-19 08:51:53Z" end-time="2026-12-19 08:51:54Z" duration="0.241439" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  share of pixels that changed when the camera moved by (-0.00040, -0.00010, 0.00030) m
+  Expected: less than 0.00100000005f
+  But was:  0.0860069469f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.GameplayTests+<Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel>d__26.MoveNext () [0x002cf] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:946
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=0.68
+[Game] Level L01_cliff_rescue ready in 74 ms  tris(terrain)=18880
+[Test] road stability: 79264 of 921600 pixels changed by more than 14/255 after moving the camera by (-0.00040, -0.00010, 0.00030) m (8.60 %)
+]]></output>
+            </test-case>
+            <test-case id="1015" name="Rendering_TerrainSeenUnderTheRoadTilesSitsBelowTheirTopFace" fullname="RescueWorks.Tests.GameplayTests.Rendering_TerrainSeenUnderTheRoadTilesSitsBelowTheirTopFace" methodname="Rendering_TerrainSeenUnderTheRoadTilesSitsBelowTheirTopFace" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="662013102" result="Failed" start-time="2026-12-19 08:51:54Z" end-time="2026-12-19 08:51:54Z" duration="0.060707" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  terrain seen under the middle of the tiles (needs 25 mm of clearance)
+  Expected: greater than or equal to 0.0250000004f
+  But was:  0.0f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.GameplayTests+<Rendering_TerrainSeenUnderTheRoadTilesSitsBelowTheirTopFace>d__25.MoveNext () [0x002b9] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:895
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+Light.shadowResolution is compatible only with the Built-In Render Pipeline.
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=0.89
+[Game] Level L01_cliff_rescue ready in 42 ms  tris(terrain)=18880
+[Test] road tiles 16: the terrain seen under them is 0.000 m below their top face in the middle and 0.000 m at the edges
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

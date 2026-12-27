@@ -822,6 +822,156 @@ namespace RescueWorks.Tests
                 "the pole's shadow darkens the ground under it (" + withShadow.ToString("F3") + " vs " + withoutShadow.ToString("F3") + ")");
         }
 
+        /// <summary>
+        /// Defect D-RENDER-1 (found at the G0 acceptance, 2026-12-19): the road flickered every frame. The kit's
+        /// road tile has its top face at the tile's own height and the level lays the tiles on the flat shelf,
+        /// which is at that same height. Two coplanar surfaces: every pixel of road showed whichever of the two
+        /// won the depth comparison, and that flipped whenever the camera moved by a fraction of a pixel.
+        /// What is asked here: under every tile the terrain the camera sees is lower than the tile's top face,
+        /// while the surface the vehicles drive on is still the real height, so the wheels rest on the visible road.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Rendering_TerrainSeenUnderTheRoadTilesSitsBelowTheirTopFace()
+        {
+            yield return Boot();
+            GameObject terrain = _game.World.Terrain;
+            Mesh seen = terrain.GetComponent<MeshFilter>().sharedMesh;
+            Mesh driven = terrain.GetComponent<MeshCollider>().sharedMesh;
+            TerrainData data = _game.Level.terrain;
+
+            // the collision surface is the real height everywhere
+            Vector3[] drivenVertices = driven.vertices;
+            for (int i = 0; i < drivenVertices.Length; i += 7)
+            {
+                Vector3 v = drivenVertices[i];
+                Assert.Less(Mathf.Abs(v.y - TerrainBuilder.SampleHeight(data, v.x, v.z)), 0.001f, "collision surface at the real height near " + v.ToString("F1"));
+            }
+
+            // the rendered terrain on its own collider, so vehicles and props cannot answer the rays
+            var probeObject = new GameObject("TerrainProbe");
+            var probe = probeObject.AddComponent<MeshCollider>();
+            probe.sharedMesh = seen;
+            var tiles = new List<Transform>();
+            foreach (Transform tr in _game.World.Root.GetComponentsInChildren<Transform>(true))
+            {
+                // the tile is the parent of its asphalt part; the kit prefab also names the parts "rw_road_segment_8m__…"
+                if (tr.Find("rw_road_segment_8m__asphalt") != null)
+                {
+                    tiles.Add(tr);
+                }
+            }
+            Assert.Greater(tiles.Count, 0, "the level lays road tiles");
+            float lowestMiddle = float.MaxValue, lowestEdge = float.MaxValue;
+            try
+            {
+                foreach (Transform tile in tiles)
+                {
+                    Transform asphalt = tile.Find("rw_road_segment_8m__asphalt");
+                    float top = asphalt.GetComponent<MeshRenderer>().bounds.max.y;
+                    for (float dx = -2.9f; dx <= 2.91f; dx += 0.58f)
+                    {
+                        for (float dz = -3.9f; dz <= 3.91f; dz += 0.65f)
+                        {
+                            Vector3 p = tile.TransformPoint(new Vector3(dx, 0f, dz));
+                            float clearance = top - RenderedHeight(probe, p);
+                            if (Mathf.Abs(dx) <= 2f)
+                            {
+                                lowestMiddle = Mathf.Min(lowestMiddle, clearance);
+                            }
+                            else
+                            {
+                                lowestEdge = Mathf.Min(lowestEdge, clearance);
+                            }
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.Destroy(probeObject);
+            }
+            Debug.Log("[Test] road tiles " + tiles.Count + ": the terrain seen under them is " + lowestMiddle.ToString("0.000")
+                      + " m below their top face in the middle and " + lowestEdge.ToString("0.000") + " m at the edges");
+            Assert.GreaterOrEqual(lowestMiddle, 0.025f, "terrain seen under the middle of the tiles (needs 25 mm of clearance)");
+            Assert.GreaterOrEqual(lowestEdge, 0.008f, "terrain seen under the edges of the tiles (needs 8 mm of clearance)");
+        }
+
+        /// <summary>
+        /// The symptom of D-RENDER-1 as the player sees it: a camera movement far smaller than a pixel must not
+        /// change any but edge pixels. With coplanar road surfaces whole areas of road jumped between the tile's
+        /// dark asphalt and the terrain's grey.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel()
+        {
+            yield return Boot();
+            Camera cam = _game.Camera;
+            _game.Rig.enabled = false;
+            Vector3 stand = _game.World.Truck.transform.position + new Vector3(0f, 3.6f, -8.8f);
+            cam.transform.position = stand;
+            cam.transform.LookAt(_game.World.Truck.transform.position + new Vector3(0f, 1.2f, 8f));
+            var shotRt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+            Color32[] reference = Frame(cam, shotRt);
+            var nudges = new[]
+            {
+                new Vector3(0.0002f, 0f, 0f), new Vector3(0f, 0.0003f, 0.0002f), new Vector3(-0.0004f, -0.0001f, 0.0003f)
+            };
+            int most = 0;
+            string worst = "";
+            foreach (Vector3 nudge in nudges)
+            {
+                cam.transform.position = stand + nudge;
+                Color32[] moved = Frame(cam, shotRt);
+                int changed = 0;
+                for (int i = 0; i < reference.Length; i++)
+                {
+                    int d = Mathf.Max(Mathf.Abs(reference[i].r - moved[i].r),
+                        Mathf.Max(Mathf.Abs(reference[i].g - moved[i].g), Mathf.Abs(reference[i].b - moved[i].b)));
+                    if (d > 14)
+                    {
+                        changed++;
+                    }
+                }
+                if (changed > most)
+                {
+                    most = changed;
+                    worst = nudge.ToString("F5");
+                }
+            }
+            UnityEngine.Object.Destroy(shotRt);
+            _game.Rig.enabled = true;
+            float fraction = most / (float)reference.Length;
+            Debug.Log("[Test] road stability: " + most + " of " + reference.Length + " pixels changed by more than 14/255 after moving the camera by "
+                      + worst + " m (" + fraction.ToString("P2") + ")");
+            Assert.Less(fraction, 0.001f, "share of pixels that changed when the camera moved by " + worst + " m");
+        }
+
+        private static float RenderedHeight(Collider probe, Vector3 p)
+        {
+            foreach (RaycastHit h in Physics.RaycastAll(p + Vector3.up * 5f, Vector3.down, 50f))
+            {
+                if (h.collider == probe)
+                {
+                    return h.point.y;
+                }
+            }
+            Assert.Fail("no rendered terrain under " + p.ToString("F2"));
+            return float.NaN;
+        }
+
+        private static Color32[] Frame(Camera cam, RenderTexture target)
+        {
+            Render(cam, target);
+            var tex = new Texture2D(target.width, target.height, TextureFormat.RGBA32, false);
+            RenderTexture prev = RenderTexture.active;
+            RenderTexture.active = target;
+            tex.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+            RenderTexture.active = prev;
+            Color32[] px = tex.GetPixels32();
+            UnityEngine.Object.Destroy(tex);
+            return px;
+        }
+
         private static Vector3 Ground(Vector3 near)
         {
             RaycastHit hit;

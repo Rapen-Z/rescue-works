@@ -23,6 +23,24 @@ namespace RescueWorks
         public static readonly Color Gravel = Srgb("#A79B82");
         public static readonly Color Valley = Srgb("#4F7357");
 
+        /// <summary>Half width of the kit's road tile (rw_road_segment_8m is 6 m wide; its top face is at the tile's own height).</summary>
+        public const float RoadTileHalfWidth = 3f;
+
+        /// <summary>
+        /// How far the shelf that the camera sees sits below its real height under the road tiles. The level lays
+        /// the tiles on the flat shelf, so their top face and the shelf are the same plane: without this every
+        /// pixel of road showed whichever of the two won the depth comparison, and that flipped whenever the camera
+        /// moved by a fraction of a pixel (defect D-RENDER-1). Only the rendered mesh is lowered; the collision mesh
+        /// keeps the real height, so the wheels rest on the tiles' visible surface.
+        /// </summary>
+        public const float RoadTileDip = 0.04f;
+
+        /// <summary>
+        /// The same at the tile's edge. The mesh has a line a metre outside the tile and the guardrail posts stand
+        /// at 3.35 m, so the dip fades out over that metre instead of ending in a step.
+        /// </summary>
+        public const float RoadTileEdgeDip = 0.01f;
+
         private const float DenseMinX = -14f, DenseMaxX = 30f, DenseMinZ = -52f, DenseMaxZ = 52f;
         private const float DenseStep = 1f, CoarseStepX = 5f, CoarseStepZ = 7f;
 
@@ -30,6 +48,25 @@ namespace RescueWorks
         {
             Color c;
             return ColorUtility.TryParseHtmlString(hex, out c) ? c : Color.magenta;
+        }
+
+        /// <summary>
+        /// Depth of the lowered shelf at x: full under the middle of the road tile, a quarter of it at the tile's
+        /// edge, gone at the next mesh line outside it. Zero everywhere else.
+        /// </summary>
+        public static float ShelfDip(float x)
+        {
+            float a = Mathf.Abs(x);
+            if (a >= RoadTileHalfWidth + 1f)
+            {
+                return 0f;
+            }
+            if (a <= RoadTileHalfWidth - 1f)
+            {
+                return RoadTileDip;
+            }
+            float u = a - (RoadTileHalfWidth - 1f);    // 0 one metre inside the tile edge, 1 at the edge, 2 at the next mesh line
+            return u <= 1f ? Mathf.Lerp(RoadTileDip, RoadTileEdgeDip, u) : Mathf.Lerp(RoadTileEdgeDip, 0f, u - 1f);
         }
 
         public static float Smooth(float a, float b, float x)
@@ -283,8 +320,10 @@ namespace RescueWorks
         /// Builds the collision/render mesh and returns one flat colour per triangle (3 vertices each,
         /// in mesh order). Each facet is shaded from its own centroid and gets a small tonal jitter,
         /// which is what gives the low-poly terrain its faceted read.
+        /// With <paramref name="lowerShelfUnderRoad"/> the flat shelf is lowered under the road tiles
+        /// (see <see cref="ShelfDip"/>): that is the mesh for the camera, not for collision.
         /// </summary>
-        public static Mesh BuildMesh(TerrainData t, out Color[] facetColors)
+        public static Mesh BuildMesh(TerrainData t, out Color[] facetColors, bool lowerShelfUnderRoad = false)
         {
             EnsureAxes(t);
             float[] xs = _xs, zs = _zs;
@@ -300,10 +339,10 @@ namespace RescueWorks
                 for (int i = 0; i < nx - 1; i++)
                 {
                     float x0 = xs[i], x1 = xs[i + 1], z0 = zs[j], z1 = zs[j + 1];
-                    var p00 = new Vector3(x0, SampleHeight(t, x0, z0), z0);
-                    var p10 = new Vector3(x1, SampleHeight(t, x1, z0), z0);
-                    var p01 = new Vector3(x0, SampleHeight(t, x0, z1), z1);
-                    var p11 = new Vector3(x1, SampleHeight(t, x1, z1), z1);
+                    var p00 = Corner(t, x0, z0, lowerShelfUnderRoad);
+                    var p10 = Corner(t, x1, z0, lowerShelfUnderRoad);
+                    var p01 = Corner(t, x0, z1, lowerShelfUnderRoad);
+                    var p11 = Corner(t, x1, z1, lowerShelfUnderRoad);
                     // clockwise seen from above = front face in Unity
                     Put(verts, uvs, indices, ref k, t, p00, p01, p10);
                     Put(verts, uvs, indices, ref k, t, p10, p01, p11);
@@ -329,6 +368,17 @@ namespace RescueWorks
         {
             Color[] ignored;
             return BuildMesh(t, out ignored);
+        }
+
+        private static Vector3 Corner(TerrainData t, float x, float z, bool lowerShelf)
+        {
+            float y = SampleHeight(t, x, z);
+            // only the flat shelf carries road tiles; slopes, the bench and the ramp stay as they are
+            if (lowerShelf && Mathf.Abs(y) < 1e-5f)
+            {
+                y -= ShelfDip(x);
+            }
+            return new Vector3(x, y, z);
         }
 
         private static Color Shade(TerrainData t, Vector3 a, Vector3 b, Vector3 c, int i, int j, int tri)
