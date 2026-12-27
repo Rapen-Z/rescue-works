@@ -1,9 +1,9 @@
 # PROJECT_STATUS — Rescue Works
 
-- Updated UTC: 2026-12-27 02:50 UTC（本机 2026-12-26 18:50 PST）
+- Updated UTC: 2026-12-27 02:52 UTC（本机 2026-12-26 18:52 PST）
 - Engine / version / platform: Unity 6000.3.30f1 LTS（arm64 macOS）/ URP 17.3.0 / 目标平台 WebGL（IL2CPP、Brotli）；产品版本 0.1.0
 - Stable branch / SHA: `main` / `d08315a0324b1b2fb24ba0029031f7ff76282697`（基线标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`；其后 `main` 上只有记录状态用的提交）
-- Working branch / SHA: `work/t01-audit` / `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`（T01 审计提交）；其后是 G0 反馈修复 D-RENDER-1 的提交，最终 SHA 见 `git rev-parse work/t01-audit` 与任务回报
+- Working branch / SHA: `work/t01-audit` / `6a482cefff80396da9238f266cf5f40c37ff8874`（路面闪烁修复与证据；此前的 T01 审计提交是 `436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`；其后只有一个记录推送结果的提交，最终 SHA 见 `git rev-parse work/t01-audit` 与任务回报）
 - Remote push: `main` **PASS**；`work/t01-audit` **PASS**（远端 SHA 与本地一致）。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
 - Current stage / task / subtask: **S0 完成（T00 + T01）；停在 G0。用户验收中试玩发现路面逐帧闪烁（D-RENDER-1），已修复并重新交付，等用户继续验收**。没有开始 S1
 - Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 进行中（第 1 条反馈已处理）
@@ -20,6 +20,7 @@
 |---|---|---|---|
 | 2026-12-19 07:31 | `main`（`d08315a`）、标签 `t00-baseline` | PASS | `gh api repos/Rapen-Z/rescue-works/commits/main --jq .sha` 与本地一致 |
 | 2026-12-19 08:13 | `work/t01-audit`（`436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/t01-audit --jq '.commit.sha'` 与本地一致；其后推送的只改状态文件的提交同样核对一致，最终 SHA 见任务回报 |
+| 2026-12-27 02:52 | `work/t01-audit`（`6a482cefff80396da9238f266cf5f40c37ff8874`，路面闪烁修复 + 新构建的证据与文档） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/t01-audit --jq '.commit.sha'` 与本地一致；其后一个只改本文件的提交同样核对一致，最终 SHA 见任务回报 |
 
 ## Task board
 
