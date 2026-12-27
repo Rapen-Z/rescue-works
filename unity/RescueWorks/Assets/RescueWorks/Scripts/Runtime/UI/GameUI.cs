@@ -65,11 +65,11 @@ namespace RescueWorks
         private Sprite _marker;
 
         private TextMeshProUGUI _title, _objective, _hint, _tensionText, _overload, _timeText;
-        private TextMeshProUGUI _speedText, _lineText, _anchorText, _pulleyText, _modeLabel, _statusText;
+        private TextMeshProUGUI _speedText, _lineText, _anchorText, _pulleyText, _rampText, _modeLabel, _statusText;
         private Image _tensionFill, _damageCarFill, _damageTruckFill, _modeButtonImage;
         private Image _winchInKey, _winchOutKey;
         private GameObject _buildBar, _resultPanel, _pausePanel;
-        private readonly Image[] _toolButtons = new Image[4];
+        private readonly Image[] _toolButtons = new Image[5];
         private readonly Image[] _stars = new Image[3];
         private TextMeshProUGUI _resultTitle, _resultSub, _resultStats, _resultPrimaryLabel, _resultSecondaryLabel, _resultSecondary;
         private Image _resultPrimaryImage, _resultSecondaryImage;
@@ -78,7 +78,7 @@ namespace RescueWorks
         private RectTransform _markerLayer;
         private Canvas _canvas;
         private float _cacheTime = -1f, _cacheSpeed = -1f, _cacheLine = -1f, _cacheTension = -1f;
-        private int _cacheAnchors = -1, _cachePulleys = -1;
+        private int _cacheAnchors = -1, _cachePulleys = -1, _cacheRamps = -1;
         private string _cacheHint;
         private bool _cacheMode;
         private MissionState _lastState = MissionState.Running;
@@ -288,13 +288,16 @@ namespace RescueWorks
             // gear (bottom-left)
             float leftLift = touch ? 250f : 0f;
             RectTransform gear = Panel(root, "Gear", _panel, new Vector2(0f, 0f), new Vector2(0f, 0f),
-                new Vector2(24f, 24f + leftLift), new Vector2(300f, 122f), new Color(1f, 1f, 1f, 0.94f)).rectTransform;
+                new Vector2(24f, 24f + leftLift), new Vector2(300f, 172f), new Color(1f, 1f, 1f, 0.94f)).rectTransform;
             Image aIcon = Panel(gear, "AnchorIcon", _iconAnchor, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -12f), new Vector2(44f, 44f));
             aIcon.type = Image.Type.Simple;
             _anchorText = Text(gear, "AnchorCount", "", 22, Cream, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(66f, -18f), new Vector2(200f, 30f));
             Image pIcon = Panel(gear, "PulleyIcon", _iconWinch, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -62f), new Vector2(44f, 44f));
             pIcon.type = Image.Type.Simple;
             _pulleyText = Text(gear, "PulleyCount", "", 22, Cream, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(66f, -68f), new Vector2(200f, 30f));
+            Image rIcon = Panel(gear, "RampIcon", _iconAnchor, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -112f), new Vector2(44f, 44f));
+            rIcon.type = Image.Type.Simple;
+            _rampText = Text(gear, "RampCount", "", 22, Cream, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(66f, -118f), new Vector2(200f, 30f));
 
             // speed + winch keys (bottom-right)
             float rightLift = touch ? 250f : 0f;
@@ -323,12 +326,13 @@ namespace RescueWorks
             _noticePanel.SetActive(false);
 
             // build bar
-            _buildBar = Anchored(root, "BuildBar", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 94f), new Vector2(900f, 58f)).gameObject;
-            _toolButtons[0] = ToolButton(_buildBar.transform, "1  LINE", _iconWinch, -300f, 0);
-            _toolButtons[1] = ToolButton(_buildBar.transform, "2  ANCHOR", _iconAnchor, -150f, 1);
-            _toolButtons[2] = ToolButton(_buildBar.transform, "3  PULLEY", _iconWinch, 0f, 2);
-            _toolButtons[3] = ToolButton(_buildBar.transform, "4  REMOVE", _iconRetry, 150f, 3);
-            Image undo = ToolButton(_buildBar.transform, "Z  UNDO", _iconRetry, 300f, -1);
+            _buildBar = Anchored(root, "BuildBar", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 94f), new Vector2(1040f, 58f)).gameObject;
+            _toolButtons[0] = ToolButton(_buildBar.transform, "1  LINE", _iconWinch, -370f, 0);
+            _toolButtons[1] = ToolButton(_buildBar.transform, "2  ANCHOR", _iconAnchor, -222f, 1);
+            _toolButtons[2] = ToolButton(_buildBar.transform, "3  PULLEY", _iconWinch, -74f, 2);
+            _toolButtons[3] = ToolButton(_buildBar.transform, "4  REMOVE", _iconRetry, 74f, 3);
+            _toolButtons[4] = ToolButton(_buildBar.transform, "5  RAMP", _iconAnchor, 222f, 4);
+            Image undo = ToolButton(_buildBar.transform, "Z  UNDO", _iconRetry, 370f, -1);
             undo.GetComponent<Button>().onClick.AddListener(() => _game.Build.Undo());
 
             _statusText = Text(root, "Status", "", 20, Cream, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 160f), new Vector2(1100f, 30f), TextAlignmentOptions.Center, FontStyles.Bold);
@@ -497,6 +501,11 @@ namespace RescueWorks
                 _cachePulleys = g.Build.PulleysLeft;
                 _pulleyText.text = "Pulleys    " + _cachePulleys + " / " + g.Level.budget.pulley;
             }
+            if (_cacheRamps != g.Build.RampsLeft)
+            {
+                _cacheRamps = g.Build.RampsLeft;
+                _rampText.text = "Ramps      " + _cacheRamps + " / " + g.Level.budget.ramp;
+            }
 
             float t = g.Mission.Elapsed;
             if (Mathf.Abs(t - _cacheTime) >= 0.5f)
@@ -618,7 +627,7 @@ namespace RescueWorks
                 {
                     return "Click a pulley or a tow hook to extend the line - a tow hook finishes it.  Esc steps back.";
                 }
-                return "Click the winch on the back of the truck, then the car's tow hook.  Keys 2/3 plant an anchor and clip a pulley.  Drag RMB to orbit.";
+                return "Click the winch on the back of the truck, then the car's tow hook.  Keys 2/3/5: anchor, pulley, ramp (right-click turns it).  Drag RMB to orbit.";
             }
             WinchSystem w = g.Winch;
             if (w == null || !w.HasRope)

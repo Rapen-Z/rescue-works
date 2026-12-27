@@ -43,4 +43,8 @@
 | 2026-12-26 | T02 | 驾驶：15° 坡道停车 / 坡起（加驱动扭矩曲线）、平地起步 / 刹车 / 倒车实测、慢车与高速急转不翻、60 / 144 / 165 Hz 一致性（输入斜坡 + 真实播放循环）；翻车判定与提示、重试回出生点；传送后防倾杆不再用旧接触（D-PHYS-2，先红后绿 10.54 → 0.00 rad/s） | PASS（PlayMode 33 项：32 通过 + 1 忽略 D-SHADOW-1） | `evidence/T02/README.md`、`evidence/tests/playmode-18.xml`、`evidence/tests/red_teleport_kick_no_fix.xml` |
 | 2026-12-26 | T02 | 输入配置 `ControlMap`（一张表管按键、屏幕按钮、HUD 键名；去掉 Tab、不占浏览器按键；失焦 / 暂停释放输入）；镜头平滑 0.18 s；树冠遮挡时隐藏（D-CAM-1，Editor）；遥测加朝向、绞盘状态、遮挡数和工程模式的可点目标坐标 | PASS（EditMode 16/16，其中 `Controls_*` 4 项；`Camera_HidesATreeThatStandsBetweenItAndTheTruck`） | `evidence/tests/editmode-19.xml`、`evidence/T02/README.md` |
 | — | T02（浏览器） | 驾驶手感、镜头遮挡的观感、触屏按钮、录屏 | NOT_RUN（随 T05 的新构建一起做） | — |
+| 2026-12-26 | T04 | 坡道板成为可摆放的工程组件：工具键 5、预览（Valid / Invalid）、合法性（预算 2、坡度 ≤ 10°、净空 2.4 m、不与另一块板重叠）、右键转 15°、撤销 / 删除工具 / 清空器材后无残留；预览与点击同一个判断，8 个屏幕点位逐一核对；钢缆从板上绕过；两块板并排卡车开上去升高 0.36 m | PASS（PlayMode `BuildTests` 3 项） | `evidence/T04/README.md`、`evidence/tests/playmode-19.xml` |
+| 2026-12-26 | T04 | 直拉 vs 改向在同一辆车上对照：卡车出发位置离缺口 3.7 m 对 14.0 m；钢缆 1 段对 2 段（滑轮处折转 90.6°）；拉卡车的方向相差 93°（横着朝路外 vs 沿路）；两种都 3 星 | PASS（T04-01） | `evidence/T04/direct_vs_pulley.json` |
+| 2026-12-26 | T04 | Editor 侧：板占地按自身朝向比较（不按包围盒）、净空盒、坡道板预制体的凸包碰撞体与尺寸；工具键 5 | PASS（EditMode 20/20，其中 `ConstructionTests` 4 项） | `evidence/tests/editmode-20.xml` |
+| — | T04（浏览器） | 真实鼠标放板、右键转向、拒绝的几种情形、撤销与删除（`tools/web_smoke.py` 的坡道板段落） | NOT_RUN（等 T05 的 Web 构建） | — |
 | — | T06–T23 | 未开始。T17、T18 的部分内容在 P0 已有实现与证据，建议跳过实现但仍须验收（`CURRENT_STATE_AUDIT.md` §9） | NOT_STARTED | — |

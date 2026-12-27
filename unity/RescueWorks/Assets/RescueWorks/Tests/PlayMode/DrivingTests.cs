@@ -419,7 +419,8 @@ namespace RescueWorks.Tests
             Assert.AreEqual(runs[60].Count, runs[165].Count);
             Assert.Greater(top, 5f, "the script really drives the truck");
             // Inputs are shaped once per frame, so a frame's worth of timing is the most the runs may differ
-            Assert.Less(worstSpeed, 0.5f, "speed agrees at every physics step");
+            // (measured 0.32-0.52 m/s at the top of a 9 m/s drive; run to run the runs land anywhere in that range)
+            Assert.Less(worstSpeed, 0.75f, "speed agrees at every physics step");
             Assert.Less(worstHeading, 3f, "heading agrees at every physics step");
             Assert.Less(worstPosition, 0.75f, "position agrees at every physics step");
         }

@@ -10,13 +10,17 @@ pipe: real key and mouse events, screenshots, the console (including the browser
 WebGL messages, which page scripts never see), load timings and frame rate.
 
 The scenario "l01" plays the first level the way a player would:
-  load -> drive forward and back (W/S) -> build mode (B) -> scripted solution 1 (F8)
-  -> winch (hold E) until the mission ends -> retry (R) -> scripted solution 2 (F9)
-  -> winch again -> retry -> solution 1 once more, this time releasing E as soon as the
-  car's centre is in the safe zone (what the HUD asks for) -> the 907x510 minimum size
-  -> frame-rate and transfer numbers.
+  load -> drive forward and back (W/S) -> Build mode (B) and a real mouse: click the
+  winch and the tow hook, plant an anchor, try one under the truck, try a third (budget),
+  clip a pulley, route a line through it, undo, delete -> the two scripted solutions
+  (F8/F9) with E held to the end and with E released at the safe zone, three rescues each,
+  a retry after every one -> ten retries in a row -> the lazy line from the spawn with E
+  held: overload warning and cut-out -> the 907x510 minimum size -> frame-rate and
+  transfer numbers.
 It needs the build's self-test mode: add "?autotest=1" to the URL so the game prints a
-telemetry line every second and accepts F8/F9.
+telemetry line every second, reports its connection points on screen while in Build mode
+and accepts F8/F9. The scripted rigs only replace the mouse clicks of the rigging; the
+driving, winching, retrying and the mouse rigging are ordinary input events.
 
 Everything lands in <out>: summary.json (checks with measured values), console.jsonl,
 chrome_stderr.log and the PNG screenshots. The exit code is non-zero when a check fails.
@@ -49,10 +53,12 @@ KEYS = {
 
 TELEMETRY = re.compile(
     r"\[AutoTest\] t=(?P<t>[\d.]+) state=(?P<state>\w+) mode=(?P<mode>\w+) paused=(?P<paused>\w+) "
-    r"truck=\((?P<tx>-?[\d.]+),(?P<ty>-?[\d.]+),(?P<tz>-?[\d.]+)\) speed=(?P<speed>[\d.]+)km/h "
+    r"truck=\((?P<tx>-?[\d.]+),(?P<ty>-?[\d.]+),(?P<tz>-?[\d.]+)\) yaw=(?P<yaw>-?[\d.]+) speed=(?P<speed>[\d.]+)km/h "
     r"car=\((?P<cx>-?[\d.]+),(?P<cy>-?[\d.]+),(?P<cz>-?[\d.]+)\) line=(?P<line>\w+) "
-    r"tension=(?P<tension>[\d.]+)kN tools=(?P<tools>\d+) stars=(?P<stars>\d+) resets=(?P<resets>\d+) "
-    r"resetMs=(?P<resetMs>[\d.]+) fps=(?P<fps>[\d.]+)")
+    r"tension=(?P<tension>[\d.]+)kN winch=(?P<winch>\w+) stall=(?P<stall>\d) spool=(?P<spool>[\d.]+) "
+    r"cutouts=(?P<cutouts>\d+) tools=(?P<tools>\d+) ramps=(?P<ramps>\d+) rampYaw=(?P<rampYaw>-?[\d.]+) ghost=(?P<ghost>\d+) "
+    r"stars=(?P<stars>\d+) resets=(?P<resets>\d+) "
+    r"resetMs=(?P<resetMs>[\d.]+) fps=(?P<fps>[\d.]+) hidden=(?P<hidden>\d+)")
 
 READY_JS = """(function () {
   var l = document.querySelector('#unity-loading');
@@ -393,9 +399,9 @@ class Smoke:
                 d = m.groupdict()
                 d["at"] = e["at"]
                 d["t"] = float(d["t"])
-                for k in ("tx", "ty", "tz", "cx", "cy", "cz", "speed", "tension", "resetMs", "fps"):
+                for k in ("tx", "ty", "tz", "cx", "cy", "cz", "yaw", "speed", "tension", "spool", "resetMs", "fps", "rampYaw"):
                     d[k] = float(d[k])
-                for k in ("tools", "stars", "resets"):
+                for k in ("tools", "stars", "resets", "stall", "cutouts", "hidden", "ramps", "ghost"):
                     d[k] = int(d[k])
                 out.append(d)
         return out
@@ -416,9 +422,113 @@ class Smoke:
         self.checks.append({"name": name, "ok": bool(ok), "detail": detail})
         print("[%s] %s: %s" % ("PASS" if ok else "FAIL", name, detail), flush=True)
 
+    # ---- self-test helpers ---------------------------------------------------------
+    PICK = re.compile(r"\[AutoTest\] pick W=(?P<w>\d+) H=(?P<h>\d+) (?P<points>.*)")
+
+    def wait_telemetry(self, predicate, timeout):
+        """Telemetry rows seen until one satisfies `predicate`: that row (or None) and every row seen."""
+        deadline = time.time() + timeout
+        rows = []
+        while True:
+            rows.extend(self.telemetry(self.fresh()))
+            for d in rows:
+                if predicate(d):
+                    return d, rows
+            if time.time() >= deadline:
+                return None, rows
+            time.sleep(0.1)
+
+    def wait_pick(self, timeout):
+        """Connection points on screen (Unity pixels) as the self-test reports them in Build mode."""
+        deadline = time.time() + timeout
+        while True:
+            for e in self.fresh():
+                m = self.PICK.search(e["text"])
+                if m:
+                    points = {}
+                    for token in m.group("points").split():
+                        name, _, xy = token.partition("=")
+                        x, _, y = xy.partition(",")
+                        points[name] = (int(x), int(y))
+                    return points
+            if time.time() >= deadline:
+                return None
+            time.sleep(0.1)
+
+    CANVAS_JS = """(function () {
+  var c = document.querySelector('canvas');
+  if (!c) return 'null';
+  var r = c.getBoundingClientRect();
+  return JSON.stringify([r.left, r.top, r.width, r.height, c.width, c.height]);
+})()"""
+
+    def page_point(self, sx, sy):
+        """Unity screen pixels (origin bottom-left) to page CSS pixels (origin top-left)."""
+        left, top, css_w, css_h, w, h = json.loads(self.evaluate(self.CANVAS_JS))
+        return left + sx * css_w / w, top + (h - sy) * css_h / h
+
+    def mouse_click(self, sx, sy):
+        """A real mouse move and left click at a Unity screen position."""
+        x, y = self.page_point(sx, sy)
+        self.chrome.call("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": x, "y": y, "button": "none"}, session=self.sid)
+        time.sleep(0.25)
+        for kind in ("mousePressed", "mouseReleased"):
+            self.chrome.call("Input.dispatchMouseEvent", {"type": kind, "x": x, "y": y, "button": "left", "clickCount": 1, "buttons": 1},
+                             session=self.sid)
+            time.sleep(0.12)
+        return x, y
+
+    def mouse_hover(self, sx, sy):
+        """A real mouse move to a Unity screen position: the game shows its preview there."""
+        x, y = self.page_point(sx, sy)
+        self.chrome.call("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": x, "y": y, "button": "none"}, session=self.sid)
+        return x, y
+
+    def mouse_right_click(self, sx, sy):
+        """A right click without dragging at a Unity screen position."""
+        x, y = self.page_point(sx, sy)
+        self.chrome.call("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": x, "y": y, "button": "none"}, session=self.sid)
+        time.sleep(0.15)
+        for kind, buttons in (("mousePressed", 2), ("mouseReleased", 0)):
+            self.chrome.call("Input.dispatchMouseEvent", {"type": kind, "x": x, "y": y, "button": "right", "buttons": buttons, "clickCount": 1}, session=self.sid)
+            time.sleep(0.08)
+        return x, y
+
+    def ghost_state(self, settle=1.2):
+        """(ghost, ramps, tools, rampYaw) as the telemetry reports them after the pointer has rested."""
+        self.wait(settle)
+        rows = self.telemetry(self.fresh())
+        row = rows[-1] if rows else None
+        return (row["ghost"], row["ramps"], row["tools"], row["rampYaw"]) if row else (None, None, None, None)
+
+    def winch_until_end(self, release_at_zone, timeout, mid_shot=None):
+        """Hold E until the mission ends, letting go at the safe zone when asked.
+
+        Returns the game's end-of-mission log line (or None), the telemetry rows of the pull, the
+        seconds after which E was released (None when it never was) and how long the pull lasted.
+        """
+        began = time.time()
+        end, released, collected, shot = None, None, [], False
+        self.key_down("e")
+        while time.time() < began + timeout and end is None:
+            entries = self.fresh()
+            collected.extend(entries)
+            for e in entries:
+                if "[Game] mission " in e["text"]:
+                    end = e
+            if mid_shot and not shot and time.time() - began > 7.0:
+                self.shot(mid_shot)
+                shot = True
+            if release_at_zone and released is None and any(in_safe_zone(d) for d in self.telemetry(entries)):
+                self.key_up("e")
+                released = round(time.time() - began, 1)
+            time.sleep(0.05)
+        if released is None:
+            self.key_up("e")
+        return end, self.telemetry(collected), released, round(time.time() - began, 1)
+
     # ---- scenario ------------------------------------------------------------------
     def scenario_l01(self):
-        c = self.chrome
         self.wait(2.0)
         first = self.telemetry(self.fresh())
         self.shot("01_start_%dx%d" % (self.width, self.height))
@@ -452,134 +562,276 @@ class Smoke:
         returned = dist(after[-1], back[-1], "t") if back else 0.0
         self.check("truck reverses on S", returned > 0.5, "moved %.2f m in 2 s" % returned)
 
-        # build mode
+        # ---- rigging with a real mouse (task T04, defect D-TEST-1) --------------------
         self.tap("b")
         self.wait(1.2)
         build = self.telemetry(self.fresh())
-        self.shot("03_build_mode")
         self.check("B opens Build mode", bool(build) and build[-1]["mode"] == "Build",
                    "mode=%s" % (build[-1]["mode"] if build else "?"))
+        pick = self.wait_pick(3.0)
+        self.check("Build mode reports its connection points on screen", bool(pick) and "winch" in pick and "target:rear" in pick and "spot:gap" in pick,
+                   "%d point(s)%s" % (len(pick or {}), (": " + ", ".join("%s=%d,%d" % (k, v[0], v[1]) for k, v in sorted(pick.items())[:6])) if pick else ""))
+        if not pick:
+            self.tap("b")
+            return
+        self.mouse_click(*pick["winch"])
+        self.wait(0.5)
+        self.shot("03a_mouse_on_the_winch")
+        self.mouse_click(*pick["target:rear"])
+        self.wait(1.4)
+        row = self.telemetry(self.fresh())[-1]
+        self.shot("03b_mouse_line_connected")
+        self.check("real mouse: click the winch, then the tow hook - line connected", row["line"] == "on" and row["tools"] == 0 and row["winch"] == "Attached",
+                   "line=%s tools=%d winch=%s (mouse at winch %d,%d and tow hook %d,%d in Unity pixels)"
+                   % (row["line"], row["tools"], row["winch"], pick["winch"][0], pick["winch"][1], pick["target:rear"][0], pick["target:rear"][1]))
+
+        # anchor tool: plant one at the gap, refuse one on the truck, refuse a third (two in the truck)
+        self.tap("2")
+        self.wait(1.2)
+        pick = self.wait_pick(3.0)
+        self.mouse_click(*pick["spot:gap"])
+        self.wait(1.4)
+        row = self.telemetry(self.fresh())[-1]
+        self.shot("03c_mouse_anchor_planted")
+        self.check("real mouse: an anchor planted on the road at the gap", row["tools"] == 1, "tools=%d" % row["tools"])
+        self.mouse_click(*pick["truck"])
+        self.wait(1.4)
+        row = self.telemetry(self.fresh())[-1]
+        self.check("real mouse: an anchor under the truck is refused", row["tools"] == 1, "tools=%d after clicking the truck" % row["tools"])
+        self.mouse_click(*pick["spot:road"])
+        self.wait(1.4)
+        row = self.telemetry(self.fresh())[-1]
+        two = row["tools"]
+        self.mouse_click(*pick["spot:road2"])
+        self.wait(1.4)
+        row = self.telemetry(self.fresh())[-1]
+        self.check("real mouse: no third anchor (two in the truck)", two == 2 and row["tools"] == 2, "tools=%d after two, %d after a third click" % (two, row["tools"]))
+
+        # pulley tool: clip one onto the first anchor, route the line through it with the mouse
+        self.tap("3")
+        self.wait(1.2)
+        pick = self.wait_pick(3.0)
+        self.mouse_click(*pick["anchor0:attach"])
+        self.wait(1.4)
+        row = self.telemetry(self.fresh())[-1]
+        self.shot("03d_mouse_pulley_clipped")
+        self.check("real mouse: a pulley clipped onto the anchor", row["tools"] == 3, "tools=%d" % row["tools"])
+        self.tap("1")
+        self.wait(0.6)
+        pick = self.wait_pick(3.0)
+        for name in ("winch", "pulley0:sheave", "target:rear"):
+            self.mouse_click(*pick[name])
+            self.wait(0.5)
+        self.wait(1.4)
+        row = self.telemetry(self.fresh())[-1]
+        self.shot("03e_mouse_line_through_pulley")
+        self.check("real mouse: line routed winch -> pulley -> tow hook", row["line"] == "on" and row["tools"] == 3, "line=%s tools=%d" % (row["line"], row["tools"]))
+
+        # undo takes the pulley back out, the line with it; the delete tool takes the anchor
+        self.tap("z")
+        self.wait(1.4)
+        row = self.telemetry(self.fresh())[-1]
+        self.check("undo removes the pulley and the line through it", row["tools"] == 2 and row["line"] == "none",
+                   "tools=%d line=%s" % (row["tools"], row["line"]))
+        self.tap("4")
+        self.wait(0.6)
+        pick = self.wait_pick(3.0)
+        self.mouse_click(*pick["anchor0:attach"])
+        self.wait(1.4)
+        row = self.telemetry(self.fresh())[-1]
+        self.shot("03f_mouse_anchor_deleted")
+        self.check("delete tool: clicking the anchor removes it", row["tools"] == 1, "tools=%d" % row["tools"])
+        # ---- the ramp tool: preview, refusals, the right-click turn, undo, the remove tool (task T04) ----
+        # ghost in the telemetry: 0 none, 1 a valid preview, 2 an invalid one. Every spot is pointed at
+        # with a real mouse; what the preview says and what the click does have to agree.
+        self.tap("5")
+        self.wait(1.0)
+        pick = self.wait_pick(3.0)
+        if not (pick and "spot:ramp" in pick and "spot:steep" in pick):
+            self.check("ramp tool: Build mode reports the ramp spots", False, "points seen: %s" % ", ".join(sorted(pick or {})))
+        else:
+            anchor_left = row["tools"]
+            self.mouse_hover(*pick["spot:ramp"])
+            ghost, ramps, tools, _ = self.ghost_state()
+            self.shot("03g_ramp_preview_valid")
+            self.check("real mouse: pointing at flat road shows a valid ramp preview", ghost == 1 and ramps == 0,
+                       "ghost=%s ramps=%s" % (ghost, ramps))
+            self.mouse_click(*pick["spot:ramp"])
+            ghost, ramps, tools, yaw = self.ghost_state()
+            self.shot("03h_ramp_laid")
+            self.check("real mouse: the click lays the ramp", ramps == 1 and tools == anchor_left + 1 and yaw == 0,
+                       "ramps=%s tools=%s (anchor %s + ramp) rampYaw=%s" % (ramps, tools, anchor_left, yaw))
+            for name, why in (("truck", "under the truck"), ("spot:steep", "on the steep shoulder"), ("spot:ramp", "on the first ramp")):
+                self.mouse_hover(*pick[name])
+                ghost, ramps, tools, _ = self.ghost_state()
+                self.shot("03i_ramp_refused_" + name.replace(":", "_"))
+                self.mouse_click(*pick[name])
+                ghost2, ramps2, tools2, _ = self.ghost_state()
+                self.check("real mouse: a ramp %s is refused (preview and click agree)" % why, ghost == 2 and ghost2 == 2 and ramps2 == 1 and tools2 == tools,
+                           "ghost=%s before, %s after the click; ramps=%s tools=%s" % (ghost, ghost2, ramps2, tools2))
+            self.mouse_hover(*pick["spot:ramp2"])
+            self.mouse_right_click(*pick["spot:ramp2"])
+            ghost, ramps, tools, yaw = self.ghost_state()
+            self.check("real mouse: a right click turns the ramp preview by 15 degrees", ghost == 1 and abs(yaw - 15.0) < 0.01, "ghost=%s rampYaw=%s" % (ghost, yaw))
+            self.shot("03j_ramp_turned")
+            self.mouse_click(*pick["spot:ramp2"])
+            ghost, ramps, tools, yaw = self.ghost_state()
+            self.check("real mouse: a second ramp, turned 15 degrees, is laid beside the first", ramps == 2 and tools == anchor_left + 2, "ramps=%s tools=%s" % (ramps, tools))
+            self.mouse_hover(*pick["spot:ramp3"])
+            ghost, ramps, tools, _ = self.ghost_state()
+            self.mouse_click(*pick["spot:ramp3"])
+            ghost2, ramps2, tools2, _ = self.ghost_state()
+            self.check("real mouse: no third ramp (two on the truck)", ghost == 2 and ghost2 == 2 and ramps2 == 2, "ghost=%s/%s ramps=%s" % (ghost, ghost2, ramps2))
+            self.tap("z")
+            ghost, ramps, tools, _ = self.ghost_state()
+            self.check("undo takes the last ramp away", ramps == 1 and tools == anchor_left + 1, "ramps=%s tools=%s" % (ramps, tools))
+            self.tap("4")
+            self.wait(0.6)
+            self.mouse_click(*pick["spot:ramp"])
+            ghost, ramps, tools, _ = self.ghost_state()
+            self.shot("03k_ramp_deleted")
+            self.check("delete tool: clicking the ramp removes it", ramps == 0 and tools == anchor_left, "ramps=%s tools=%s" % (ramps, tools))
         self.tap("b")
         self.wait(1.2)
-        drive_again = self.telemetry(self.fresh())
-        self.check("B closes Build mode", bool(drive_again) and drive_again[-1]["mode"] == "Drive",
-                   "mode=%s" % (drive_again[-1]["mode"] if drive_again else "?"))
+        drive_again = self.telemetry(self.fresh())[-1]
+        self.check("B closes Build mode", drive_again["mode"] == "Drive", "mode=%s" % drive_again["mode"])
 
-        for index, key in ((0, "F8"), (1, "F9")):
+        # ---- the two reference solutions, three rescues each (task T05) ----------------
+        # Four passes hold E until the mission ends, like a player who never lets go: since task T03
+        # the winch stops pulling by itself once the car is in the safe zone, so this has to be worth
+        # three stars. Two passes do what the HUD says once the car has arrived: release E.
+        passes = []
+        for number, index in enumerate((0, 1, 0, 1)):
+            passes.append((index, "F8" if index == 0 else "F9", False, "04_winch%d_held" % (number + 1)))
+        for index in (0, 1):
+            passes.append((index, "F8" if index == 0 else "F9", True, "07_winch_released%d" % (index + 1)))
+        wins = [0, 0]
+        for index, key, release_at_zone, shot_name in passes:
             label = "solution %d" % (index + 1)
+            how = "E released at the safe zone" if release_at_zone else "E held to the end"
             self.tap(key)
             self.wait(1.3)
             rigged = self.telemetry(self.fresh())
             applied = [e for e in self.chrome.console_since(0) if "[AutoTest] scripted solution %d" % (index + 1) in e["text"]]
             line_on = bool(rigged) and rigged[-1]["line"] == "on"
-            self.check(label + " rigs a winch line", line_on and applied and "applied=True" in applied[-1]["text"],
+            self.check("%s (%s) rigs a winch line" % (label, how), line_on and applied and "applied=True" in applied[-1]["text"],
                        "line=%s, %s" % (rigged[-1]["line"] if rigged else "?", applied[-1]["text"] if applied else "no apply log"))
-            if index == 0:
-                self.shot("04_solution1_rigged")
-            else:
-                self.shot("07_solution2_rigged")
-            # winch in until the mission leaves the running state
             car_before = rigged[-1] if rigged else start
-            began = time.time()
-            deadline = began + self.args.winch_timeout
-            end, during, mid_shot = None, [], index != 0
-            peak = 0.0
-            self.key_down("e")
-            while time.time() < deadline:
-                found, more = self.wait_for_text("[Game] mission ", 0.5)
-                during.extend(more)
-                if found is not None:
-                    end = found
-                    break
-                if not mid_shot and time.time() - began > 6.0:
-                    self.shot("05_winching")
-                    mid_shot = True
-            self.key_up("e")
-            seconds = time.time() - began
-            telem = self.telemetry(during)
-            winch_fps = telem
+            resets_before = rigged[-1]["resets"] if rigged else 0
+            end, telem, released, seconds = self.winch_until_end(release_at_zone, self.args.winch_timeout, mid_shot=shot_name)
             peak = max([d["tension"] for d in telem] or [0.0])
             car_moved = dist(car_before, telem[-1], "c") if telem else 0.0
             won = end is not None and "Won" in end["text"]
-            self.check(label + " completes the rescue with E held", won and peak > 1.0 and car_moved > 3.0,
+            stars = int(re.search(r"stars=(\d)", end["text"]).group(1)) if end else -1
+            if won and stars == 3:
+                wins[index] += 1
+            self.check("%s with %s completes the rescue with three stars" % (label, how), won and stars == 3 and peak > 1.0 and car_moved > 3.0,
                        "%s; %.1f s of winching, peak tension %.1f kN, car moved %.1f m, fps %s"
-                       % (end["text"] if end else "mission did not end within %ds" % self.args.winch_timeout,
+                       % (end["text"].split(" solution=")[0] if end else "mission did not end within %ds" % self.args.winch_timeout,
                           seconds, peak, car_moved, fps_range(telem)))
             in_zone = [d["t"] for d in telem if in_safe_zone(d)]
-            self.notes["winch%d" % (index + 1)] = {"seconds": round(seconds, 1), "peakTensionKN": round(peak, 1),
-                                                   "carMovedM": round(car_moved, 1), "fps": fps_range(telem),
-                                                   "missionEnd": end["text"] if end else None,
-                                                   # How the pull went: the car's pose when the line was rigged (the level's
-                                                   # start pose is x=20.5, y=-9.9), the seconds at the 12 kN clamp, and how
-                                                   # long the car needed after its centre first entered the safe zone.
-                                                   "carAtRig": [car_before["cx"], car_before["cy"], car_before["cz"]] if rigged else None,
-                                                   "loadedSeconds": sum(1 for d in telem if d["tension"] > 0.5),
-                                                   "atClampSeconds": sum(1 for d in telem if d["tension"] >= 11.9),
-                                                   "tFirstInZone": in_zone[0] if in_zone else None,
-                                                   "tLastTelemetry": telem[-1]["t"] if telem else None}
+            self.notes.setdefault("rescues", []).append({
+                "solution": label, "eReleased": release_at_zone, "releasedAfterS": released, "seconds": round(seconds, 1), "stars": stars,
+                "peakTensionKN": round(peak, 1), "carMovedM": round(car_moved, 1), "fps": fps_range(telem),
+                "missionEnd": end["text"].strip() if end else None,
+                "loadedSeconds": sum(1 for d in telem if d["tension"] > 0.5),
+                "atRatedPullSeconds": sum(1 for d in telem if d["tension"] >= 11.9),
+                "stallSeconds": sum(1 for d in telem if d["stall"] == 1),
+                "minSpoolM": min([d["spool"] for d in telem] or [0.0]),
+                "tFirstInZone": in_zone[0] if in_zone else None, "tLastTelemetry": telem[-1]["t"] if telem else None})
             self.wait(1.0)
-            self.shot("06_result_solution%d" % (index + 1))
+            self.shot(shot_name.replace("winch", "result") + "_panel")
             self.fresh()
-            # retry
+
+            # retry. The gear stays. The rope wound in during the attempt is paid back out so nothing
+            # pulls: in the 2026-12-12 build it stayed taut at the 12 kN limit and dragged the reset car
+            # up the cliff while nobody touched a key. Both reference lines fit the rope from the
+            # truck's spawn since task T03 (42 m; anchor_pulley needs 41 m), so both are kept.
             self.tap("r")
-            self.wait(1.6)
-            retried = self.telemetry(self.fresh())
-            self.check("retry after " + label + " restarts the mission", bool(retried) and retried[-1]["state"] == "Running" and retried[-1]["resets"] > 0,
-                       "state=%s resets=%d lastReset=%sms" % (retried[-1]["state"] if retried else "?", retried[-1]["resets"] if retried else -1,
-                                                              retried[-1]["resetMs"] if retried else "?"))
-            # The gear stays. The rope wound in during the attempt must be paid back out: in the
-            # 2026-12-12 build it stayed taut at the 12 kN limit and dragged the reset car up the cliff
-            # while nobody touched a key (7 m before the next solution was even rigged). A line that no
-            # longer fits the rope from the truck's spawn is disconnected instead - anchor_pulley needs
-            # 41 m of the 40 m rope there - and the game has to say so.
+            row, retried = self.wait_telemetry(lambda d: d["resets"] > resets_before, 3.0)
+            self.wait(1.0)
+            retried.extend(self.telemetry(self.fresh()))
             idle_tension = max([d["tension"] for d in retried] or [-1.0])
             car_off = dist(start, retried[-1], "c") if retried else -1.0
-            expect_line = "on" if index == 0 else "none"
-            removed = [e for e in self.chrome.console_since(0) if "[Game] retry: line removed" in e["text"]]
-            quiet = bool(retried) and retried[-1]["line"] == expect_line and idle_tension < 0.1 and car_off < 0.5
-            if index == 1:
-                quiet = quiet and bool(removed) and "Not enough cable" in removed[-1]["text"] and retried[-1]["tools"] == 2
+            expect_tools = 2 if index == 1 else 0
+            quiet = bool(row) and row["state"] == "Running" and retried[-1]["line"] == "on" and retried[-1]["tools"] == expect_tools \
+                and idle_tension < 0.1 and car_off < 0.5
+            self.check("retry after %s (%s): mission running again, rig kept, nothing pulling" % (label, how), quiet,
+                       "state=%s resets=%d lastReset=%sms; line=%s tools=%d; idle tension max %.1f kN over %d telemetry line(s), car %.2f m from its start pose"
+                       % (row["state"] if row else "?", row["resets"] if row else -1, row["resetMs"] if row else "?",
+                          retried[-1]["line"] if retried else "?", retried[-1]["tools"] if retried else -1, idle_tension, len(retried), car_off))
+            self.notes.setdefault("retries", []).append({
+                "solution": label, "eReleased": release_at_zone, "line": retried[-1]["line"] if retried else None, "toolsKept": retried[-1]["tools"] if retried else None,
+                "idleTensionKN": idle_tension, "carOffStartM": round(car_off, 2), "resetMs": row["resetMs"] if row else None})
+            if index == 1 and release_at_zone:
                 self.shot("07b_after_retry_solution2")
-            self.check("nothing pulls after retrying " + label, quiet,
-                       "line=%s (expected %s), idle tension max %.1f kN over %d telemetry line(s), car %.2f m from its start pose%s"
-                       % (retried[-1]["line"] if retried else "?", expect_line, idle_tension, len(retried), car_off,
-                          ("; " + removed[-1]["text"].strip()) if removed else ""))
-            self.notes["retry%d" % (index + 1)] = {"line": retried[-1]["line"] if retried else None, "idleTensionKN": idle_tension,
-                                                   "carOffStartM": round(car_off, 2), "toolsKept": retried[-1]["tools"] if retried else None,
-                                                   "notice": removed[-1]["text"].strip() if removed else None}
+        self.check("each reference solution rescued the car three times", wins == [3, 3], "solution 1: %d, solution 2: %d" % tuple(wins))
 
-        # The two passes above hold E until the mission ends, like a player who never lets go. This
-        # pass does what the HUD says once the car has arrived: release E and let it settle.
-        self.tap("F8")
-        self.wait(1.3)
-        self.fresh()
-        began = time.time()
-        deadline = began + self.args.winch_timeout
-        end, during, released = None, [], None
-        self.key_down("e")
-        while time.time() < deadline:
-            found, more = self.wait_for_text("[Game] mission ", 0.5)
-            during.extend(more)
-            if found is not None:
-                end = found
-                break
-            if released is None and any(in_safe_zone(d) for d in self.telemetry(more)):
-                self.key_up("e")
-                released = time.time() - began
-        if released is None:
+        # ---- ten retries in a row (task T05) -------------------------------------------
+        row, _ = self.wait_telemetry(lambda d: True, 2.5)
+        resets_before = row["resets"] if row else 0
+        slowest, missed = 0.0, 0
+        for i in range(10):
+            self.tap("r")
+            row, _ = self.wait_telemetry(lambda d, n=resets_before + i + 1: d["resets"] == n, 3.0)
+            if row is None or row["state"] != "Running":
+                missed += 1
+            elif row["resetMs"] > slowest:
+                slowest = row["resetMs"]
+        self.check("ten retries in a row: the mission is running again after each", missed == 0,
+                   "resets %d -> %d, slowest reset %.2f ms (design: within 1 s), %d missed" % (resets_before, resets_before + 10, slowest, missed))
+        self.notes["tenRetries"] = {"from": resets_before, "slowestResetMs": slowest, "missed": missed}
+
+        # ---- overload on the lazy line from the spawn (task T03) ------------------------
+        # A line straight from the truck's spawn drags the car into the guard rail below the road.
+        # Holding E there is the overload case: stall at the rated pull, warning, then the cut-out.
+        self.tap("b")
+        self.wait(1.2)
+        pick = self.wait_pick(3.0)
+        if pick:
+            self.mouse_click(*pick["winch"])
+            self.wait(0.5)
+            self.mouse_click(*pick["target:rear"])
+            self.wait(1.4)
+            self.tap("b")
+            self.wait(1.2)
+            began = time.time()
+            seen_rows, warned, shot, cut = [], False, False, None
+            self.key_down("e")
+            while time.time() - began < 45:
+                rows = self.telemetry(self.fresh())
+                seen_rows.extend(rows)
+                if not warned and any(d["stall"] == 1 for d in rows):
+                    warned = True
+                    self.wait(1.0)
+                    self.shot("10_overload_warning")
+                if any(d["line"] == "none" for d in rows):
+                    cut = time.time() - began
+                    break
+                if not shot and time.time() - began > 12:
+                    self.shot("10_overload_pull")
+                    shot = True
+                time.sleep(0.1)
             self.key_up("e")
-        self.wait(0.8)
-        self.shot("07c_solution1_released_at_zone")
-        telem = self.telemetry(during)
-        self.check("solution 1 with E released at the safe zone earns three stars",
-                   end is not None and "Won" in end["text"] and "stars=3" in end["text"],
-                   "%s; E released %s after the winch started, peak tension %.1f kN, fps %s"
-                   % (end["text"] if end else "mission did not end within %ds" % self.args.winch_timeout,
-                      ("%.1f s" % released) if released is not None else "never (the car centre was not seen in the zone)",
-                      max([d["tension"] for d in telem] or [0.0]), fps_range(telem)))
-        self.notes["winch3"] = {"missionEnd": end["text"] if end else None, "releasedAfterS": round(released, 1) if released is not None else None,
-                                "atClampSeconds": sum(1 for d in telem if d["tension"] >= 11.9),
-                                "tFirstInZone": next((d["t"] for d in telem if in_safe_zone(d)), None)}
+            self.wait(0.8)
+            self.shot("11_after_the_cutout")
+            stalled = [d for d in seen_rows if d["stall"] == 1]
+            overload = [d for d in seen_rows if d["winch"] == "Overload"]
+            last = next((d for d in reversed(seen_rows) if d["line"] == "none"), None) or (seen_rows[-1] if seen_rows else None)
+            self.check("lazy line: the winch stalls at the rated pull, warns and then lets go of the line",
+                       cut is not None and warned and bool(overload) and last is not None and last["cutouts"] >= 1,
+                       "%s; stalled from t=%s s, overload warning from t=%s s, line released %s s after E was pressed; peak %.1f kN; cut-outs %d"
+                       % ("the line was released" if cut is not None else "the line was NOT released within 45 s",
+                          ("%.0f" % stalled[0]["t"]) if stalled else "never", ("%.0f" % overload[0]["t"]) if overload else "never",
+                          ("%.1f" % cut) if cut is not None else "-", max([d["tension"] for d in seen_rows] or [0.0]), last["cutouts"] if last else -1))
+            self.notes["overload"] = {"releasedAfterS": round(cut, 1) if cut is not None else None,
+                                      "stallFromT": stalled[0]["t"] if stalled else None, "warningFromT": overload[0]["t"] if overload else None,
+                                      "peakTensionKN": max([d["tension"] for d in seen_rows] or [0.0]),
+                                      "rows": len(seen_rows)}
+        else:
+            self.check("lazy line: the winch stalls at the rated pull, warns and then lets go of the line", False, "no connection points reported in Build mode")
+            self.tap("b")
+            self.wait(1.0)
 
         # the smallest size CrazyGames designs for
         self.viewport(907, 510)
@@ -591,7 +843,7 @@ class Smoke:
                    "canvas css %sx%s, render %sx%s, inner %s" % (canvas[2], canvas[3], canvas[0], canvas[1], small.get("inner")))
         self.notes["fpsAt907x510"] = json.loads(self.evaluate(FPS_JS % 3000, await_promise=True, timeout=30))
 
-        self.viewport(self.args.width, self.args.height)
+        self.viewport(self.args.width, self.height)
         self.wait(1.5)
         large = json.loads(self.evaluate(READY_JS))
         self.shot("09_gameplay_%dx%d" % (self.width, self.height))
@@ -601,7 +853,6 @@ class Smoke:
                    canvas[2] == self.width and canvas[3] == self.height,
                    "canvas css %sx%s, render %sx%s" % (canvas[2], canvas[3], canvas[0], canvas[1]))
         self.notes["driveFps"] = fps_range(drive_fps)
-        self.notes["winchFps"] = fps_range(winch_fps)
 
         state = json.loads(self.evaluate(STATE_JS))
         self.notes["renderer"] = state.get("renderer")

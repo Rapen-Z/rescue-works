@@ -129,7 +129,7 @@ namespace RescueWorks
 
             Build = new GameObject("BuildSystem").AddComponent<BuildSystem>();
             Build.transform.SetParent(transform, false);
-            Build.Budget = new BudgetData { anchor = Level.budget.anchor, pulley = Level.budget.pulley };
+            Build.Budget = new BudgetData { anchor = Level.budget.anchor, pulley = Level.budget.pulley, ramp = Level.budget.ramp };
             Build.GroundMask = RwResources.Mask("Ground");
             Build.ViewCamera = Camera;
             foreach (var v in new[] { World.Truck, World.Target })
@@ -367,7 +367,9 @@ namespace RescueWorks
                       + (Winch != null ? Winch.State.ToString() : "-") + " stall=" + (Winch != null && Winch.IsStalled ? 1 : 0) + " spool="
                       + (Winch != null ? Winch.SpoolLength : 0f).ToString("0.00", CultureInfo.InvariantCulture) + " cutouts="
                       + (Winch != null ? Winch.OverloadReleases : 0) + " tools="
-                      + (Build != null ? Build.ToolsUsed : 0) + " stars=" + Mission.Stars + " resets=" + Resets + " resetMs="
+                      + (Build != null ? Build.ToolsUsed : 0) + " ramps=" + (Build != null ? Build.RampsPlaced : 0) + " rampYaw="
+                      + (Build != null ? Build.RampYaw : 0f).ToString("0", CultureInfo.InvariantCulture) + " ghost="
+                      + (Build != null && Build.GhostShown ? (Build.GhostValid ? 1 : 2) : 0) + " stars=" + Mission.Stars + " resets=" + Resets + " resetMs="
                       + LastResetMs.ToString("0.00", CultureInfo.InvariantCulture) + " fps="
                       + (1f / Mathf.Max(Time.unscaledDeltaTime, 1e-4f)).ToString("0", CultureInfo.InvariantCulture) + " hidden="
                       + (Rig != null ? Rig.HiddenOccluders : 0));
@@ -396,7 +398,15 @@ namespace RescueWorks
             AppendScreen(sb, "spot:gap", new Vector3(-1.2f, 0f, 0f));
             AppendScreen(sb, "spot:road", new Vector3(-1.2f, 0f, -4f));
             AppendScreen(sb, "spot:road2", new Vector3(-1.2f, 0f, -8f));
+            // for the ramp tool: three flat spots of road, and the shoulder beyond the road edge (too steep for a ramp)
+            AppendScreen(sb, "spot:ramp", new Vector3(1.4f, 0f, -11f));
+            AppendScreen(sb, "spot:ramp2", new Vector3(1.4f, 0f, -7.5f));
+            AppendScreen(sb, "spot:ramp3", new Vector3(-1.6f, 0f, -13f));
             AppendScreen(sb, "truck", Truck.Body.position);
+            if (Physics.Raycast(new Vector3(6f, 30f, -10f), Vector3.down, out RaycastHit steep, 60f, Build != null ? Build.GroundMask : ~0, QueryTriggerInteraction.Ignore))
+            {
+                AppendScreen(sb, "spot:steep", steep.point);
+            }
             Debug.Log(sb.ToString());
         }
 
@@ -560,6 +570,15 @@ namespace RescueWorks
                             return false;
                         }
                         anchors.Add(a);
+                    }
+                    else if (t.type == "ramp")
+                    {
+                        if (t.position.Length <= 2
+                            || Build.PlaceRamp(new Vector3(t.position[0], t.position[1], t.position[2]), t.yaw) == null)
+                        {
+                            Debug.LogError("[Game] Solution " + s.name + ": ramp rejected - " + Build.StatusMessage);
+                            return false;
+                        }
                     }
                     else if (t.type == "pulley")
                     {

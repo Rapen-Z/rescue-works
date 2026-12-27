@@ -48,7 +48,7 @@ namespace RescueWorks
                 list.Add(AddNode(FindDeep(go.transform, "attach"), CableNodeKind.AnchorAttach,
                     "anchor" + index + ":attach", "Anchor " + (index + 1), p));
             }
-            else
+            else if (type == ToolType.Pulley)
             {
                 list.Add(AddNode(FindDeep(go.transform, "sheave"), CableNodeKind.PulleySheave,
                     "pulley" + index + ":sheave", "Pulley " + (index + 1), p));
@@ -66,7 +66,8 @@ namespace RescueWorks
         Link,
         Anchor,
         Pulley,
-        Delete
+        Delete,
+        Ramp
     }
 
     /// <summary>
@@ -97,7 +98,27 @@ namespace RescueWorks
         public IReadOnlyList<CableNode> Nodes => _nodes;
         public int AnchorsLeft => Mathf.Max(0, Budget.anchor - CountPlaced(ToolType.Anchor));
         public int PulleysLeft => Mathf.Max(0, Budget.pulley - CountPlaced(ToolType.Pulley));
-        public int ToolsUsed => CountPlaced(ToolType.Anchor) + CountPlaced(ToolType.Pulley);
+        public int RampsLeft => Mathf.Max(0, Budget.ramp - CountPlaced(ToolType.Ramp));
+        public int RampsPlaced => CountPlaced(ToolType.Ramp);
+        public int ToolsUsed => CountPlaced(ToolType.Anchor) + CountPlaced(ToolType.Pulley) + CountPlaced(ToolType.Ramp);
+        /// <summary>How far round the ramp preview is turned (degrees); a right-click turns it by 15.</summary>
+        public float RampYaw => _rampYaw;
+        /// <summary>Size of the kit's modular ramp: 1.5 m wide, 2.7 m long, 0.65 m high.</summary>
+        public const float RampWidth = 1.5f;
+        public const float RampLength = 2.7f;
+        public const float RampHeight = 0.65f;
+        /// <summary>Air left around a ramp when the world is checked against it, so nothing touches it (metres).</summary>
+        public const float RampAir = 0.05f;
+        /// <summary>
+        /// How much of the space over a ramp's footprint has to be clear: up to a truck's windscreen. The
+        /// truck's body starts 0.83 m above the road and its wheels have no collision shape, so a check of
+        /// the ramp's own height would let one be slid under a vehicle.
+        /// </summary>
+        public const float RampClearHeight = 2.4f;
+        /// <summary>Steepest ground a ramp may be laid on (degrees): beyond this one end would hang or sink by more than 24 cm.</summary>
+        public const float RampMaxSlopeDeg = 10f;
+        private const float RampTurnDegrees = 15f;
+        private static readonly Vector2 RampFootprint = new Vector2(RampWidth * 0.5f, RampLength * 0.5f);
         public bool HasPendingPath => _path.Count > 0;
         public bool CanUndo => _undo.Count > 0;
 
@@ -109,7 +130,11 @@ namespace RescueWorks
         private readonly List<CableNode> _path = new List<CableNode>();
         private readonly Stack<Action> _undo = new Stack<Action>();
         private readonly List<WinchSystem> _wired = new List<WinchSystem>();
-        private int _anchorCount, _pulleyCount, _fixtureCount;
+        private int _anchorCount, _pulleyCount, _rampCount, _fixtureCount;
+        private float _rampYaw;
+        private Vector3 _rmbDown;
+        private float _rmbDownAt = -10f;
+        private readonly Collider[] _overlap = new Collider[32];
         private Placeable _ghost;
         private LineRenderer _previewLine;
         private int _obstructionMask;
@@ -118,7 +143,7 @@ namespace RescueWorks
 
         void Awake()
         {
-            _obstructionMask = SafeMask("Vehicle", "Prop", "Default");
+            _obstructionMask = SafeMask("Vehicle", "Prop", "Default", "Tool");
             _toolLayer = LayerMask.NameToLayer("Tool");
         }
 
@@ -177,6 +202,8 @@ namespace RescueWorks
                     return "Pulley: click an anchor's eye to clip it on";
                 case BuildTool.Delete:
                     return "Remove: click a placed tool or the line";
+                case BuildTool.Ramp:
+                    return "Ramp: click flat ground to lay it; right-click turns it; two side by side take the truck";
                 default:
                     return "Winch line: click the winch, optional pulleys, then a tow hook";
             }
@@ -383,14 +410,14 @@ namespace RescueWorks
                 {
                     UnregisterNode(n);
                 }
-                Destroy(pulley.gameObject);
+                Retire(pulley);
             }
             _tools.Remove(p);
             foreach (var n in p.nodes)
             {
                 UnregisterNode(n);
             }
-            Destroy(p.gameObject);
+            Retire(p);
             SetStatus(p.type + " removed");
             NotifyChanged();
         }
@@ -398,6 +425,136 @@ namespace RescueWorks
         private void OnWinchLineReleased(WinchSystem winch)
         {
             OnWinchReleased(winch);
+        }
+
+        /// <summary>
+        /// The box a ramp takes: its footprint standing on <paramref name="point"/>, turned by
+        /// <paramref name="yawDeg"/>, from just under the ground to <paramref name="height"/>, with
+        /// <see cref="RampAir"/> of air on every side.
+        /// </summary>
+        public static void RampBox(Vector3 point, float yawDeg, float height, out Vector3 centre, out Vector3 halfExtents, out Quaternion turn)
+        {
+            turn = Quaternion.Euler(0f, yawDeg, 0f);
+            halfExtents = new Vector3(RampWidth * 0.5f + RampAir, height * 0.5f + RampAir * 0.5f, RampLength * 0.5f + RampAir);
+            centre = point + Vector3.up * height * 0.5f;
+        }
+
+        /// <summary>
+        /// Do the ground footprints of two boxes, each turned about the vertical, overlap? (Separating axes:
+        /// the two side directions of each box.) Ramps all stand on the ground, so their footprints decide.
+        /// </summary>
+        public static bool FootprintsOverlap(Vector3 a, float yawA, Vector2 halfA, Vector3 b, float yawB, Vector2 halfB)
+        {
+            float ra = yawA * Mathf.Deg2Rad, rb = yawB * Mathf.Deg2Rad;
+            // Unity yaw: local +X points to (cos, -sin) on the ground, local +Z to (sin, cos)
+            var axes = new Vector2[] { new Vector2(Mathf.Cos(ra), -Mathf.Sin(ra)), new Vector2(Mathf.Sin(ra), Mathf.Cos(ra)),
+                                       new Vector2(Mathf.Cos(rb), -Mathf.Sin(rb)), new Vector2(Mathf.Sin(rb), Mathf.Cos(rb)) };
+            Vector2 delta = new Vector2(b.x - a.x, b.z - a.z);
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 axis = axes[i];
+                float reachA = halfA.x * Mathf.Abs(Vector2.Dot(axes[0], axis)) + halfA.y * Mathf.Abs(Vector2.Dot(axes[1], axis));
+                float reachB = halfB.x * Mathf.Abs(Vector2.Dot(axes[2], axis)) + halfB.y * Mathf.Abs(Vector2.Dot(axes[3], axis));
+                if (Mathf.Abs(Vector2.Dot(delta, axis)) > reachA + reachB)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// A ramp can be laid where the ground is level enough, nothing solid is in the space it takes
+        /// up to <see cref="RampClearHeight"/> (a vehicle, a prop, a tool; another ramp by its footprint)
+        /// and the truck still has one. The preview shows
+        /// exactly this: what is refused here is refused when clicked.
+        /// </summary>
+        public bool ValidateRamp(Vector3 point, Vector3 normal, float yawDeg, out string reason)
+        {
+            if (RampsLeft <= 0)
+            {
+                reason = "No ramps left on the truck";
+                return false;
+            }
+            if (normal.y < Mathf.Cos(RampMaxSlopeDeg * Mathf.Deg2Rad))
+            {
+                reason = "Too steep for a ramp";
+                return false;
+            }
+            Vector3 centre, half;
+            Quaternion turn;
+            RampBox(point, yawDeg, RampClearHeight, out centre, out half, out turn);
+            int n = Physics.OverlapBoxNonAlloc(centre, half, _overlap, turn, _obstructionMask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+            {
+                if (_overlap[i] != null && _overlap[i].enabled && !_overlap[i].isTrigger)
+                {
+                    reason = "Something is in the way";
+                    return false;
+                }
+            }
+            // ramps lie on the Ground layer (wheels drive on them, the rope rides over them), which the mask above leaves out: by hand
+            for (int i = 0; i < _tools.Count; i++)
+            {
+                Placeable t = _tools[i];
+                if (t != null && t.type == ToolType.Ramp
+                    && FootprintsOverlap(t.transform.position, t.transform.eulerAngles.y, RampFootprint, point, yawDeg, RampFootprint))
+                {
+                    reason = "Overlaps another ramp";
+                    return false;
+                }
+            }
+            reason = "";
+            return true;
+        }
+
+        /// <summary>Turn the ramp preview by <paramref name="degrees"/> (a right-click without dragging turns it 15 degrees at a time).</summary>
+        public void TurnRamp(float degrees)
+        {
+            _rampYaw = Mathf.Repeat(_rampYaw + degrees, 360f);
+            SetStatus("Ramp turned to " + _rampYaw.ToString("0") + " degrees");
+            NotifyChanged();
+        }
+
+        /// <summary>Lay a ramp on the ground, turned by <paramref name="yawDeg"/>. A solid part: wheels can drive on it and the rope rides over it.</summary>
+        public Placeable PlaceRamp(Vector3 position, float yawDeg)
+        {
+            GameObject prefab = RwResources.Kit != null ? RwResources.Kit.GetPrefab("rw_modular_ramp") : null;
+            if (prefab == null)
+            {
+                Debug.LogError("[Build] rw_modular_ramp prefab missing from KitLibrary");
+                return null;
+            }
+            var go = Instantiate(prefab, position, Quaternion.Euler(0f, yawDeg, 0f));
+            go.name = "Ramp" + _rampCount;
+            Placeable p = ToolFactory.Setup(go, ToolType.Ramp, _rampCount, false);
+            _rampCount++;
+            ApplyLayer(go, RwResources.Layer("Ground"));
+            if (go.GetComponent<SurfaceTag>() == null)
+            {
+                go.AddComponent<SurfaceTag>().surface = SurfaceType.Road;
+            }
+            p.transform.SetParent(transform, true);
+            _tools.Add(p);
+            Placeable placed = p;
+            _undo.Push(() => RemoveTool(placed, false));
+            SetStatus("Ramp laid");
+            NotifyChanged();
+            return p;
+        }
+
+        /// <summary>
+        /// A removed part stops colliding at once. Destroy() alone takes effect at the end of the frame, and
+        /// nothing may rest on a part that is gone (the test that removes a ramp under a wheel steps the
+        /// physics in the same frame).
+        /// </summary>
+        private static void Retire(Placeable p)
+        {
+            foreach (Collider c in p.GetComponentsInChildren<Collider>(true))
+            {
+                c.enabled = false;
+            }
+            Destroy(p.gameObject);
         }
 
         /// <summary>The winch's overload cut-out let go of its line: drop it from the build's records.</summary>
@@ -545,10 +702,11 @@ namespace RescueWorks
             }
             _undo.Clear();
             // every player tool is gone: start numbering from zero again so node ids stay stable for scripted solutions
-            if (CountPlaced(ToolType.Anchor) == 0 && CountPlaced(ToolType.Pulley) == 0)
+            if (CountPlaced(ToolType.Anchor) == 0 && CountPlaced(ToolType.Pulley) == 0 && CountPlaced(ToolType.Ramp) == 0)
             {
                 _anchorCount = 0;
                 _pulleyCount = 0;
+                _rampCount = 0;
             }
             SetStatus("Gear cleared");
             NotifyChanged();
@@ -593,9 +751,22 @@ namespace RescueWorks
             {
                 CancelLast();
             }
+            // with the ramp tool a right-click turns the preview; a right-button drag still orbits the camera
+            if (Tool == BuildTool.Ramp)
+            {
+                if (Input.GetMouseButtonDown(1))
+                {
+                    _rmbDown = Input.mousePosition;
+                    _rmbDownAt = Time.unscaledTime;
+                }
+                else if (Input.GetMouseButtonUp(1) && Time.unscaledTime - _rmbDownAt < 0.35f && (Input.mousePosition - _rmbDown).sqrMagnitude < 25f)
+                {
+                    TurnRamp(RampTurnDegrees);
+                }
+            }
             if (!(PointerOverUi != null && PointerOverUi()) && Input.GetMouseButtonDown(0))
             {
-                HandlePrimaryClick();
+                PrimaryClick();
             }
         }
 
@@ -684,12 +855,18 @@ namespace RescueWorks
 
         private void UpdateHoverAndGhost()
         {
+            UpdateHoverAndGhostAt(Input.mousePosition);
+        }
+
+        /// <summary>Hover and preview for a pointer position in screen pixels (public so a test can point anywhere).</summary>
+        public void UpdateHoverAndGhostAt(Vector3 screenPos)
+        {
             Hovered = null;
             HoveredTool = null;
             GhostShown = false;
             if (Tool == BuildTool.Link)
             {
-                Hovered = PickNode(Input.mousePosition);
+                Hovered = PickNode(screenPos);
                 EnsurePreviewLine();
                 _previewLine.enabled = _path.Count > 0;
                 if (_path.Count > 0)
@@ -698,7 +875,7 @@ namespace RescueWorks
                     RaycastHit hit;
                     Vector3 b = Hovered != null
                         ? Hovered.WorldPosition
-                        : RaycastGround(Input.mousePosition, out hit) ? hit.point : a + Vector3.up * 0.3f;
+                        : RaycastGround(screenPos, out hit) ? hit.point : a + Vector3.up * 0.3f;
                     _previewLine.positionCount = 2;
                     _previewLine.SetPosition(0, a);
                     _previewLine.SetPosition(1, b);
@@ -715,7 +892,7 @@ namespace RescueWorks
             if (Tool == BuildTool.Anchor)
             {
                 RaycastHit hit;
-                if (RaycastGround(Input.mousePosition, out hit))
+                if (RaycastGround(screenPos, out hit))
                 {
                     string reason;
                     GhostShown = true;
@@ -736,20 +913,56 @@ namespace RescueWorks
             }
             else if (Tool == BuildTool.Pulley)
             {
-                CableNode n = PickNode(Input.mousePosition);
+                CableNode n = PickNode(screenPos);
                 Hovered = n;
                 GhostShown = n != null;
                 GhostValid = n != null && PulleysLeft > 0;
                 GhostReason = PulleysLeft <= 0 ? "No pulleys left" : "";
             }
+            else if (Tool == BuildTool.Ramp)
+            {
+                RaycastHit hit;
+                if (RaycastGround(screenPos, out hit))
+                {
+                    string reason;
+                    GhostShown = true;
+                    GhostPosition = hit.point;
+                    GhostValid = ValidateRamp(hit.point, hit.normal, _rampYaw, out reason);
+                    GhostReason = reason;
+                    EnsureGhost(ToolType.Ramp);
+                    _ghost.transform.position = hit.point;
+                    _ghost.transform.rotation = Quaternion.Euler(0f, _rampYaw, 0f);
+                    _ghost.SetGhost(GhostValid
+                        ? RwResources.Kit.ghostValidMaterial
+                        : RwResources.Kit.ghostInvalidMaterial);
+                }
+                else
+                {
+                    DestroyGhost();
+                }
+            }
             else if (Tool == BuildTool.Delete)
             {
-                Hovered = PickNode(Input.mousePosition);
+                Hovered = PickNode(screenPos);
                 HoveredTool = Hovered != null ? Hovered.owner : null;
+                // a ramp has no node to click: it is picked by its body
+                if (HoveredTool == null)
+                {
+                    RaycastHit hit;
+                    if (Physics.Raycast(ViewCamera.ScreenPointToRay(screenPos), out hit, 500f, GroundMask, QueryTriggerInteraction.Ignore))
+                    {
+                        Placeable ramp = hit.collider.GetComponentInParent<Placeable>();
+                        if (ramp != null && ramp.type == ToolType.Ramp && !ramp.isFixture)
+                        {
+                            HoveredTool = ramp;
+                        }
+                    }
+                }
             }
         }
 
-        private void HandlePrimaryClick()
+        /// <summary>What a left-click does with the current tool at the current pointer position (public so a test can click).</summary>
+        public void PrimaryClick()
         {
             switch (Tool)
             {
@@ -775,6 +988,9 @@ namespace RescueWorks
                     {
                         SetStatus("Pulley: click an anchor's eye (the ring on top)");
                     }
+                    break;
+                case BuildTool.Ramp:
+                    HandleRampClick();
                     break;
                 case BuildTool.Delete:
                     if (HoveredTool != null)
@@ -868,6 +1084,21 @@ namespace RescueWorks
             NotifyChanged();
         }
 
+        private void HandleRampClick()
+        {
+            if (!GhostShown)
+            {
+                SetStatus("Aim at the ground to lay a ramp");
+                return;
+            }
+            if (!GhostValid)
+            {
+                SetStatus(string.IsNullOrEmpty(GhostReason) ? "Cannot lay a ramp here" : GhostReason);
+                return;
+            }
+            PlaceRamp(GhostPosition, _rampYaw);
+        }
+
         private void HandleAnchorClick()
         {
             RaycastHit hit;
@@ -891,7 +1122,7 @@ namespace RescueWorks
             {
                 return;
             }
-            GameObject prefab = RwResources.Kit != null ? RwResources.Kit.GetPrefab("rw_ground_anchor") : null;
+            GameObject prefab = RwResources.Kit != null ? RwResources.Kit.GetPrefab(type == ToolType.Ramp ? "rw_modular_ramp" : "rw_ground_anchor") : null;
             if (prefab == null)
             {
                 return;

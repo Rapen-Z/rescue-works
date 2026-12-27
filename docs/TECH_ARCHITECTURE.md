@@ -38,7 +38,7 @@ repo/
 | `CableLink` / `WinchSystem` / `CableNode` | 绳路凸包求解、张力弹簧（钳制额定值）、节点矢量受力、绞盘收放与过载 | WinchSystem / AnchorSystem / PulleySystem |
 | `BuildSystem` + `Placeable` | 建造模式：工具选择（Link/Anchor/Pulley/Delete）、预览有效性、预算、撤销、绳的创建 | ConstructionSystem |
 | `MissionSystem` | 安全区判定（四轮入区+静止+正直）、失败（failY）、星级、重置（0.1–0.2 ms，不重载场景） | MissionSystem / ScoringSystem / DamageSystem（损伤监测 `DamageMonitor`） |
-| `ControlMap` / `InputRouter` | 一张输入表（按键、组合键、屏幕按钮、HUD 键名；`ControlMap.cs`），`InputRouter` 据此把键盘和虚拟按钮并成一份输入状态，油门 / 转向按每秒的斜坡成形；失焦 / 暂停时释放 | 输入 |
+| `ControlMap` / `InputRouter` | 一张输入表（按键、组合键、屏幕按钮、HUD 键名；`ControlMap.cs`，工具键 1–5），`InputRouter` 据此把键盘和虚拟按钮并成一份输入状态，油门 / 转向按每秒的斜坡成形；失焦 / 暂停时释放 | 输入 |
 | `ChaseCamera` | 追车/工程双模式、右键环绕、碰撞射线、平滑 | 相机 |
 | `GameUI` | HUD（任务/张力表/计时/损伤/速度/绞盘）、建造面板、触屏按钮、结果与暂停 | UI/UX |
 | `PlatformAdapter` | 平台接缝：`loadingStart/Stop`、`gameplayStart/Stop` 真实状态打点；CrazyGames SDK 在 P5 从这里接入 | PlatformAdapter |

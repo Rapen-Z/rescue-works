@@ -155,6 +155,7 @@ namespace RescueWorks
     {
         public int anchor = 2;
         public int pulley = 2;
+        public int ramp = 2;
     }
 
     [Serializable]
@@ -170,7 +171,7 @@ namespace RescueWorks
     [Serializable]
     public sealed class ToolPlacement
     {
-        public string type = "anchor";           // anchor | pulley
+        public string type = "anchor";           // anchor | pulley | ramp
         public float[] position = { 0f, 0f, 0f }; // for anchors
         public float yaw;
         public int onAnchor = 0;                  // for pulleys: index of the anchor in this list
@@ -221,14 +222,19 @@ namespace RescueWorks
 
         public int ToolCount(ToolType type)
         {
-            return type == ToolType.Anchor ? budget.anchor : budget.pulley;
+            if (type == ToolType.Anchor)
+            {
+                return budget.anchor;
+            }
+            return type == ToolType.Pulley ? budget.pulley : budget.ramp;
         }
     }
 
     public enum ToolType
     {
         Anchor,
-        Pulley
+        Pulley,
+        Ramp
     }
 
     public static class LevelLoader

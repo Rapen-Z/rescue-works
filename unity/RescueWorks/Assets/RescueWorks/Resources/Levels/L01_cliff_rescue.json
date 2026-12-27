@@ -46,7 +46,8 @@
   },
   "budget": {
     "anchor": 2,
-    "pulley": 2
+    "pulley": 2,
+    "ramp": 2
   },
   "failY": -18.0,
   "winHoldTime": 2.0,

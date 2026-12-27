@@ -22,7 +22,8 @@ namespace RescueWorks
         ToolLine,
         ToolAnchor,
         ToolPulley,
-        ToolRemove
+        ToolRemove,
+        ToolRamp
     }
 
     /// <summary>
@@ -77,11 +78,12 @@ namespace RescueWorks
             new Binding(GameAction.ToolAnchor, "anchor tool", new[] { KeyCode.Alpha2, KeyCode.Keypad2 }, InputRouter.VButton.None, "2 ANCHOR button"),
             new Binding(GameAction.ToolPulley, "pulley tool", new[] { KeyCode.Alpha3, KeyCode.Keypad3 }, InputRouter.VButton.None, "3 PULLEY button"),
             new Binding(GameAction.ToolRemove, "remove tool", new[] { KeyCode.Alpha4, KeyCode.Keypad4 }, InputRouter.VButton.None, "4 REMOVE button"),
+            new Binding(GameAction.ToolRamp, "ramp tool", new[] { KeyCode.Alpha5, KeyCode.Keypad5 }, InputRouter.VButton.None, "5 RAMP button"),
         };
 
         private static readonly Dictionary<GameAction, Binding> ByAction = Build();
         /// <summary>Number of tool actions, starting at <see cref="GameAction.ToolLine"/>, in toolbar order.</summary>
-        public const int ToolCount = 4;
+        public const int ToolCount = 5;
 
         private static Dictionary<GameAction, Binding> Build()
         {

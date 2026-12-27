@@ -2,11 +2,11 @@ using UnityEngine;
 
 namespace RescueWorks
 {
-    /// <summary>An anchor or pulley the player placed (or a level fixture).</summary>
+    /// <summary>An anchor, pulley or ramp the player placed (or a level fixture).</summary>
     public sealed class Placeable : MonoBehaviour
     {
         public ToolType type;
-        /// <summary>Anchor: the attach eye. Pulley: [sheave, attach].</summary>
+        /// <summary>Anchor: the attach eye. Pulley: [sheave, attach]. Ramp: none.</summary>
         public CableNode[] nodes;
         public Placeable mountedOn;
         public Placeable mounted;
@@ -18,7 +18,7 @@ namespace RescueWorks
         private Collider[] _colliders;
 
         public CableNode Sheave => type == ToolType.Pulley && nodes.Length > 0 ? nodes[0] : null;
-        public CableNode Attach => nodes[nodes.Length - 1];
+        public CableNode Attach => nodes != null && nodes.Length > 0 ? nodes[nodes.Length - 1] : null;
 
         public void CacheVisuals()
         {

@@ -1,12 +1,12 @@
 # PROJECT_STATUS — Rescue Works
 
-- Updated UTC: 2026-12-27 04:50 UTC（本机 2026-12-26 20:50 ）
+- Updated UTC: 2026-12-27 05:12 UTC（本机 2026-12-26 21:12 ）
 - Engine / version / platform: Unity 6000.3.30f1 LTS（arm64 macOS）/ URP 17.3.0 / 目标平台 WebGL（IL2CPP、Brotli）；产品版本 0.1.0
 - Stable branch / SHA: `main` / `d08315a0324b1b2fb24ba0029031f7ff76282697`（基线标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`；其后 `main` 上只有记录状态用的提交）
 - Working branch / SHA: `work/s1-core-physics`（从 `work/t01-audit` 的 `5ed26ea4a20e17901085b6625429b3be49bfb86a` 开出；`main` 合并等用户授权）
 - Remote push: `main` **PASS**；`work/t01-audit` **PASS**（远端 SHA 与本地一致）。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
 - Current stage / task / subtask: **S0 完成（T00 + T01）；G0 通过**（用户 2026-12-27 确认"可以"，并要求把物理层面的问题稍微调整后再继续）。路面闪烁（D-RENDER-1）已修复。**现在执行 S1（T02–T05），到 G1 停下**
-- Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 **PASS**（用户确认）；S1 进行中：T03 **PASS（Editor）**、T02 **PASS（Editor）**
+- Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 **PASS**（用户确认）；S1 进行中：T03、T02、T04 **PASS（Editor）**
 - Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_2026-12-19.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `021a0692a83d6f6710f74ad9fd8db0a0ca1b6e705eedc1a35dcde960be72a594` / `work/t01-audit` 上修复 D-RENDER-1 的提交（见 `TASK_LOG.md`；基线 `ffcef990…` 之上只改了这一处）。2026-12-18 的 ZIP（`b625270c…ecb8c`）是修复前的构建，只作对照
 - Last verified playable version: 上述构建，2026-12-19 01:09 本机冒烟 19/19（Chrome 158，Apple M6，localhost），同一构建录屏 72.9 s
 
@@ -30,7 +30,7 @@
 | T01 | PASS（开发方自检） | `CURRENT_STATE_AUDIT.md`、`evidence/T01/`（重新运行的冒烟 19/19、录屏与静帧、模型对比、验收表、竞品与规则复核）；分支 `work/t01-audit` | G0 验收进行中：第 1 条反馈（路面闪烁 D-RENDER-1）已修复；录屏与构建 ZIP 是否作为 Release 附件发布待用户确认 |
 | T02 | PASS（Editor 自检；浏览器复核在 T05） | 坡道停车 / 坡起、平地起步 / 刹车 / 倒车、急转不翻、60 / 144 / 165 Hz、翻车判定 + 重试、传送后防倾杆（D-PHYS-2）、`ControlMap` 输入配置、镜头平滑 0.18 s、树冠遮挡隐藏（D-CAM-1）；`evidence/T02/`、`evidence/tests/playmode-18.xml`、`editmode-19.xml` | Web 构建上的手感、镜头观感、触屏按钮（T05）；G1 验收（驱动扭矩曲线是手感变化） |
 | T03 | PASS（Editor 自检；浏览器复核在 T05） | 绞盘状态机、额定即堵转、过载先警示后断开、入区停拉、绳长 42 m、失焦释放输入；`evidence/T03/`、`evidence/tests/playmode-17.xml`；提交见 `TASK_LOG.md` | Web 构建上的遥测与录屏（T05）；G1 验收 |
-| T04 | NOT_STARTED | P0 已有：滑轮改向、`Pulley_RedirectsThePull`、两种方案对照；**鼠标布线未验证（D-TEST-1，P1）** | 验收；补鼠标布线的冒烟检查；撤销 / 预算测试；其余工程组件 |
+| T04 | PASS（Editor 自检；浏览器复核在 T05） | 坡道板：预览 / 合法性 / 预算 2 / 右键转向 / 撤销 / 删除，预览与点击同一判断，实心（车轮、钢缆），移除无残留；直拉 vs 改向对照数据（卡车离缺口 3.7 对 14.0 m，拉卡车方向相差 93°，滑轮处折转 90.6°）；`evidence/T04/`、`playmode-19.xml`、`editmode-20.xml` | Web 构建上的真实鼠标放板（D-TEST-1 的一部分）；G1 决定坡道板是否计星级、重试是否清器材 |
 | T05 | NOT_STARTED | P0 已有：首关、Web ZIP / 哈希、19 项冒烟、录屏（T01 补上） | 验收；G1 报告 |
 | T06–T23 | NOT_STARTED | T06 的头号技术项是阴影（D-SHADOW-1，P1，G2 之前） | 等用户验收 G0 后发 S1 的任务卡 |
 
@@ -38,8 +38,10 @@
 
 | Test | Environment / command | PASS / FAIL / NOT_RUN | Evidence |
 |---|---|---|---|
-| Unity EditMode（16 项，T02 之后） | `tools/unity_headless.sh tests-editmode --no-quit -runTests -testPlatform EditMode -testResults …` | PASS 16/16（含 `Controls_*` 4 项） | `evidence/tests/editmode-19.xml` |
-| Unity PlayMode（33 项，T02 之后） | `tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 32，1 Ignored（D-SHADOW-1） | `evidence/tests/playmode-18.xml` |
+| Unity EditMode（20 项，T04 之后） | `tools/unity_headless.sh tests-editmode --no-quit -runTests -testPlatform EditMode -testResults …` | PASS 20/20（含 `Controls_*` 4 项、`ConstructionTests` 4 项） | `evidence/tests/editmode-20.xml` |
+| Unity PlayMode（36 项，T04 之后） | `tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMode -testFilter "RescueWorks.Tests" -testResults …` | PASS 35，1 Ignored（D-SHADOW-1） | `evidence/tests/playmode-19.xml` |
+| 直拉 vs 改向（T04-01） | PlayMode `L01_DirectVersusPulley_ComparedOnTheSameCar` | PASS：卡车离缺口 3.7 对 14.0 m，钢缆 1 段对 2 段（折转 90.6°），拉卡车方向相差 93° | `evidence/T04/direct_vs_pulley.json` |
+| 坡道板预览 / 合法性 / 清理（T04-02…04） | PlayMode `BuildTests` 另 2 项 + EditMode `ConstructionTests` 4 项 | PASS：8 个点位预览与点击一致；钢缆 3.00 → 3.33 → 3.00 m；两块板卡车升高 0.36 m；移除后碰撞体回基线 | `evidence/T04/README.md` |
 | 回归测试"红"状态（传送后的防倾杆） | 拿掉 D-PHYS-2 的修复后运行 `Vehicle_TeleportDoesNotKickTheBody` 和翻车测试 | FAIL（符合预期：横放在半空 10.54 rad/s；被弹回轮子朝上） | `evidence/tests/red_teleport_kick_no_fix.xml` |
 | 驾驶实测（坡道、平地、急转、帧率、翻车、镜头遮挡） | PlayMode `DrivingTests`（5 项，平地测试场）+ `Truck_Rollover…`、`Camera_HidesATree…`（L01） | PASS：数字见 `evidence/T02/README.md` | `evidence/T02/README.md` |
 | 回归测试"红"状态（绞盘） | 修复 D-PHYS-1 / D-BAL-1 / D-BAL-2 之前运行同一批测试 | FAIL（符合预期：吞绳 2.292 m；按住 E 2 星；滑轮组重试断缆） | `evidence/tests/red_winch_no_fix.xml` |
