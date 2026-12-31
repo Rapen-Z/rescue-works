@@ -39,12 +39,18 @@
 | 2026-12-26 | T03 | 回归测试先在未修改的代码上跑红：到额定拉力后又被收走 2.292 m（D-PHYS-1）、按住 E 到结算 2 星（D-BAL-1）、滑轮组重试后钢缆被断开（D-BAL-2）；松索不牵引的测试通过，留作回归 | PASS（红，符合预期） | `evidence/tests/red_winch_no_fix.xml` |
 | 2026-12-26 | T03 | 绞盘：绳在额定拉力上且绳路不再变短时卷筒停转；卡住 0.35 s 报过载、持续 4 s 松开钢缆，倒计时内松开 E 则保留；车四轮入安全区后不再收绳；绳长 42 m；失焦 / 暂停释放全部输入；`WinchState` 状态机；设计种子值映射（每帧最多 4 个物理步、松绳卷速 1.5 m/s、入区保持 2 s、静止阈值 0.35 m/s） | PASS | `evidence/T03/README.md`、`evidence/tests/playmode-17.xml` |
 | 2026-12-26 | T03 | 20 轮布线 → 牵引 → 清空 / 重试保留 / 删除 / 过载保护，每轮后无残留的钢缆、渲染器、刚体、关节；张力日志（每 0.1 s）；出生点直拉的过载时序 | PASS（PlayMode 25 项：24 通过 + 1 忽略 D-SHADOW-1） | `evidence/T03/tension/`、`evidence/T03/reference_solutions_2026-12-26.txt` |
-| — | T03（浏览器） | 过载保护、入区停拉、重试保留钢缆在 Web 构建上的遥测与录屏 | NOT_RUN（随 T05 的新构建一起做） | — |
+| 2026-12-26 / 12-31 | T03（浏览器，随 T05） | 过载保护、入区停拉、重试保留钢缆在 Web 构建上复核：按住 E 到底与到位后松开 E 都是 3 星（各 3 次）；6 次救援后重试，钢缆保留、张力 0；出生点直拉在按 E 后 30.9 s 过载断开，HUD 有倒计时 | PASS | `evidence/web_smoke/2026-12-31_s1/summary.json`（第 26–47 项）、`evidence/T03/README.md` |
 | 2026-12-26 | T02 | 驾驶：15° 坡道停车 / 坡起（加驱动扭矩曲线）、平地起步 / 刹车 / 倒车实测、慢车与高速急转不翻、60 / 144 / 165 Hz 一致性（输入斜坡 + 真实播放循环）；翻车判定与提示、重试回出生点；传送后防倾杆不再用旧接触（D-PHYS-2，先红后绿 10.54 → 0.00 rad/s） | PASS（PlayMode 33 项：32 通过 + 1 忽略 D-SHADOW-1） | `evidence/T02/README.md`、`evidence/tests/playmode-18.xml`、`evidence/tests/red_teleport_kick_no_fix.xml` |
 | 2026-12-26 | T02 | 输入配置 `ControlMap`（一张表管按键、屏幕按钮、HUD 键名；去掉 Tab、不占浏览器按键；失焦 / 暂停释放输入）；镜头平滑 0.18 s；树冠遮挡时隐藏（D-CAM-1，Editor）；遥测加朝向、绞盘状态、遮挡数和工程模式的可点目标坐标 | PASS（EditMode 16/16，其中 `Controls_*` 4 项；`Camera_HidesATreeThatStandsBetweenItAndTheTruck`） | `evidence/tests/editmode-19.xml`、`evidence/T02/README.md` |
-| — | T02（浏览器） | 驾驶手感、镜头遮挡的观感、触屏按钮、录屏 | NOT_RUN（随 T05 的新构建一起做） | — |
+| 2026-12-26 / 12-31 | T02（浏览器，随 T05） | 驾驶在 Web 构建上：W / S / R 的冒烟检查；录屏里 15.6 s 连续驾驶的遥测（车高 ±0.01 m、无超出车速的跳变、53–67 fps）。手感要靠人试玩、触屏没有设备：如实记为未测 | PASS（自动检查部分）；手感、触屏 NOT_RUN | `evidence/web_smoke/2026-12-31_s1/summary.json`（第 2–4 项）、`evidence/T05/recording.json`、`evidence/T02/README.md` |
 | 2026-12-26 | T04 | 坡道板成为可摆放的工程组件：工具键 5、预览（Valid / Invalid）、合法性（预算 2、坡度 ≤ 10°、净空 2.4 m、不与另一块板重叠）、右键转 15°、撤销 / 删除工具 / 清空器材后无残留；预览与点击同一个判断，8 个屏幕点位逐一核对；钢缆从板上绕过；两块板并排卡车开上去升高 0.36 m | PASS（PlayMode `BuildTests` 3 项） | `evidence/T04/README.md`、`evidence/tests/playmode-19.xml` |
 | 2026-12-26 | T04 | 直拉 vs 改向在同一辆车上对照：卡车出发位置离缺口 3.7 m 对 14.0 m；钢缆 1 段对 2 段（滑轮处折转 90.6°）；拉卡车的方向相差 93°（横着朝路外 vs 沿路）；两种都 3 星 | PASS（T04-01） | `evidence/T04/direct_vs_pulley.json` |
 | 2026-12-26 | T04 | Editor 侧：板占地按自身朝向比较（不按包围盒）、净空盒、坡道板预制体的凸包碰撞体与尺寸；工具键 5 | PASS（EditMode 20/20，其中 `ConstructionTests` 4 项） | `evidence/tests/editmode-20.xml` |
-| — | T04（浏览器） | 真实鼠标放板、右键转向、拒绝的几种情形、撤销与删除（`tools/web_smoke.py` 的坡道板段落） | NOT_RUN（等 T05 的 Web 构建） | — |
+| 2026-12-26 / 12-31 | T04（浏览器，随 T05） | 真实鼠标放板、右键转 15°、三种被拒情形（预览与点击一致）、第三块被拒、撤销与删除工具；录屏里有预览与放下的画面（D-TEST-1 关闭） | PASS | `evidence/web_smoke/2026-12-31_s1/summary.json`（第 7–24 项）、`evidence/T05/recording_stills/07_ramp_preview.jpg`、`08_ramp_laid.jpg` |
+| 2026-12-26 | T05 | Web 构建：`release/RescueWorks_web_0.1.0_2026-12-26.zip`（SHA-256 `6a0cdd63…0f62`，5 个文件 10,719,758 B；构建 55.8 s，0 错误 0 警告；源码 `e900c06`，构建之后 `Assets/` 没有改动） | PASS | `evidence/logs/build_web_20261226-211430.json`、`release/RescueWorks_web_0.1.0_2026-12-26.zip.sha256` |
+| 2026-12-26 / 12-31 | T05 | 浏览器冒烟从 19 项扩到 52 项：真实鼠标布线与放板；两条解法各 3 次救援（按住 E 到底 2 次、到位后松开 1 次），每次之后重试；连续 10 次重试；过载保护；907×510 与 1920×510；加载、传输、帧率、控制台 | PASS 52/52（2026-12-26 三轮、2026-12-31 用最终版工具再一轮，全部通过） | `evidence/web_smoke/2026-12-31_s1/`（`summary.json`、33 张截图） |
+| 2026-12-31 | T05 | 真实的任务失败与重试 10 次（新场景 `--scenario failures`）：自动驾驱从出生点开下碎石坡道、冲下平台边缘，10 次都由坠落导致任务失败（`TruckFell` 8 次、`TargetFell` 2 次），每次按 R 后两辆车回到出生点、任务恢复进行 | PASS 24/24（驾驱共 14 次，其中 4 次没冲下去，重置后再开） | `evidence/web_smoke/2026-12-31_l01_failures/` |
+| 2026-12-26 | T05 | 录屏 123.9 s（1280×720，30 fps）：冷启动、驾驶、真实失败（`TruckFell`）与重试、鼠标布线、坡道板预览与放置、两次 3 星救援与结算面板 | PASS（摘要里 11 项分析检查全部为真） | `evidence/T05/recording.json`、`recording_stills/`（16 张）；MP4 在工程目录之外 |
+| 2026-12-26 | T05 | 复核证据文件时改正测试工具自己的三处错误：冒烟里"到位后松开 E"的两遍其实没有松键（判定改按游戏的到位信号，没松键就判失败，D-029）；录屏摘要的星级读错了字段；驾驶检查的文案与测量窗口不符。改正后整轮重跑 | PASS（改正后重跑） | `DECISIONS.md` D-029、`evidence/T05/README.md` |
+| 2026-12-31 | T05 | 填写阶段包验收表 14 项（T02-01 … T05-03） | PASS（开发方自检；G1 等用户独立验收） | `evidence/T05/acceptance_S1.csv` |
 | — | T06–T23 | 未开始。T17、T18 的部分内容在 P0 已有实现与证据，建议跳过实现但仍须验收（`CURRENT_STATE_AUDIT.md` §9） | NOT_STARTED | — |

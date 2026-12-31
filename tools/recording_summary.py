@@ -16,23 +16,29 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import time
 
 # (file name, mark label to look for, which occurrence, seconds after that mark)
 STILLS = [
-    ("00_start.jpg", "loaded: start of the level", 0, 1.0),
-    ("01_driving_forward.jpg", "drive forward (W)", 0, 1.8),
-    ("02_build_mode.jpg", "build mode on (B)", 0, 1.7),
-    ("03_solution1_rigged.jpg", "rig solution 1", 0, 1.1),
-    ("04_winching.jpg", "winch in (hold E)", 0, 8.4),
-    ("05_result_solution1.jpg", "result panel", 0, 1.0),
-    ("06_after_retry_kept_line.jpg", "retry (R)", 0, 1.6),
-    ("07_solution2_rigged.jpg", "rig solution 2", 0, 1.1),
-    ("08_winching_pulley.jpg", "winch in (hold E)", 1, 7.0),
-    ("09_result_solution2.jpg", "result panel", 1, 1.0),
-    ("10_after_retry_line_disconnected.jpg", "retry (R)", 1, 1.6),
+    ("00_start.jpg", "loaded: the level is playable", 0, 1.5),
+    ("01_driving_forward.jpg", "driving: forward (W)", 0, 1.8),
+    ("02_driving_steer.jpg", "driving: steer left", 0, 1.6),
+    ("03_failure_down_the_ramp.jpg", "failure: down the debris ramp", 0, 2.6),
+    ("04_failure_lost.jpg", "failure: the truck is off the road", 0, 1.2),
+    ("05_after_retry.jpg", "retry after the failure", 0, 1.6),
+    ("06_build_mode_line_by_mouse.jpg", "mouse: click the car's tow hook", 0, 1.2),
+    ("07_ramp_preview.jpg", "ramp tool (5)", 0, 2.3),
+    ("08_ramp_laid.jpg", "mouse: click - the ramp is laid", 0, 1.0),
+    ("09_solution1_rigged.jpg", "rig solution 1", 0, 1.1),
+    ("10_winching.jpg", "winch in (hold E", 0, 8.4),
+    ("11_result_solution1.jpg", "result panel", 0, 1.0),
+    ("12_solution2_rigged.jpg", "rig solution 2", 0, 1.1),
+    ("13_winching_pulley.jpg", "winch in (hold E", 1, 7.0),
+    ("14_result_solution2.jpg", "result panel", 1, 1.0),
+    ("15_after_retry_kept_rig.jpg", "retry (R)", 1, 1.6),
 ]
 
 
@@ -63,6 +69,12 @@ def main(argv):
     encode = json.load(open(os.path.join(args.take_dir, "encode.json")))
     frames = [f for f in take["frames"] if f.get("t") is not None]
     marks = take["marks"]
+    for r in take["results"]:
+        # the stars come from the game's result line: takes written before this rule stored the telemetry's
+        # value, which is still 0 on the last line before the result
+        found = re.search(r"stars=(\d)", r.get("missionEnd") or "")
+        if found:
+            r["stars"] = int(found.group(1))
     fps = take["averageFps"] or 60.0
     stills = []
     if not os.path.isdir(args.stills):
@@ -80,7 +92,8 @@ def main(argv):
         stills.append({"file": os.path.basename(args.stills.rstrip("/")) + "/" + name,
                        "takeSecond": round(mark["t"] + after, 2), "sourceFrame": frame["i"], "afterMark": mark["label"]})
 
-    console = take.get("console", [])
+    console_file = os.path.join(args.take_dir, "console.jsonl")
+    console_lines = sum(1 for _ in open(console_file, encoding="utf-8")) if os.path.exists(console_file) else 0
     summary = {
         "what": "Recording of the delivered Web build being played in headless Chrome at 1280x720, served from localhost with tools/serve_web.py",
         "when": take.get("when"),
@@ -98,13 +111,13 @@ def main(argv):
             "height": encode["height"], "codec": encode["codec"],
             "note": "kept outside Git next to the project; upload as a Release asset only with the owner's confirmation",
         },
-        "whatTheTakeShows": ["0-13 s  driving forward and back, build mode opened and closed",
-                             "13-41 s rig of solution 1 (self-test key F8, same API as the player's clicks), winching with E, E released when the car is in the safe zone, result panel, retry",
-                             "41-73 s rig of solution 2 (anchor + pulley, F9), winching, result panel, retry (the line is disconnected and the HUD says why)"],
+        "whatTheTakeShows": ["%6.1f s  %s" % (m["t"], m["label"]) for m in marks],
         "results": take["results"],
+        "mouseRiggedLine": take.get("mouseRiggedLine"),
+        "analysis": take.get("analysis"),
         "marks": marks,
         "stills": stills,
-        "consoleLines": len(console),
+        "consoleLines": console_lines,
     }
     out = os.path.join(root, args.out)
     if not os.path.isdir(os.path.dirname(out)):

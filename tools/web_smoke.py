@@ -2,7 +2,7 @@
 """Drive a Web build in a separate headless Chrome and keep what happened as evidence.
 
 Usage:
-  python3 -I tools/web_smoke.py <url> --out <dir> [--scenario l01] [--chrome <path>]
+  python3 -I tools/web_smoke.py <url> --out <dir> [--scenario l01|failures|load] [--chrome <path>]
 
 The browser is the installed Chrome started headless with its own temporary profile
 (so a running Chrome is untouched). It is driven through the DevTools protocol over a
@@ -17,17 +17,22 @@ The scenario "l01" plays the first level the way a player would:
   a retry after every one -> ten retries in a row -> the lazy line from the spawn with E
   held: overload warning and cut-out -> the 907x510 minimum size -> frame-rate and
   transfer numbers.
+The scenario "failures" is the failure and the retry, ten times over (task T05): the truck is
+driven from its start pose down the debris ramp and over the edge of the bench until the
+mission is lost (TruckFell), then R is pressed and the mission has to be running again on the
+start pose. It steers by the telemetry, so it adds "&telemetry=0.25" to the URL itself.
 It needs the build's self-test mode: add "?autotest=1" to the URL so the game prints a
 telemetry line every second, reports its connection points on screen while in Build mode
 and accepts F8/F9. The scripted rigs only replace the mouse clicks of the rigging; the
 driving, winching, retrying and the mouse rigging are ordinary input events.
 
 Everything lands in <out>: summary.json (checks with measured values), console.jsonl,
-chrome_stderr.log and the PNG screenshots. The exit code is non-zero when a check fails.
+chrome_stderr.log and JPEG screenshots. The exit code is non-zero when a check fails.
 """
 import argparse
 import base64
 import json
+import math
 import os
 import re
 import shutil
@@ -44,7 +49,7 @@ KEYS = {
     "w": ("KeyW", 87), "a": ("KeyA", 65), "s": ("KeyS", 83), "d": ("KeyD", 68),
     "b": ("KeyB", 66), "e": ("KeyE", 69), "q": ("KeyQ", 81), "r": ("KeyR", 82),
     "p": ("KeyP", 80), "z": ("KeyZ", 90), "1": ("Digit1", 49), "2": ("Digit2", 50),
-    "3": ("Digit3", 51), "4": ("Digit4", 52),
+    "3": ("Digit3", 51), "4": ("Digit4", 52), "5": ("Digit5", 53),
     " ": ("Space", 32), "Escape": ("Escape", 27), "Tab": ("Tab", 9),
     "ArrowUp": ("ArrowUp", 38), "ArrowDown": ("ArrowDown", 40),
     "ArrowLeft": ("ArrowLeft", 37), "ArrowRight": ("ArrowRight", 39),
@@ -370,9 +375,12 @@ class Smoke:
             self.chrome.call("Input.dispatchMouseEvent", params, session=self.sid)
             time.sleep(0.05)
 
+    SHOT_QUALITY = 88
+
     def shot(self, name):
-        data = self.chrome.call("Page.captureScreenshot", {"format": "png"}, session=self.sid, timeout=60)["data"]
-        path = os.path.join(self.out, name + ".png")
+        # JPEG since 2026-12-26: a PNG of the 1920x1080 page is about 1 MB, and a run keeps over thirty
+        data = self.chrome.call("Page.captureScreenshot", {"format": "jpeg", "quality": self.SHOT_QUALITY}, session=self.sid, timeout=60)["data"]
+        path = os.path.join(self.out, name + ".jpg")
         with open(path, "wb") as fh:
             fh.write(base64.b64decode(data))
         self.shots.append(os.path.basename(path))
@@ -425,6 +433,15 @@ class Smoke:
     # ---- self-test helpers ---------------------------------------------------------
     PICK = re.compile(r"\[AutoTest\] pick W=(?P<w>\d+) H=(?P<h>\d+) (?P<points>.*)")
 
+    @staticmethod
+    def pick_points(text):
+        """The connection points of one pick line as {name: (x, y)} in Unity pixels, or None."""
+        m = Smoke.PICK.search(text)
+        if not m:
+            return None
+        # the console hands the line over as a JSON string: quotes and a trailing \n included
+        return {name: (int(x), int(y)) for name, x, y in re.findall(r"(\S+?)=(-?\d+),(-?\d+)", m.group("points"))}
+
     def wait_telemetry(self, predicate, timeout):
         """Telemetry rows seen until one satisfies `predicate`: that row (or None) and every row seen."""
         deadline = time.time() + timeout
@@ -443,13 +460,8 @@ class Smoke:
         deadline = time.time() + timeout
         while True:
             for e in self.fresh():
-                m = self.PICK.search(e["text"])
-                if m:
-                    points = {}
-                    for token in m.group("points").split():
-                        name, _, xy = token.partition("=")
-                        x, _, y = xy.partition(",")
-                        points[name] = (int(x), int(y))
+                points = self.pick_points(e["text"])
+                if points:
                     return points
             if time.time() >= deadline:
                 return None
@@ -519,7 +531,14 @@ class Smoke:
             if mid_shot and not shot and time.time() - began > 7.0:
                 self.shot(mid_shot)
                 shot = True
-            if release_at_zone and released is None and any(in_safe_zone(d) for d in self.telemetry(entries)):
+            # "release E when the car has arrived": since task T03 the winch stops pulling by itself
+            # while E is held once all four wheels are in the zone, which is when the HUD says so. The
+            # state Attached while E is held is exactly that moment (the car's centre enters the zone
+            # earlier; a player who lets go then leaves the car's tail outside and wins nothing).
+            # The tension reads 0.0 kN by then (measured: Retracting at 2.1 kN, the next line Attached
+            # at 0.0 kN while the car rolls on), so the state decides, once the line has carried a load.
+            if release_at_zone and released is None and any(d["tension"] > 0.5 for d in self.telemetry(collected)) \
+                    and any(d["winch"] == "Attached" for d in self.telemetry(entries)):
                 self.key_up("e")
                 released = round(time.time() - began, 1)
             time.sleep(0.05)
@@ -547,10 +566,13 @@ class Smoke:
         self.key_up("w")
         self.wait(1.2)
         after = self.telemetry(self.fresh())
+        # the telemetry comes once a second, so the distance is taken between the line before the key
+        # went down and the last line 1.2 s after it came up (the truck coasts on in between)
         moved = dist(start, after[-1], "t") if after else 0.0
         top = max([d["speed"] for d in after] or [0.0])
         self.check("truck drives forward on W", moved > 1.0 and top > 3.0,
-                   "moved %.2f m in 2.5 s, top speed %.1f km/h, fps %s" % (moved, top, fps_range(after)))
+                   "moved %.2f m between the telemetry line before W went down and the last line 1.2 s after it came up (W held 2.5 s), top speed %.1f km/h, fps %s"
+                   % (moved, top, fps_range(after)))
         drive_fps = [d["fps"] for d in after]
 
         # reverse
@@ -560,7 +582,16 @@ class Smoke:
         self.wait(1.2)
         back = self.telemetry(self.fresh())
         returned = dist(after[-1], back[-1], "t") if back else 0.0
-        self.check("truck reverses on S", returned > 0.5, "moved %.2f m in 2 s" % returned)
+        self.check("truck reverses on S", returned > 0.5,
+                   "moved %.2f m between the last line before S went down and the last line 1.2 s after it came up (S held 2 s)" % returned)
+
+        # retry: both vehicles back on their start poses, the damage counters clean. The scripted rigs
+        # and the spots the mouse clicks below are laid out for the start poses.
+        self.tap("r")
+        row, _ = self.wait_telemetry(lambda d: d["resets"] > 0, 3.0)
+        home = dist(row, start, "t") if row else -1.0
+        self.check("R after driving puts the truck back on its start pose", bool(row) and row["state"] == "Running" and home < 0.3,
+                   "state=%s resets=%d, truck %.2f m from its start pose, reset %.2f ms" % (row["state"] if row else "?", row["resets"] if row else -1, home, row["resetMs"] if row else -1))
 
         # ---- rigging with a real mouse (task T04, defect D-TEST-1) --------------------
         self.tap("b")
@@ -723,12 +754,17 @@ class Smoke:
             car_moved = dist(car_before, telem[-1], "c") if telem else 0.0
             won = end is not None and "Won" in end["text"]
             stars = int(re.search(r"stars=(\d)", end["text"]).group(1)) if end else -1
-            if won and stars == 3:
+            # a pass described as "released" must have let go of E: it never passes with E still down
+            let_go = released is not None
+            ok = won and stars == 3 and peak > 1.0 and car_moved > 3.0 and (not release_at_zone or let_go)
+            if ok:
                 wins[index] += 1
-            self.check("%s with %s completes the rescue with three stars" % (label, how), won and stars == 3 and peak > 1.0 and car_moved > 3.0,
-                       "%s; %.1f s of winching, peak tension %.1f kN, car moved %.1f m, fps %s"
+            self.check("%s with %s completes the rescue with three stars" % (label, how), ok,
+                       "%s; %.1f s of winching%s, peak tension %.1f kN, car moved %.1f m, fps %s"
                        % (end["text"].split(" solution=")[0] if end else "mission did not end within %ds" % self.args.winch_timeout,
-                          seconds, peak, car_moved, fps_range(telem)))
+                          seconds, (" (E released after %.1f s; the mission ended %.1f s later)" % (released, seconds - released)) if let_go else
+                          (" (E was NOT released)" if release_at_zone else ""),
+                          peak, car_moved, fps_range(telem)))
             in_zone = [d["t"] for d in telem if in_safe_zone(d)]
             self.notes.setdefault("rescues", []).append({
                 "solution": label, "eReleased": release_at_zone, "releasedAfterS": released, "seconds": round(seconds, 1), "stars": stars,
@@ -787,12 +823,16 @@ class Smoke:
         # Holding E there is the overload case: stall at the rated pull, warning, then the cut-out.
         self.tap("b")
         self.wait(1.2)
+        self.tap("1")          # the line tool: the remove tool was the last one picked
+        self.wait(0.6)
         pick = self.wait_pick(3.0)
         if pick:
             self.mouse_click(*pick["winch"])
             self.wait(0.5)
             self.mouse_click(*pick["target:rear"])
             self.wait(1.4)
+            lazy = self.telemetry(self.fresh())[-1]
+            self.check("lazy line from the spawn rigged with the mouse", lazy["line"] == "on", "line=%s winch=%s" % (lazy["line"], lazy["winch"]))
             self.tap("b")
             self.wait(1.2)
             began = time.time()
@@ -801,14 +841,17 @@ class Smoke:
             while time.time() - began < 45:
                 rows = self.telemetry(self.fresh())
                 seen_rows.extend(rows)
-                if not warned and any(d["stall"] == 1 for d in rows):
+                # the overload warning (OVERLOAD n.n s on the tension meter): the winch's state says so.
+                # The stall flag alone comes and goes while the car scrapes along (measured: first at 15 s,
+                # the real jam at 33 s), so it is not what the screenshot shows.
+                if not warned and any(d["winch"] == "Overload" for d in rows):
                     warned = True
-                    self.wait(1.0)
+                    self.wait(0.4)
                     self.shot("10_overload_warning")
                 if any(d["line"] == "none" for d in rows):
                     cut = time.time() - began
                     break
-                if not shot and time.time() - began > 12:
+                if not shot and time.time() - began > 8:
                     self.shot("10_overload_pull")
                     shot = True
                 time.sleep(0.1)
@@ -865,6 +908,197 @@ class Smoke:
                               "hardwareConcurrency": state.get("hardwareConcurrency")}
         self.check("no start-up error banner", not state.get("warning"), state.get("warning") or "none")
 
+    # ---- scenario "failures": the mission lost and retried, ten times over (task T05) -------------
+    def drive_towards(self, tx, tz, timeout, stop_within=1.0, limit_kmh=None, stuck_after=None, steer_below_kmh=None):
+        """Hold W and steer toward a world point by the telemetry's heading (dead band of 8 degrees).
+        Returns the last telemetry row, the game's end-of-mission line if the mission ended on the way
+        (None otherwise) and whether it gave up because the truck stopped moving.
+        limit_kmh: hold the brake whenever the truck is faster than that and let it off 5 km/h below.
+        stuck_after: give up after this many seconds below 1.5 km/h (on its side, or against something).
+        steer_below_kmh: steer only while slower than that (a fast descent is driven straight: full lock at
+        45 km/h rolls the truck over, measured in the first trials of the failure route).
+        Steering by telemetry needs it four times a second (&telemetry=0.25). The recorder
+        (web_record.Recording.drive_to) runs the same loop on its own clock."""
+        began = time.time()
+        steering, last, ended, braking, crawling, stuck = None, None, None, False, 0.0, False
+        self.key_down("w")
+        try:
+            while time.time() - began < timeout:
+                entries = self.fresh()
+                rows = self.telemetry(entries)
+                if rows:
+                    last = rows[-1]
+                for e in entries:
+                    if "[Game] mission " in e["text"]:
+                        ended = e["text"].strip()
+                if ended or (last and math.hypot(tx - last["tx"], tz - last["tz"]) < stop_within):
+                    break
+                if last:
+                    # the game reports the heading as atan2(forward.x, forward.z): 0 = +Z, 90 = +X
+                    err = (math.degrees(math.atan2(tx - last["tx"], tz - last["tz"])) - last["yaw"] + 540.0) % 360.0 - 180.0
+                    if steer_below_kmh is not None and last["speed"] > steer_below_kmh:
+                        err = 0.0
+                    want = "d" if err > 8.0 else ("a" if err < -8.0 else None)
+                    if want != steering:
+                        if steering:
+                            self.key_up(steering)
+                        if want:
+                            self.key_down(want)
+                        steering = want
+                    if limit_kmh is not None:
+                        hold = last["speed"] > limit_kmh if not braking else last["speed"] > limit_kmh - 5.0
+                        if hold != braking:
+                            (self.key_down if hold else self.key_up)(" ")
+                            braking = hold
+                    if stuck_after is not None:
+                        crawling = crawling + 0.02 if last["speed"] < 1.5 else 0.0
+                        if time.time() - began > 3.0 and crawling >= stuck_after:
+                            stuck = True
+                            break
+                time.sleep(0.02)
+        finally:
+            if steering:
+                self.key_up(steering)
+            if braking:
+                self.key_up(" ")
+            self.key_up("w")
+        return last, ended, stuck
+
+    def brake_below(self, kmh, timeout=5.0):
+        """Hold Space until the telemetry reports the truck slower than `kmh`. Returns the last row."""
+        began, last = time.time(), None
+        self.key_down(" ")
+        try:
+            while time.time() - began < timeout:
+                time.sleep(0.05)
+                rows = self.telemetry(self.fresh())
+                if rows:
+                    last = rows[-1]
+                    if last["speed"] <= kmh:
+                        break
+        finally:
+            self.key_up(" ")
+        return last
+
+    def back_to_start(self, resets_before):
+        """Press R and wait for the telemetry row of the reset (None if the game does not report one)."""
+        self.tap("r")
+        row, _ = self.wait_telemetry(lambda d, n=resets_before: d["resets"] > n, 3.0)
+        self.wait(0.6)
+        return row
+
+    def lose_the_mission(self):
+        """Drive the truck from its start pose off the cliff. Returns the game's end-of-mission line if the
+        mission was lost (None otherwise), the seconds it took and why it stopped otherwise.
+
+        The road's shoulder is too steep to drive off (the truck grounds on its edge), so the way down is
+        the broken guardrail and the debris ramp (35 degrees), onto the scree bench the stranded car stands
+        on, past the car on its +Z side and on over the edge of the bench. The mission is lost when the
+        truck falls below the level's fail line (y < -18 m for L01; the valley floor is at -24 m).
+        What the first trials showed, and what this does about it:
+        - the gap in the guard rail is z -4..4 at x 3.35; the truck has to cross it square on, so the
+          road part is taken at a set speed and aimed at the top of the ramp (21, 3.4 as the first aim
+          made 3 of 8 runs catch the rail's end);
+        - braking on the ramp turns the truck around (it slid to a heading of 180 degrees once), so from
+          the top of the ramp on there is neither brake nor steering: steered at 45 km/h it ended on its
+          side on the bench in 1 of 3 runs, and driven straight it went over the edge in 4 of 4.
+        The truck passes the stranded car on its +Z side; on a line nearer z = 0 it shoves the car off
+        the bench on its way (1 of those 4 runs): the mission is then lost as TargetFell instead."""
+        began = time.time()
+        stopped = "the mission was still running"
+        last, lost, stuck = self.drive_towards(-2.0, -7.0, 12, limit_kmh=16.0, stuck_after=4.0)   # up the left side of the road
+        if not lost and not stuck:
+            self.brake_below(9)
+            last, lost, stuck = self.drive_towards(8.0, 1.2, 12, stop_within=1.5, limit_kmh=18.0, stuck_after=4.0)
+            stopped = "stuck before the top of the ramp"
+        if not lost and not stuck:
+            last, lost, stuck = self.drive_towards(46.0, 2.6, 25, stuck_after=4.0, steer_below_kmh=22.0)
+            stopped = "stuck on the way down"
+        if not lost and not stuck:
+            # it has left the bench by now; the run down to the fail line takes a moment
+            line, _ = self.wait_for_text("[Game] mission ", 12.0)
+            lost = line["text"].strip() if line else None
+        if lost:
+            stopped = None
+        elif last:
+            stopped += " (truck at x=%.1f y=%.1f z=%.1f, %.0f km/h)" % (last["tx"], last["ty"], last["tz"], last["speed"])
+        return lost, round(time.time() - began, 1), stopped
+
+    def scenario_failures(self):
+        """Lose the mission and retry, as many times as --failures says (ten by default).
+
+        Every run starts from the start pose, so it is the same drive every time. A run that does not end
+        in the loss (the truck stuck, or still rolling after 12 s) is retried from the start pose; the
+        attempts are recorded with the outcome, and a cycle only passes when the mission was lost by a fall."""
+        self.wait(2.0)
+        first = self.telemetry(self.fresh())
+        self.check("level loads and reports telemetry", bool(first),
+                   (("%d telemetry line(s); state=%s mode=%s" % (len(first), first[-1]["state"], first[-1]["mode"])) if first
+                    else "no [AutoTest] line within 2 s of the game being ready (is ?autotest=1 in the URL?)"))
+        if not first:
+            return
+        start = first[-1]
+        total = self.args.failures
+        outcomes = []
+        for i in range(1, total + 1):
+            row, _ = self.wait_telemetry(lambda d: True, 2.0)
+            resets = (row or start)["resets"]
+            attempts = []
+            lost, after = None, []
+            for attempt in range(1, 5):
+                # from the start pose (the first cycle starts there; the reset makes every cycle the same)
+                row = self.back_to_start(resets)
+                resets = row["resets"] if row else resets
+                lost, seconds, stopped = self.lose_the_mission()
+                attempts.append({"attempt": attempt, "seconds": seconds, "lost": lost, "stopped": stopped})
+                if lost:
+                    break
+            # the first telemetry row after the loss: the state the game has gone to and where the truck is
+            row, rows = self.wait_telemetry(lambda d: d["state"] != "Running", 3.0)
+            fell = next((d for d in rows if d["state"] != "Running"), None)
+            reason = re.search(r"fail=(\w+)", lost or "")
+            kind = reason.group(1) if reason else None
+            # the mission is lost when a body falls below the fail line: the truck's, or the stranded car's
+            # when the truck shoves it off the bench on its way down
+            below = {"TruckFell": "ty", "TargetFell": "cy"}.get(kind)
+            ok = bool(lost) and "Lost" in lost and below is not None and fell is not None and fell[below] < -18.0
+            self.wait(1.0)          # the result panel
+            if i == 1 or i == total:
+                self.shot("F%02d_failure_panel" % i)
+            final = attempts[-1]
+            detail = "%s; %s, the %s is at y = %s m in the first line after the loss (fail line -18 m), %d attempt%s, %.1f s in the last one" % (
+                lost or "the mission was NOT lost", kind or "no reason in the line",
+                "truck" if below == "ty" else "stranded car", ("%.2f" % fell[below]) if (fell and below) else "?",
+                len(attempts), "" if len(attempts) == 1 else "s", final["seconds"])
+            if not lost:
+                detail += " (%s)" % (final["stopped"] or "?")
+            self.check("failure %d of %d: the truck driven off the cliff ends the mission" % (i, total), ok, detail)
+            # the retry: the mission running again, the truck on its start pose, nobody touching a key
+            resets = (row or {"resets": resets})["resets"]
+            row = self.back_to_start(resets)
+            self.wait_telemetry(lambda d: True, 1.5)
+            home = dist(row, start, "t") if row else -1.0
+            car_home = dist(row, start, "c") if row else -1.0
+            back = bool(row) and row["state"] == "Running" and home < 0.3 and car_home < 0.5
+            self.check("retry %d of %d: R puts both vehicles back on their start poses and the mission running" % (i, total), back,
+                       "state=%s resets=%s, truck %.2f m and car %.2f m from their start poses, reset %s ms"
+                       % (row["state"] if row else "?", row["resets"] if row else "?", home, car_home, row["resetMs"] if row else "?"))
+            if i == 1:
+                self.shot("F%02d_after_retry" % i)
+            outcomes.append({"failure": i, "ok": ok, "retryOk": back, "attempts": attempts, "line": lost, "kind": kind,
+                             "truckY": fell["ty"] if fell else None, "carY": fell["cy"] if fell else None,
+                             "resetMs": row["resetMs"] if row else None, "truckOffStartM": round(home, 2),
+                             "carOffStartM": round(car_home, 2)})
+        self.notes["failures"] = outcomes
+        self.check("%d failures and %d retries in a row" % (total, total),
+                   all(o["ok"] and o["retryOk"] for o in outcomes),
+                   "%d of %d cycles ended in the mission being lost by a fall (%s); %d of %d retries put the mission back on its start pose; "
+                   "%d attempt(s) in total, slowest reset %s ms"
+                   % (sum(1 for o in outcomes if o["ok"]), total,
+                      ", ".join("%s %d" % (k, sum(1 for o in outcomes if o["kind"] == k)) for k in ("TruckFell", "TargetFell")),
+                      sum(1 for o in outcomes if o["retryOk"]), total,
+                      sum(len(o["attempts"]) for o in outcomes), "%.2f" % max([o["resetMs"] or 0.0 for o in outcomes])))
+
     def console_report(self):
         everything = self.chrome.console_since(0)
         gl = [e for e in everything if "GL_INVALID" in e["text"] or "Mismatch between texture" in e["text"] or "WebGL: INVALID" in e["text"]]
@@ -892,8 +1126,10 @@ class Smoke:
         try:
             self.start()
             url = self.args.url
-            if self.args.scenario == "l01" and "autotest=1" not in url:
+            if self.args.scenario in ("l01", "failures") and "autotest=1" not in url:
                 url += ("&" if "?" in url else "?") + "autotest=1"
+            if self.args.scenario == "failures" and "telemetry=" not in url:
+                url += "&telemetry=0.25"        # it steers by the telemetry: four lines a second
             console = None
             try:
                 state = self.load(url)
@@ -901,6 +1137,8 @@ class Smoke:
                       % (url, self.timings.get("unityReadyMs"), self.timings.get("loadEventMs"), self.timings.get("gameplayStartMs"), state.get("canvas")), flush=True)
                 if self.args.scenario == "l01":
                     self.scenario_l01()
+                elif self.args.scenario == "failures":
+                    self.scenario_failures()
                 elif self.args.scenario == "load":
                     self.wait(3)
                     self.shot("loaded_%dx%d" % (self.width, self.height))
@@ -955,7 +1193,8 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("url")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--scenario", default="l01", choices=["l01", "load"])
+    ap.add_argument("--scenario", default="l01", choices=["l01", "failures", "load"])
+    ap.add_argument("--failures", type=int, default=10, help="scenario 'failures': how many times to lose the mission and retry")
     ap.add_argument("--width", type=int, default=1920)
     ap.add_argument("--height", type=int, default=1080)
     ap.add_argument("--chrome", default=DEFAULT_CHROME)

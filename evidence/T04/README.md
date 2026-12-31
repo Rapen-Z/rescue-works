@@ -1,14 +1,14 @@
 # evidence/T04 — 滑轮与可摆放工程组件（S1）
 
-分支 `work/s1-core-physics`。滑轮改向、锚点、撤销和预算在 P0 已有并有测试；本任务新增可摆放的坡道板（放置预览、合法性检查、撤销、预算、右键转向），并补上"直拉 vs 改向"在同一目标上的对照数据。全部是 Editor 里的 PhysX 仿真，跑在真实的 L01 关卡几何上。浏览器里用真实鼠标布线和放坡道板的冒烟检查已经写进 `tools/web_smoke.py`，要在 T05 的 Web 构建上跑，证据在 `../T05/`。
+分支 `work/s1-core-physics`。滑轮改向、锚点、撤销和预算在 P0 已有并有测试；本任务新增可摆放的坡道板（放置预览、合法性检查、撤销、预算、右键转向），并补上"直拉 vs 改向"在同一目标上的对照数据。全部是 Editor 里的 PhysX 仿真，跑在真实的 L01 关卡几何上。浏览器里用真实鼠标布线和放坡道板的检查（`tools/web_smoke.py`）已在 T05 的 Web 构建上跑通，证据在 `../T05/`。
 
 ## 验收条目
 
 | 条目 | 结果 | 证据 |
 |---|---|---|
 | T04-01 同一目标直拉与改向方案有可测差异 | **PASS（Editor）** | `direct_vs_pulley.json`、`L01_DirectVersusPulley_ComparedOnTheSameCar` |
-| T04-02 预览与碰撞一致 | **PASS（Editor）**；浏览器 NOT_RUN（T05） | `Ramp_PreviewAndClickAgree_AndIllegalSpotsAreRefused`、`Ramp_IsSolidForWheelsAndRope_…` |
-| T04-03 非法摆放被阻止 | **PASS（Editor）**；浏览器 NOT_RUN（T05） | 同上 |
+| T04-02 预览与碰撞一致 | **PASS（Editor + 浏览器）** | `Ramp_PreviewAndClickAgree_AndIllegalSpotsAreRefused`、`Ramp_IsSolidForWheelsAndRope_…`；浏览器：`../web_smoke/2026-12-31_s1/summary.json` 第 15–17 项（预览有效→点击放下；车下、陡坡上预览拒绝，点击后板数不变） |
+| T04-03 非法摆放被阻止 | **PASS（Editor + 浏览器）** | 同上；浏览器另有：压着第一块板被拒（第 19 项）、第三块板被拒（第 22 项，车上只有两块） |
 | T04-04 重置后不遗留组件；不得用纯装饰滑轮冒充功能 | **PASS（Editor）** | `Ramp_IsSolidForWheelsAndRope_AndNothingIsLeftAfterUndoRemoveAndClear`、`Pulley_RedirectsThePull` |
 
 关于"重置后不遗留组件"：游戏里的"重试"（R）按 P0 的决定 D-013 **保留玩家摆好的器材**（锚点、滑轮，现在还有坡道板），只把两辆车放回出生点、把绳放回松弛态；"清空器材"、撤销、删除工具才是把组件拿走，拿走之后同一帧内就不再碰撞（见下）。如果用户要的是"重试也清掉器材"，改一行即可，但那样每次重试都要重新布线。
@@ -75,6 +75,5 @@ tools/unity_headless.sh tests-editmode --no-quit -runTests -testPlatform EditMod
 
 ## 未测
 
-- 浏览器里用真实鼠标放板、右键转向、HUD 的第 5 个按钮和"Ramps"一行（已写进 `tools/web_smoke.py`，等 T05 的构建）。
-- 坡道板在画面上的样子（半透明预览的颜色、放在碎石坡边上是否贴合地面）：Editor 无渲染。
-- 触屏上怎么转坡道板：没有做（只有鼠标右键）。
+- 浏览器：真实鼠标放板、右键转 15°、三种被拒的情形、撤销与删除已在 2026-12-26 的构建上通过（`../T05/README.md`）；HUD 的第 5 个按钮和器材面板的 Ramps 一行在截图里可见。**触屏上怎么转坡道板：没有做**（只有鼠标右键），也没有触屏设备。
+- 画面：录屏静帧 `../T05/recording_stills/07_ramp_preview.jpg`（预览是一块绿色板）和 `08_ramp_laid.jpg`（放下后是橙红色坡道板）。预览的材质是半透明的，但在截图里看不出透明；放在碎石坡边上是否贴合地面：未测（合法位置只允许 ≤ 10° 的地面）。

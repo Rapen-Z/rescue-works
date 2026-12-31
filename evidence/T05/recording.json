@@ -1,0 +1,400 @@
+{
+ "what": "Recording of the delivered Web build being played in headless Chrome at 1280x720, served from localhost with tools/serve_web.py",
+ "when": "2026-12-26 22:03:20",
+ "url": "http://127.0.0.1:8765/?autotest=1&telemetry=0.25",
+ "build": {
+  "zip": "release/RescueWorks_web_0.1.0_2026-12-26.zip",
+  "sha256": "6a0cdd6335bbe9ecee6fbb219ec02b0eddd97430f1414723ccb7d3f4e16a0f62"
+ },
+ "how": [
+  "python3 -I tools/web_record.py \"http://127.0.0.1:8765/?autotest=1&telemetry=0.25\" --out <take_dir>   (Page.startScreencast, one JPEG per frame Chrome produced, real key events)",
+  "Blender -b --python tools/encode_recording.py -- <take_dir> <out.mp4> --fps 30          (nearest-frame resampling to 30 fps, H.264 in MP4)",
+  "python3 -I tools/recording_summary.py <take_dir> <out.mp4> --out evidence/T05/recording.json --stills evidence/T05/recording_stills"
+ ],
+ "capturedFrames": 7321,
+ "capturedSeconds": 123.85,
+ "captureFps": 59.1,
+ "video": {
+  "file": "../RescueWorks_recordings/2026-12-26_s1_take1/l01_gameplay_2026-12-26.mp4",
+  "bytes": 45333818,
+  "sha256": "7945cc4b3b81a7139125d3c67c92287f6436795b01d71fd0272f232d1cfc5d7d",
+  "frames": 3716,
+  "fps": 30,
+  "seconds": 123.87,
+  "width": 1280,
+  "height": 720,
+  "codec": "H.264 in MP4 (Blender 5.2.5 LTS)",
+  "note": "kept outside Git next to the project; upload as a Release asset only with the owner's confirmation"
+ },
+ "whatTheTakeShows": [
+  "   0.0 s  cold start: the page is navigated",
+  "   0.3 s  loaded: the level is playable",
+  "   2.8 s  driving: forward (W)",
+  "   5.4 s  driving: brake (Space)",
+  "   6.8 s  driving: reverse (S)",
+  "   9.2 s  driving: steer left (W + A), then right (W + D)",
+  "  15.1 s  driving: reverse turn (S + A)",
+  "  18.5 s  driving: stopped",
+  "  18.5 s  failure: driving up to the broken guardrail (from the start pose)",
+  "  24.1 s  failure: down the debris ramp, past the stranded car",
+  "  29.9 s  failure: the truck is off the road (y=-17.26, Running)",
+  "  32.9 s  retry after the failure (R)",
+  "  36.0 s  build mode (B)",
+  "  37.8 s  mouse: click the winch on the back of the truck",
+  "  39.3 s  mouse: click the car's tow hook - line connected",
+  "  42.4 s  ramp tool (5): the preview follows the mouse",
+  "  45.3 s  mouse: click - the ramp is laid",
+  "  49.0 s  mouse: under the truck the preview is refused",
+  "  50.0 s  undo (Z)",
+  "  51.3 s  back to driving (B)",
+  "  52.6 s  rig solution 1: direct pull (self-test key F8)",
+  "  54.7 s  winch in (hold E to the end)",
+  "  62.7 s  winching: the car is coming up the debris ramp",
+  "  79.6 s  result panel",
+  "  83.1 s  retry (R)",
+  "  86.7 s  rig solution 2: anchor and pulley (self-test key F9)",
+  "  88.7 s  winch in (hold E to the end)",
+  "  96.8 s  winching: the car is coming up the debris ramp",
+  " 116.3 s  result panel",
+  " 119.8 s  retry (R)",
+  " 123.4 s  end of the take"
+ ],
+ "results": [
+  {
+   "solution": "solution 1: direct pull",
+   "missionEnd": "\"[Game] mission Won t=45.6s stars=3 fail=None tools=0 peakTension=8.0kN solution=direct_pull\\n\"",
+   "eReleasedAfterS": null,
+   "lineWhenRigged": "on",
+   "winchStateAtEnd": "Attached",
+   "stars": 3
+  },
+  {
+   "solution": "solution 2: anchor and pulley",
+   "missionEnd": "\"[Game] mission Won t=32.1s stars=3 fail=None tools=2 peakTension=11.6kN solution=anchor_pulley\\n\"",
+   "eReleasedAfterS": null,
+   "lineWhenRigged": "on",
+   "winchStateAtEnd": "Attached",
+   "stars": 3
+  }
+ ],
+ "mouseRiggedLine": "on",
+ "analysis": {
+  "rows": 483,
+  "periodS": null,
+  "road": {
+   "rows": 62,
+   "seconds": 15.62,
+   "topSpeedKmh": 23.8,
+   "truckHeightMinM": -0.01,
+   "truckHeightMaxM": 0.01,
+   "largestStepBeyondSpeedM": -0.132,
+   "largestHeadingStepDeg": 14.0,
+   "telemetryPeriodMinS": 0.239,
+   "telemetryPeriodMaxS": 0.274,
+   "longestStallS": 0.274,
+   "fpsMin": 53,
+   "fpsMax": 67,
+   "truckXYawRangeDeg": [
+    -47.8,
+    40.8
+   ],
+   "distanceM": 33.64,
+   "hiddenOccludersMax": 2
+  },
+  "checks": {
+   "speedWithinLimit": true,
+   "truckStaysOnTheRoadSurface": true,
+   "noJumpsBeyondTheSpeed": true,
+   "telemetryKeptFlowing": true,
+   "truckLeftTheRoad": true,
+   "retryPutTheTruckBackOnTheRoad": true,
+   "noOverloadDuringTheReferenceRescues": true,
+   "mouseRiggedTheLine": true,
+   "mouseLaidARamp": true,
+   "missionWasLostWhenTheTruckFell": true,
+   "bothRescuesWon": true
+  },
+  "failure": {
+   "truckWhenOffTheRoad": [
+    37.23,
+    -18.24,
+    4.9
+   ],
+   "lowestTruckY": -18.24,
+   "truckAfterRetry": [
+    0.9,
+    0.0,
+    -15.99
+   ],
+   "resetsAfterRetry": 2,
+   "stateAfterRetry": "Running"
+  },
+  "winch": {
+   "loadedRows": 148,
+   "peakTensionKN": 8.6,
+   "stallRows": 0,
+   "overloadRows": 0,
+   "cutouts": 0,
+   "retractingRows": 151,
+   "attachedRowsWhileTaut": 0
+  },
+  "rampsLaidByMouse": 1,
+  "failureLine": "\"[Game] mission Lost t=11.4s stars=0 fail=TruckFell tools=0 peakTension=0.0kN solution=\\n\""
+ },
+ "marks": [
+  {
+   "label": "cold start: the page is navigated",
+   "t": 0.0,
+   "frame": 0
+  },
+  {
+   "label": "loaded: the level is playable",
+   "t": 0.27,
+   "frame": 8
+  },
+  {
+   "label": "driving: forward (W)",
+   "t": 2.774,
+   "frame": 158
+  },
+  {
+   "label": "driving: brake (Space)",
+   "t": 5.378,
+   "frame": 314
+  },
+  {
+   "label": "driving: reverse (S)",
+   "t": 6.782,
+   "frame": 398
+  },
+  {
+   "label": "driving: steer left (W + A), then right (W + D)",
+   "t": 9.184,
+   "frame": 542
+  },
+  {
+   "label": "driving: reverse turn (S + A)",
+   "t": 15.091,
+   "frame": 897
+  },
+  {
+   "label": "driving: stopped",
+   "t": 18.503,
+   "frame": 1102
+  },
+  {
+   "label": "failure: driving up to the broken guardrail (from the start pose)",
+   "t": 18.503,
+   "frame": 1102
+  },
+  {
+   "label": "failure: down the debris ramp, past the stranded car",
+   "t": 24.138,
+   "frame": 1440
+  },
+  {
+   "label": "failure: the truck is off the road (y=-17.26, Running)",
+   "t": 29.927,
+   "frame": 1787
+  },
+  {
+   "label": "retry after the failure (R)",
+   "t": 32.928,
+   "frame": 1967
+  },
+  {
+   "label": "build mode (B)",
+   "t": 36.013,
+   "frame": 2152
+  },
+  {
+   "label": "mouse: click the winch on the back of the truck",
+   "t": 37.816,
+   "frame": 2253
+  },
+  {
+   "label": "mouse: click the car's tow hook - line connected",
+   "t": 39.34,
+   "frame": 2313
+  },
+  {
+   "label": "ramp tool (5): the preview follows the mouse",
+   "t": 42.359,
+   "frame": 2466
+  },
+  {
+   "label": "mouse: click - the ramp is laid",
+   "t": 45.277,
+   "frame": 2633
+  },
+  {
+   "label": "mouse: under the truck the preview is refused",
+   "t": 49.029,
+   "frame": 2829
+  },
+  {
+   "label": "undo (Z)",
+   "t": 50.029,
+   "frame": 2889
+  },
+  {
+   "label": "back to driving (B)",
+   "t": 51.315,
+   "frame": 2966
+  },
+  {
+   "label": "rig solution 1: direct pull (self-test key F8)",
+   "t": 52.602,
+   "frame": 3044
+  },
+  {
+   "label": "winch in (hold E to the end)",
+   "t": 54.686,
+   "frame": 3168
+  },
+  {
+   "label": "winching: the car is coming up the debris ramp",
+   "t": 62.702,
+   "frame": 3649
+  },
+  {
+   "label": "result panel",
+   "t": 79.57,
+   "frame": 4661
+  },
+  {
+   "label": "retry (R)",
+   "t": 83.073,
+   "frame": 4872
+  },
+  {
+   "label": "rig solution 2: anchor and pulley (self-test key F9)",
+   "t": 86.661,
+   "frame": 5087
+  },
+  {
+   "label": "winch in (hold E to the end)",
+   "t": 88.743,
+   "frame": 5212
+  },
+  {
+   "label": "winching: the car is coming up the debris ramp",
+   "t": 96.787,
+   "frame": 5694
+  },
+  {
+   "label": "result panel",
+   "t": 116.299,
+   "frame": 6865
+  },
+  {
+   "label": "retry (R)",
+   "t": 119.801,
+   "frame": 7075
+  },
+  {
+   "label": "end of the take",
+   "t": 123.388,
+   "frame": 7290
+  }
+ ],
+ "stills": [
+  {
+   "file": "recording_stills/00_start.jpg",
+   "takeSecond": 1.77,
+   "sourceFrame": 97,
+   "afterMark": "loaded: the level is playable"
+  },
+  {
+   "file": "recording_stills/01_driving_forward.jpg",
+   "takeSecond": 4.57,
+   "sourceFrame": 264,
+   "afterMark": "driving: forward (W)"
+  },
+  {
+   "file": "recording_stills/02_driving_steer.jpg",
+   "takeSecond": 10.78,
+   "sourceFrame": 637,
+   "afterMark": "driving: steer left (W + A), then right (W + D)"
+  },
+  {
+   "file": "recording_stills/03_failure_down_the_ramp.jpg",
+   "takeSecond": 26.74,
+   "sourceFrame": 1594,
+   "afterMark": "failure: down the debris ramp, past the stranded car"
+  },
+  {
+   "file": "recording_stills/04_failure_lost.jpg",
+   "takeSecond": 31.13,
+   "sourceFrame": 1858,
+   "afterMark": "failure: the truck is off the road (y=-17.26, Running)"
+  },
+  {
+   "file": "recording_stills/05_after_retry.jpg",
+   "takeSecond": 34.53,
+   "sourceFrame": 2062,
+   "afterMark": "retry after the failure (R)"
+  },
+  {
+   "file": "recording_stills/06_build_mode_line_by_mouse.jpg",
+   "takeSecond": 40.54,
+   "sourceFrame": 2384,
+   "afterMark": "mouse: click the car's tow hook - line connected"
+  },
+  {
+   "file": "recording_stills/07_ramp_preview.jpg",
+   "takeSecond": 44.66,
+   "sourceFrame": 2602,
+   "afterMark": "ramp tool (5): the preview follows the mouse"
+  },
+  {
+   "file": "recording_stills/08_ramp_laid.jpg",
+   "takeSecond": 46.28,
+   "sourceFrame": 2692,
+   "afterMark": "mouse: click - the ramp is laid"
+  },
+  {
+   "file": "recording_stills/09_solution1_rigged.jpg",
+   "takeSecond": 53.7,
+   "sourceFrame": 3109,
+   "afterMark": "rig solution 1: direct pull (self-test key F8)"
+  },
+  {
+   "file": "recording_stills/10_winching.jpg",
+   "takeSecond": 63.09,
+   "sourceFrame": 3664,
+   "afterMark": "winch in (hold E to the end)"
+  },
+  {
+   "file": "recording_stills/11_result_solution1.jpg",
+   "takeSecond": 80.57,
+   "sourceFrame": 4720,
+   "afterMark": "result panel"
+  },
+  {
+   "file": "recording_stills/12_solution2_rigged.jpg",
+   "takeSecond": 87.76,
+   "sourceFrame": 5152,
+   "afterMark": "rig solution 2: anchor and pulley (self-test key F9)"
+  },
+  {
+   "file": "recording_stills/13_winching_pulley.jpg",
+   "takeSecond": 95.74,
+   "sourceFrame": 5626,
+   "afterMark": "winch in (hold E to the end)"
+  },
+  {
+   "file": "recording_stills/14_result_solution2.jpg",
+   "takeSecond": 117.3,
+   "sourceFrame": 6924,
+   "afterMark": "result panel"
+  },
+  {
+   "file": "recording_stills/15_after_retry_kept_rig.jpg",
+   "takeSecond": 121.4,
+   "sourceFrame": 7170,
+   "afterMark": "retry (R)"
+  }
+ ],
+ "consoleLines": 625
+}
