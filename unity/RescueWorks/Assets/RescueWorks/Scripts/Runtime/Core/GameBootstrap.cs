@@ -395,7 +395,7 @@ namespace RescueWorks
                 }
                 AppendScreen(sb, n.nodeId, n.WorldPosition);
             }
-            AppendScreen(sb, "spot:gap", new Vector3(-1.2f, 0f, 0f));
+            AppendScreen(sb, "spot:anchor", new Vector3(-4.0f, 0f, 0f));     // the verge past the safe zone: where the pulley solution plants its anchor
             AppendScreen(sb, "spot:road", new Vector3(-1.2f, 0f, -4f));
             AppendScreen(sb, "spot:road2", new Vector3(-1.2f, 0f, -8f));
             // for the ramp tool: three flat spots of road, and the shoulder beyond the road edge (too steep for a ramp)

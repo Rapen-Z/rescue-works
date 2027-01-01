@@ -643,7 +643,7 @@ namespace RescueWorks
             // neither "take up the slack" nor "change the pull direction" is what the player has to do now.
             if (g.Mission.TargetInZone)
             {
-                return "The car is in the safe zone - release E and let it settle.";
+                return "The car is in the safe zone, its parking brake is on - release E.";
             }
             if (w.IsOverloaded)
             {

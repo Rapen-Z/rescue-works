@@ -295,7 +295,12 @@ namespace RescueWorks.Tests
             // The car is dragged 25 m over the scree in fits and starts before it jams for good under the
             // road edge, scraping on at a few centimetres per second under the rated pull. What has to be
             // predictable is the overload on that final jam: mark when the line is at the rated pull to stay.
-            float jamAt = -1f, jamSinceWarning = -1f, warnedAt = -1f;
+            // A scraping load flickers around the rated pull; the winch's own stall timer survives a dip of
+            // a step or two (it decays at twice the rate only while the load is off), so such a dip does not
+            // end the jam here either. Counting every dip ended the jam 0.06 s before the warning on
+            // 2027-01-01, although the line had been at the rated pull for half a second (D-RESET-2's settle
+            // had moved the car's resting pose by millimetres, and the scrape over the scree is chaotic).
+            float jamAt = -1f, jamSinceWarning = -1f, warnedAt = -1f, dipFor = 0f;
             int cutouts = 0;
             _game.Winch.OverloadReleased += w => cutouts++;
             var trace = new System.Text.StringBuilder();
@@ -315,10 +320,19 @@ namespace RescueWorks.Tests
                     {
                         jamAt = t;
                     }
+                    dipFor = 0f;
                 }
                 else if (load < _game.Winch.StallFraction - _game.Winch.StallHysteresis)
                 {
-                    jamAt = -1f;
+                    dipFor += Dt;
+                    if (dipFor >= 0.05f)
+                    {
+                        jamAt = -1f;
+                    }
+                }
+                else
+                {
+                    dipFor = 0f;
                 }
                 if (warnedAt < 0f && _game.Winch.IsOverloaded)
                 {
@@ -535,10 +549,11 @@ namespace RescueWorks.Tests
             // when it does not.
             yield return Boot();
             Vector3 truckSpawn = _game.Truck.Body.position;
-            // Both reference lines fit the rope from the spawn: the direct pull is 25 m, anchor_pulley is
-            // run from a parking spot 2 m nearer the gap and needs 41 m of the 42 m rope (defect D-BAL-2:
-            // with the 40 m rope of the first build a retry had to disconnect it and the player had to
-            // rig it again).
+            // Both reference lines fit the rope from the spawn: the direct pull is 25 m; anchor_pulley runs
+            // from a parking spot 2 m nearer the gap to an anchor on the verge past the zone and needs about
+            // 43.6 m of the 46 m rope (defect D-BAL-2: with the 40 m rope of the first build a retry had to
+            // disconnect it and the player had to rig it again; the anchor moved off the lane and the rope
+            // was lengthened on 2027-01-01, decision D-033).
             var lineSurvives = new Dictionary<string, bool> { { "direct_pull", true }, { "anchor_pulley", true } };
             foreach (SolutionData s in _game.Level.solutions)
             {
@@ -773,6 +788,72 @@ namespace RescueWorks.Tests
             Assert.AreEqual(MissionState.Running, _game.Mission.State);
             Assert.Less(ms, 1000f, "retry is effectively instant");
             Assert.Less(Vector3.Distance(_game.Target.Body.position, carStart), 0.5f, "car is back on its start pose");
+        }
+
+        /// <summary>
+        /// D-RESET-2: a retry after the car had been knocked off its bench put it back on its start pose, but
+        /// the car set off on its own at walking pace and rolled off the bench again within 7 s (recording of
+        /// 2027-01-01, after the truck had rammed it at 45 km/h: TargetFell twice in a row, and the rescues
+        /// rigged after the retry went nowhere because the mission was already lost).
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Mission_AfterAFallAndRetryTheCarStaysOnItsBench()
+        {
+            yield return Boot();
+            Sim(1.0f, null);
+            Vector3 carStart = _game.Target.Body.position;
+            // shoved off the bench: it rolls along +X (the way the ramp points), over the edge and on down
+            // the scree on its wheels, so the wheels are turning when the mission is lost
+            _game.Target.Body.linearVelocity = new Vector3(3f, 0f, 0.2f);
+            float fallen = 0f;
+            while (_game.Mission.State == MissionState.Running && fallen < 12f)
+            {
+                _game.Truck.Step(Dt);
+                _game.Target.Step(Dt);
+                _game.Winch.Step(Dt);
+                _game.Mission.Step(Dt);
+                Physics.Simulate(Dt);
+                fallen += Dt;
+            }
+            Assert.AreEqual(MissionState.Lost, _game.Mission.State, "the car fell");
+            Assert.AreEqual(FailReason.TargetFell, _game.Mission.FailReasonKind);
+            float spinning = 0f;
+            foreach (var w in _game.Target.Wheels)
+            {
+                spinning = Mathf.Max(spinning, Mathf.Abs(w.collider.rpm));
+            }
+            Debug.Log("[Test] the car fell after " + fallen.ToString("0.0") + " s; wheels " + Wheels(_game.Target));
+            Assert.Greater(spinning, 120f, "its wheels are still turning when the mission is lost");
+            _game.ResetMission();
+            Debug.Log("[Test] right after the retry: car " + Pose(_game.Target) + " v=" + _game.Target.Body.linearVelocity.ToString("0.00") + " wheels " + Wheels(_game.Target));
+            _game.Truck.Step(Dt);
+            _game.Target.Step(Dt);
+            _game.Winch.Step(Dt);
+            _game.Mission.Step(Dt);
+            Physics.Simulate(Dt);
+            Debug.Log("[Test] one step on: wheels " + Wheels(_game.Target) + " v=" + _game.Target.Body.linearVelocity.ToString("0.000"));
+            var trace = new System.Text.StringBuilder();
+            float away = 0f;
+            for (int i = 0; i < 350; i++)          // 7 s: in the recording the car was over the edge at 6.6 s
+            {
+                _game.Truck.Step(Dt);
+                _game.Target.Step(Dt);
+                _game.Winch.Step(Dt);
+                _game.Mission.Step(Dt);
+                Physics.Simulate(Dt);
+                away = Mathf.Max(away, Vector3.Distance(_game.Target.Body.position, carStart));
+                if (i % 25 == 24)
+                {
+                    trace.Append("    t=").Append(((i + 1) * Dt).ToString("0.0")).Append(" s  car ").Append(Pose(_game.Target)).Append("  ").Append(Wheels(_game.Target)).Append('\n');
+                }
+                if (_game.Mission.State != MissionState.Running)
+                {
+                    break;
+                }
+            }
+            Debug.Log("[Test] after the retry: furthest " + away.ToString("0.00") + " m from the start pose; mission " + _game.Mission.State + "\n" + trace);
+            Assert.AreEqual(MissionState.Running, _game.Mission.State, "the car does not fall again by itself");
+            Assert.Less(away, 0.1f, "the car stays where the retry put it");
         }
 
         [UnityTest]

@@ -4,7 +4,7 @@
 
 Repository: <https://github.com/Rapen-Z/rescue-works> (public; baseline = tag `t00-baseline`). This repository is the whole project: Unity project, level data, art sources, tools, tests, evidence and documents. The Web build is delivered next to it as a ZIP with a SHA-256 record (see `release/`).
 
-**Current stage: S1 complete, waiting for the G1 acceptance** — the first level *Cliff Edge Rescue* (one truck, one stranded car, winch + anchors + pulleys + layable ramps, two verified rescue solutions) now runs on the reworked physics: hill starts, a winch that stalls at its rated pull and lets go on overload, a retry that leaves nothing pulling, ramps the player lays. The build of 2026-12-26 was self-checked in the browser (52/52) and recorded; the owner has not played it yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what passed, what failed and what was not tested, [CURRENT_STATE_AUDIT.md](CURRENT_STATE_AUDIT.md) for the full feature / defect audit, and [BASELINE.md](BASELINE.md) for the inventory.
+**Current stage: S1 complete, G1 accepted by the owner on 2027-01-01 (their one piece of feedback is handled)** — the first level *Cliff Edge Rescue* (one truck, one stranded car, winch + anchors + pulleys + layable ramps, two verified rescue solutions) now runs on the reworked physics: hill starts, a winch that stalls at its rated pull and lets go on overload, a retry that leaves nothing pulling, ramps the player lays. After the G1 feedback: placed anchors and pulleys are solid to vehicles, the reference rig's anchor stands on the verge clear of the towed car's lane, the recovered car's parking brake goes on once it is in the safe zone, and a retry stops the wheels that were turning. The build of 2027-01-01 was self-checked in the browser (52/52, ten real failures and retries 24/24) and recorded; the owner played the 2026-12-26 build, not this one. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what passed, what failed and what was not tested, [CURRENT_STATE_AUDIT.md](CURRENT_STATE_AUDIT.md) for the full feature / defect audit, and [BASELINE.md](BASELINE.md) for the inventory.
 
 ## Requirements
 
@@ -50,7 +50,7 @@ python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --scenario fai
 tools/web_console.sh http://127.0.0.1:8765/ 20 evidence/logs/web_console.log
 ```
 
-Latest results (2026-12-26): EditMode 20 / 20 passed, PlayMode 35 passed + 1 ignored (open defect D-SHADOW-1), browser smoke 52 / 52 passed. Details and the manual test matrix: [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
+Latest results (2027-01-01): EditMode 21 / 21 passed, PlayMode 37 passed + 1 ignored (open defect D-SHADOW-1), browser smoke 52 / 52 passed, failure-and-retry scenario 24 / 24 passed. Details and the manual test matrix: [docs/TEST_PLAN.md](docs/TEST_PLAN.md).
 
 ## Layout
 

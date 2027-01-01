@@ -600,7 +600,7 @@ class Smoke:
         self.check("B opens Build mode", bool(build) and build[-1]["mode"] == "Build",
                    "mode=%s" % (build[-1]["mode"] if build else "?"))
         pick = self.wait_pick(3.0)
-        self.check("Build mode reports its connection points on screen", bool(pick) and "winch" in pick and "target:rear" in pick and "spot:gap" in pick,
+        self.check("Build mode reports its connection points on screen", bool(pick) and "winch" in pick and "target:rear" in pick and "spot:anchor" in pick,
                    "%d point(s)%s" % (len(pick or {}), (": " + ", ".join("%s=%d,%d" % (k, v[0], v[1]) for k, v in sorted(pick.items())[:6])) if pick else ""))
         if not pick:
             self.tap("b")
@@ -616,15 +616,16 @@ class Smoke:
                    "line=%s tools=%d winch=%s (mouse at winch %d,%d and tow hook %d,%d in Unity pixels)"
                    % (row["line"], row["tools"], row["winch"], pick["winch"][0], pick["winch"][1], pick["target:rear"][0], pick["target:rear"][1]))
 
-        # anchor tool: plant one at the gap, refuse one on the truck, refuse a third (two in the truck)
+        # anchor tool: plant one on the verge past the safe zone (where the level's own rig puts it),
+        # refuse one on the truck, refuse a third (two in the truck)
         self.tap("2")
         self.wait(1.2)
         pick = self.wait_pick(3.0)
-        self.mouse_click(*pick["spot:gap"])
+        self.mouse_click(*pick["spot:anchor"])
         self.wait(1.4)
         row = self.telemetry(self.fresh())[-1]
         self.shot("03c_mouse_anchor_planted")
-        self.check("real mouse: an anchor planted on the road at the gap", row["tools"] == 1, "tools=%d" % row["tools"])
+        self.check("real mouse: an anchor planted on the verge past the safe zone", row["tools"] == 1, "tools=%d" % row["tools"])
         self.mouse_click(*pick["truck"])
         self.wait(1.4)
         row = self.telemetry(self.fresh())[-1]
@@ -909,7 +910,8 @@ class Smoke:
         self.check("no start-up error banner", not state.get("warning"), state.get("warning") or "none")
 
     # ---- scenario "failures": the mission lost and retried, ten times over (task T05) -------------
-    def drive_towards(self, tx, tz, timeout, stop_within=1.0, limit_kmh=None, stuck_after=None, steer_below_kmh=None):
+    def drive_towards(self, tx, tz, timeout, stop_within=1.0, limit_kmh=None, stuck_after=None, steer_below_kmh=None,
+                      stop_when=None, dead_band_deg=8.0):
         """Hold W and steer toward a world point by the telemetry's heading (dead band of 8 degrees).
         Returns the last telemetry row, the game's end-of-mission line if the mission ended on the way
         (None otherwise) and whether it gave up because the truck stopped moving.
@@ -917,6 +919,10 @@ class Smoke:
         stuck_after: give up after this many seconds below 1.5 km/h (on its side, or against something).
         steer_below_kmh: steer only while slower than that (a fast descent is driven straight: full lock at
         45 km/h rolls the truck over, measured in the first trials of the failure route).
+        stop_when: also stop as soon as this holds for the telemetry row (a position to pass, while the
+        steering aims at a point farther on - the heading is then set by the far point, not by the place
+        where the leg ends).
+        dead_band_deg: heading error inside which the wheel is held straight.
         Steering by telemetry needs it four times a second (&telemetry=0.25). The recorder
         (web_record.Recording.drive_to) runs the same loop on its own clock."""
         began = time.time()
@@ -931,14 +937,14 @@ class Smoke:
                 for e in entries:
                     if "[Game] mission " in e["text"]:
                         ended = e["text"].strip()
-                if ended or (last and math.hypot(tx - last["tx"], tz - last["tz"]) < stop_within):
+                if ended or (last and (math.hypot(tx - last["tx"], tz - last["tz"]) < stop_within or (stop_when and stop_when(last)))):
                     break
                 if last:
                     # the game reports the heading as atan2(forward.x, forward.z): 0 = +Z, 90 = +X
                     err = (math.degrees(math.atan2(tx - last["tx"], tz - last["tz"])) - last["yaw"] + 540.0) % 360.0 - 180.0
                     if steer_below_kmh is not None and last["speed"] > steer_below_kmh:
                         err = 0.0
-                    want = "d" if err > 8.0 else ("a" if err < -8.0 else None)
+                    want = "d" if err > dead_band_deg else ("a" if err < -dead_band_deg else None)
                     if want != steering:
                         if steering:
                             self.key_up(steering)
@@ -980,6 +986,53 @@ class Smoke:
             self.key_up(" ")
         return last
 
+    def turn_to_heading(self, heading_deg, timeout, limit_kmh=None, stuck_after=None, stop_when=None, dead_band_deg=6.0):
+        """Hold W and steer until the telemetry's heading is `heading_deg` (0 = +Z, 90 = +X), then hold it
+        there, until `stop_when` holds for a telemetry row (or the timeout). The speed limit and the stuck
+        rule are those of drive_towards. Returns the last row, the game's end-of-mission line if the mission
+        ended on the way (None otherwise) and whether the truck stopped moving."""
+        began = time.time()
+        steering, last, ended, braking, crawling, stuck = None, None, None, False, 0.0, False
+        self.key_down("w")
+        try:
+            while time.time() - began < timeout:
+                entries = self.fresh()
+                rows = self.telemetry(entries)
+                if rows:
+                    last = rows[-1]
+                for e in entries:
+                    if "[Game] mission " in e["text"]:
+                        ended = e["text"].strip()
+                if ended or (last and stop_when and stop_when(last)):
+                    break
+                if last:
+                    err = (heading_deg - last["yaw"] + 540.0) % 360.0 - 180.0
+                    want = "d" if err > dead_band_deg else ("a" if err < -dead_band_deg else None)
+                    if want != steering:
+                        if steering:
+                            self.key_up(steering)
+                        if want:
+                            self.key_down(want)
+                        steering = want
+                    if limit_kmh is not None:
+                        hold = last["speed"] > limit_kmh if not braking else last["speed"] > limit_kmh - 5.0
+                        if hold != braking:
+                            (self.key_down if hold else self.key_up)(" ")
+                            braking = hold
+                    if stuck_after is not None:
+                        crawling = crawling + 0.02 if last["speed"] < 1.5 else 0.0
+                        if time.time() - began > 3.0 and crawling >= stuck_after:
+                            stuck = True
+                            break
+                time.sleep(0.02)
+        finally:
+            if steering:
+                self.key_up(steering)
+            if braking:
+                self.key_up(" ")
+            self.key_up("w")
+        return last, ended, stuck
+
     def back_to_start(self, resets_before):
         """Press R and wait for the telemetry row of the reset (None if the game does not report one)."""
         self.tap("r")
@@ -997,19 +1050,29 @@ class Smoke:
         truck falls below the level's fail line (y < -18 m for L01; the valley floor is at -24 m).
         What the first trials showed, and what this does about it:
         - the gap in the guard rail is z -4..4 at x 3.35; the truck has to cross it square on, so the
-          road part is taken at a set speed and aimed at the top of the ramp (21, 3.4 as the first aim
-          made 3 of 8 runs catch the rail's end);
+          road part is taken at a set speed and the right turn is held on the heading (straight down
+          the ramp) instead of being steered at a point: aimed at (21, 3.4) 3 of 8 runs caught the
+          rail's end, and steered at (8, 1.2) on the ramp top the truck pointed 20-25 degrees
+          up-slope and drifted 4-5 m to +Z down the ramp (8 of 17 drives on 2027-01-01 ended hung up
+          on the ramp's edge or stalled on the scree past the bench);
         - braking on the ramp turns the truck around (it slid to a heading of 180 degrees once), so from
           the top of the ramp on there is neither brake nor steering: steered at 45 km/h it ended on its
           side on the bench in 1 of 3 runs, and driven straight it went over the edge in 4 of 4.
-        The truck passes the stranded car on its +Z side; on a line nearer z = 0 it shoves the car off
-        the bench on its way (1 of those 4 runs): the mission is then lost as TargetFell instead."""
+        The truck comes down the middle of the ramp: it shoves the stranded car off the bench on its
+        way (the mission is then lost as TargetFell), scrapes past it or - on a line to +Z - passes it,
+        and goes on over the edge of the bench (TruckFell). Both are losses by a fall."""
         began = time.time()
         stopped = "the mission was still running"
-        last, lost, stuck = self.drive_towards(-2.0, -7.0, 12, limit_kmh=16.0, stuck_after=4.0)   # up the left side of the road
+        last, lost, stuck = self.drive_towards(-2.5, -6.0, 12, limit_kmh=16.0, stuck_after=4.0)   # up the left side of the road
         if not lost and not stuck:
             self.brake_below(9)
-            last, lost, stuck = self.drive_towards(8.0, 1.2, 12, stop_within=1.5, limit_kmh=18.0, stuck_after=4.0)
+            # a right turn held on the heading (90 = +X), not steered at a point on the ramp: it ends
+            # pointing straight down the ramp. Steered at a point on the ramp top (8, 1.2), the truck
+            # ended pointing 20-25 degrees up-slope - the line from the gap to that point - and drifted
+            # 4-5 m to +Z on the way down (2027-01-01: 8 of 17 drives ended hung up on the ramp's +Z
+            # edge or stalled on the scree past the bench).
+            last, lost, stuck = self.turn_to_heading(90.0, 10, limit_kmh=12.0, stuck_after=4.0,
+                                                     stop_when=lambda d: d["tx"] > 6.3, dead_band_deg=6.0)
             stopped = "stuck before the top of the ramp"
         if not lost and not stuck:
             last, lost, stuck = self.drive_towards(46.0, 2.6, 25, stuck_after=4.0, steer_below_kmh=22.0)

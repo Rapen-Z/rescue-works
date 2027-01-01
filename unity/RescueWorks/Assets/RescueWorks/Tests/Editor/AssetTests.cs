@@ -155,18 +155,87 @@ namespace RescueWorks.Tests
         }
 
         [Test]
-        public void ToolsAndSurfaceProps_HaveNoSolidColliders_VehiclesAndObstaclesDo()
+        public void RoadTilesTowHooksAndTheToolPrefabs_HaveNoSolidColliders_VehiclesAndObstaclesDo()
         {
+            // The tool prefabs stay without a collider (the preview under the pointer must not block the
+            // placement checks); the boxes a placed anchor or pulley is solid with are added by
+            // ToolFactory.Setup, pinned by ToolBoxes_MatchTheKitAndTheModels.
             foreach (string id in new[] { "rw_pulley", "rw_ground_anchor", "rw_road_segment_8m", "rw_tow_hook" })
             {
                 GameObject p = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/RescueWorks/Art/Prefabs/" + id + ".prefab");
-                Assert.AreEqual(0, p.GetComponentsInChildren<Collider>(true).Length, id + " has no solid collider");
+                Assert.AreEqual(0, p.GetComponentsInChildren<Collider>(true).Length, id + " has no solid collider on the prefab");
             }
             foreach (string id in new[] { "rw_guardrail_4m", "rw_road_barrier", "rw_supply_crate", "rw_rock_01", "rw_pine_01", "rw_traction_plate" })
             {
                 GameObject p = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/RescueWorks/Art/Prefabs/" + id + ".prefab");
                 Assert.Greater(p.GetComponentsInChildren<Collider>(true).Length, 0, id + " has a collider");
             }
+        }
+
+        [Test]
+        public void ToolBoxes_MatchTheKitAndTheModels()
+        {
+            // The owner's G1 feedback: a vehicle drove straight over a placed anchor and pulley. The boxes
+            // a placed tool is solid with (ToolFactory) are checked here against the kit's own suggestions
+            // and against the models, so that neither can drift.
+            // the file is pretty-printed; compare it without whitespace
+            string text = System.Text.RegularExpressions.Regex.Replace(File.ReadAllText("Assets/RescueWorks/Art/Source/kit_physics.json"), @"\s+", "");
+            int a = text.IndexOf("\"id\":\"rw_ground_anchor\"", System.StringComparison.Ordinal), p = text.IndexOf("\"id\":\"rw_pulley\"", System.StringComparison.Ordinal);
+            Assert.GreaterOrEqual(a, 0, "the kit suggests a box for the anchor");
+            Assert.Greater(p, a, "and one for the pulley, further down the file");
+            StringAssert.Contains("\"type\":\"box\",\"center\":[0,0.11,0],\"size\":[0.52,0.22,0.52]", text.Substring(a, p - a), "the kit's box for the anchor's plate");
+            StringAssert.Contains("\"type\":\"box\",\"center\":[0,0.36,0],\"size\":[0.37,0.72,0.38]", text.Substring(p), "the kit's box for the pulley");
+            ToolFactory.SolidBox plate = ToolFactory.BoxesOf(ToolType.Anchor)[0], post = ToolFactory.BoxesOf(ToolType.Anchor)[1], block = ToolFactory.BoxesOf(ToolType.Pulley)[0];
+            Assert.AreEqual(new Vector3(0f, 0.11f, 0f), plate.centre, "the plate: the kit's centre");
+            Assert.AreEqual(new Vector3(0.52f, 0.22f, 0.52f), plate.size, "the kit's size");
+            Assert.AreEqual(new Vector3(0f, 0.36f, 0f), block.centre, "the pulley's block: the kit's centre");
+            Assert.AreEqual(new Vector3(0.37f, 0.72f, 0.38f), block.size, "the kit's size");
+            Assert.AreEqual(0, ToolFactory.BoxesOf(ToolType.Ramp).Length, "a ramp brings its own collider on the prefab");
+
+            // the models: the anchor's eye is the attach node, 0.73 m up; its ring reaches higher. The post's
+            // box stands on the plate and ends no lower than the eye, and the truck's body (0.77 m off the
+            // ground) cannot pass over it
+            GameObject anchor = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/RescueWorks/Art/Prefabs/rw_ground_anchor.prefab");
+            GameObject pulley = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/RescueWorks/Art/Prefabs/rw_pulley.prefab");
+            Bounds anchorBounds = BoundsOf(anchor), pulleyBounds = BoundsOf(pulley);
+            Assert.AreEqual(0f, anchorBounds.min.y, 0.05f, "the anchor stands on the ground");
+            Assert.Greater(anchorBounds.max.y, 0.85f, "and is as tall as its eye (0.73 m) and ring");
+            Assert.LessOrEqual(post.centre.y - post.size.y * 0.5f, plate.centre.y + plate.size.y * 0.5f, "the post's box stands on the plate");
+            Assert.GreaterOrEqual(post.centre.y + post.size.y * 0.5f, ToolFactory.FindDeep(anchor.transform, "attach").localPosition.y, "and reaches the eye");
+            Assert.LessOrEqual(post.centre.y + post.size.y * 0.5f, anchorBounds.max.y + 0.001f, "but not above the model");
+            Assert.GreaterOrEqual(post.size.x, 0.36f, "as wide as the cap under the eye");
+            Assert.LessOrEqual(post.size.x, anchorBounds.size.x, "and no wider than the model");
+            Assert.LessOrEqual(block.centre.y - block.size.y * 0.5f, pulleyBounds.min.y, "the pulley's box reaches the ground");
+            Assert.GreaterOrEqual(block.centre.y + block.size.y * 0.5f, pulleyBounds.max.y - 0.001f, "and the top of the model");
+            Assert.GreaterOrEqual(block.size.x, pulleyBounds.size.x - 0.05f, "as wide as the model");
+            Assert.GreaterOrEqual(block.size.z, pulleyBounds.size.z - 0.05f, "and as deep");
+        }
+
+        private static Bounds BoundsOf(GameObject prefab)
+        {
+            Bounds b = default(Bounds);
+            bool first = true;
+            foreach (MeshFilter mf in prefab.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (mf.sharedMesh == null)
+                {
+                    continue;
+                }
+                Bounds local = mf.sharedMesh.bounds;
+                Vector3 min = prefab.transform.InverseTransformPoint(mf.transform.TransformPoint(local.min));
+                Vector3 max = prefab.transform.InverseTransformPoint(mf.transform.TransformPoint(local.max));
+                if (first)
+                {
+                    b = new Bounds((min + max) * 0.5f, max - min);
+                    first = false;
+                }
+                else
+                {
+                    b.Encapsulate(min);
+                    b.Encapsulate(max);
+                }
+            }
+            return b;
         }
 
         [Test]

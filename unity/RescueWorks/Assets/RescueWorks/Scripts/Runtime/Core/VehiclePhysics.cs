@@ -143,6 +143,21 @@ namespace RescueWorks
             /// 2.2 is about a 13 degree slope; gentler slopes behave like a parked car.
             /// </summary>
             public float rollStartAccel = 2.2f;
+            /// <summary>
+            /// Towed vehicles only: brake torque (Nm, per wheel) while <see cref="VehiclePhysics.ParkingBrake"/>
+            /// is on. 220 Nm on the stranded car's wheels stops it from walking pace in about half a metre
+            /// (a handbrake stop, no locked wheels) and then holds it against being shoved.
+            /// </summary>
+            public float parkingBrakeTorque = 220f;
+            /// <summary>
+            /// Brake torque (Nm, per wheel) for the first steps after a teleport (<see cref="Tuning.settleSeconds"/>):
+            /// a WheelCollider's spin cannot be written, and the wheels keep turning at the speed they had
+            /// where the vehicle was before. Set down on the road, a towed car whose wheels were turning
+            /// was pushed off its bench by its own wheels (measured: 0.5 m/s, defect D-RESET-2).
+            /// </summary>
+            public float settleBrakeTorque = 6000f;
+            /// <summary>How long after a teleport the wheels are held braked and without tyre grip.</summary>
+            public float settleSeconds = 0.12f;
             /// <summary>Lifts the wheel colliders above the rest height computed in Setup (calibration only).</summary>
             public float wheelOriginOffset = 0f;
             public float maxSteerDeg = 34f;
@@ -257,6 +272,8 @@ namespace RescueWorks
         public float ForwardSpeed => Body ? Vector3.Dot(Body.linearVelocity, transform.forward) : 0f;
         // SetPose() moved the body: GetGroundHit() still answers with the contacts of the old pose
         private bool _poseChanged;
+        private float _settleFor;
+        private bool _settleReleased;
         public bool IsFlipped { get; private set; }
         public float FlipSeconds { get; private set; }
         public Vector3 InitialPosition { get; private set; }
@@ -467,6 +484,13 @@ namespace RescueWorks
             Step(Time.fixedDeltaTime);
         }
 
+        /// <summary>
+        /// Towed vehicles only: the crew has put the parking brake on (the car stands in the safe zone).
+        /// Set by the mission; applied as brake torque on every wheel, so the car rolls to a stop
+        /// instead of coasting on, and stays put once it has.
+        /// </summary>
+        public bool ParkingBrake;
+
         /// <summary>Advance the controller by dt. Call before Physics.Simulate in tests.</summary>
         public void Step(float dt)
         {
@@ -525,8 +549,8 @@ namespace RescueWorks
             float assist = 0f;
             if (!tuning.drivable)
             {
-                brake = 0f;
-                assist = TowRollAssist(speed, fwd);
+                brake = ParkingBrake ? tuning.parkingBrakeTorque : 0f;
+                assist = ParkingBrake ? 0f : TowRollAssist(speed, fwd);
                 // released on a steep slope: a sleeping car has to be woken to start rolling
                 if (assist != 0f && Body.IsSleeping())
                 {
@@ -546,6 +570,15 @@ namespace RescueWorks
                         _steerAngle = Mathf.MoveTowards(_steerAngle, target, 110f * dt);
                     }
                 }
+            }
+
+            if (_settleFor > 0f)
+            {
+                // the wheels still turn at the speed they had before the teleport: stop them here rather
+                // than let the road transfer their spin to the body (see Tuning.settleBrakeTorque)
+                brake = tuning.settleBrakeTorque;
+                motor = 0f;
+                assist = 0f;
             }
 
             int poweredCount = 0;
@@ -574,6 +607,14 @@ namespace RescueWorks
 
             ApplyAntiRoll();
             _poseChanged = false;
+            if (_settleFor > 0f)
+            {
+                _settleFor -= dt;
+                if (_settleFor <= 0f)
+                {
+                    _settleReleased = true;      // the next step puts the grip back at once
+                }
+            }
             GuardVelocities();
 
             _spinDeg += speed / Mathf.Max(0.1f, _wheels[0].radius) * Mathf.Rad2Deg * dt;
@@ -702,10 +743,13 @@ namespace RescueWorks
                 {
                     w.surface = SurfaceClassifier.Classify(hit.collider, hit.point);
                 }
-                float target = SurfaceGrip[(int)w.surface];
+                // after a teleport the wheels are stopped without grip, and the grip comes back at once
+                // (a change of surface ramps)
+                bool snap = _settleFor > 0f || _settleReleased;
+                float target = SurfaceGrip[(int)w.surface] * (_settleFor > 0f ? 0f : 1f);
                 if (Mathf.Abs(w.grip - target) > 0.001f)
                 {
-                    w.grip = Mathf.MoveTowards(w.grip, target, 4f * dt);
+                    w.grip = snap ? target : Mathf.MoveTowards(w.grip, target, 4f * dt);
                     WheelFrictionCurve f = w.collider.forwardFriction;
                     f.stiffness = tuning.forwardFriction.stiffness * w.grip;
                     w.collider.forwardFriction = f;
@@ -714,6 +758,7 @@ namespace RescueWorks
                     w.collider.sidewaysFriction = s;
                 }
             }
+            _settleReleased = false;
         }
 
         private void ApplyAntiRoll()
@@ -802,6 +847,14 @@ namespace RescueWorks
             IsFlipped = false;
             FlipSeconds = 0f;
             _poseChanged = true;
+            // Only wheels that were turning need the settle; a vehicle that was already standing is put down
+            // as before, tyre grip and all.
+            bool turning = false;
+            for (int i = 0; i < _wheels.Count; i++)
+            {
+                turning |= Mathf.Abs(_wheels[i].collider.rpm) > 5f;
+            }
+            _settleFor = turning ? tuning.settleSeconds : 0f;
         }
 
         /// <summary>World position of a physics wheel centre (for zone and support tests).</summary>

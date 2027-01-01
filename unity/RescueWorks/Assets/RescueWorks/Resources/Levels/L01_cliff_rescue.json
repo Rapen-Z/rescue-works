@@ -51,7 +51,7 @@
   },
   "failY": -18.0,
   "winHoldTime": 2.0,
-  "ropeMaxLength": 42.0,
+  "ropeMaxLength": 46.0,
   "winchMaxTensionN": 12000.0,
   "stars": {
     "leanGearMaxTools": 2,
@@ -628,7 +628,7 @@
     },
     {
       "name": "anchor_pulley",
-      "summary": "Plant an anchor at the gap, clip a pulley onto it and route the line through it: the truck pulls from the road far behind the edge and the car still comes straight up the ramp.",
+      "summary": "Plant an anchor on the verge at the far side of the safe zone, clear of the car's run-out, clip a pulley onto it and route the line through it: the truck pulls from the road far behind the edge and the car still comes straight up the ramp.",
       "truck": {
         "position": [
           -1.0,
@@ -643,7 +643,7 @@
         {
           "type": "anchor",
           "position": [
-            -1.2,
+            -4.0,
             0.0,
             0.0
           ],
@@ -674,6 +674,6 @@
     "Drive to the broken guardrail. The winch is on the back of the truck: reverse in so the rear faces the gap, a few metres from the edge.",
     "Press B to open Build mode. Click the winch on the back of the truck, then the car's tow hook; the line connects as soon as the hook is clicked.",
     "Press B to drive again, then hold E to winch. Watch the tension meter; the line should lie along the debris ramp, not across the guardrail.",
-    "No room to park? In Build mode press 2 to plant an anchor at the gap, 3 to clip a pulley onto it, then route the line through the pulley."
+    "No room to park? In Build mode press 2 to plant an anchor past the safe zone, clear of the car's path, 3 to clip a pulley onto it, then route the line through the pulley."
   ]
 }

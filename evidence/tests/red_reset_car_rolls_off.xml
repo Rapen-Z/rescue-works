@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2027-01-01 18:55:22Z" end-time="2027-01-01 18:55:22Z" duration="0.1821759">
+  <test-suite type="TestSuite" id="1049" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="38" result="Failed" site="Child" start-time="2027-01-01 18:55:22Z" end-time="2027-01-01 18:55:22Z" duration="0.182176" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1044" name="RescueWorks.Tests.PlayMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.PlayMode.dll" runstate="Runnable" testcasecount="38" result="Failed" site="Child" start-time="2027-01-01 18:55:22Z" end-time="2027-01-01 18:55:22Z" duration="0.179747" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="90780" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1045" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="38" result="Failed" site="Child" start-time="2027-01-01 18:55:22Z" end-time="2027-01-01 18:55:22Z" duration="0.179411" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1046" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="38" result="Failed" site="Child" start-time="2027-01-01 18:55:22Z" end-time="2027-01-01 18:55:22Z" duration="0.179095" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1013" name="GameplayTests" fullname="RescueWorks.Tests.GameplayTests" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" testcasecount="18" result="Failed" site="Child" start-time="2027-01-01 18:55:22Z" end-time="2027-01-01 18:55:22Z" duration="0.178498" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1024" name="Mission_AfterAFallAndRetryTheCarStaysOnItsBench" fullname="RescueWorks.Tests.GameplayTests.Mission_AfterAFallAndRetryTheCarStaysOnItsBench" methodname="Mission_AfterAFallAndRetryTheCarStaysOnItsBench" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="725733114" result="Failed" start-time="2027-01-01 18:55:22Z" end-time="2027-01-01 18:55:22Z" duration="0.174814" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the car stays where the retry put it
+  Expected: less than 0.100000001f
+  But was:  14.2909279f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.GameplayTests+<Mission_AfterAFallAndRetryTheCarStaysOnItsBench>d__24.MoveNext () [0x004e4] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:842
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=0.75
+[Game] Level L01_cliff_rescue ready in 127 ms  tris(terrain)=18880
+[Mission] LOST L01_cliff_rescue reason=TargetFell t=4.3s
+[Platform] gameplayStop
+[Game] mission Lost t=4.3s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=
+[Test] the car fell after 3.3 s; wheels 3.0kN/268rpm/0 3.1kN/268rpm/0 2.1kN/262rpm/0 2.0kN/261rpm/0 
+[Platform] gameplayStart #2 t=0.77
+[Test] right after the retry: car (20.50, -9.84, 0.00) yaw=90 pitch=0 v=(0.00, 0.00, 0.00) wheels 3.0kN/268rpm/0 3.1kN/268rpm/0 2.1kN/262rpm/0 2.0kN/261rpm/0 
+[Test] one step on: wheels 3.6kN/194rpm/0 3.7kN/193rpm/0 2.7kN/204rpm/0 2.8kN/202rpm/0  v=(0.116, -0.698, 0.003)
+[Test] after the retry: furthest 14.29 m from the start pose; mission Running
+    t=0.5 s  car (20.73, -9.90, 0.00) yaw=90 pitch=0  2.4kN/12rpm/0 2.4kN/12rpm/0 2.2kN/12rpm/0 2.2kN/12rpm/0 
+    t=1.0 s  car (20.94, -9.90, 0.00) yaw=90 pitch=0  2.5kN/11rpm/0 2.5kN/11rpm/0 2.3kN/11rpm/0 2.3kN/11rpm/0 
+    t=1.5 s  car (21.14, -9.90, 0.00) yaw=90 pitch=0  2.5kN/10rpm/0 2.5kN/10rpm/0 2.3kN/10rpm/0 2.3kN/10rpm/0 
+    t=2.0 s  car (21.32, -9.90, 0.00) yaw=90 pitch=0  2.5kN/10rpm/0 2.5kN/10rpm/0 2.3kN/10rpm/0 2.3kN/10rpm/0 
+    t=2.5 s  car (21.49, -9.90, 0.00) yaw=90 pitch=0  2.5kN/9rpm/0 2.5kN/9rpm/0 2.3kN/9rpm/0 2.3kN/9rpm/0 
+    t=3.0 s  car (21.64, -9.90, 0.00) yaw=90 pitch=0  2.5kN/8rpm/0 2.5kN/8rpm/0 2.3kN/8rpm/0 2.3kN/8rpm/0 
+    t=3.5 s  car (21.79, -9.90, 0.00) yaw=90 pitch=0  2.5kN/8rpm/0 2.5kN/8rpm/0 2.3kN/8rpm/0 2.3kN/8rpm/0 
+    t=4.0 s  car (21.97, -9.92, 0.00) yaw=90 pitch=1  2.2kN/16rpm/0 2.6kN/16rpm/0 2.7kN/16rpm/0 2.3kN/16rpm/0 
+    t=4.5 s  car (22.44, -10.01, 0.00) yaw=90 pitch=5  2.2kN/34rpm/0 2.6kN/34rpm/0 2.6kN/34rpm/0 2.2kN/34rpm/0 
+    t=5.0 s  car (23.15, -10.23, 0.02) yaw=90 pitch=17  2.1kN/55rpm/0 2.5kN/55rpm/0 2.5kN/46rpm/0 2.1kN/46rpm/0 
+    t=5.5 s  car (24.28, -10.82, 0.02) yaw=90 pitch=44  1.8kN/92rpm/0 1.0kN/91rpm/0 0.4kN/98rpm/0 0.7kN/100rpm/0 
+    t=6.0 s  car (26.32, -12.58, 0.01) yaw=92 pitch=40  6.4kN/259rpm/0 7.1kN/274rpm/0 2.1kN/193rpm/0 2.7kN/115rpm/0 
+    t=6.5 s  car (29.50, -14.34, -0.08) yaw=92 pitch=27  2.8kN/198rpm/0 3.0kN/199rpm/0 2.0kN/195rpm/0 1.7kN/193rpm/0 
+    t=7.0 s  car (33.30, -16.25, -0.22) yaw=92 pitch=27  3.4kN/237rpm/0 2.7kN/235rpm/0 2.2kN/232rpm/0 2.7kN/234rpm/0 
+
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

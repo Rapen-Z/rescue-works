@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2027-01-01 17:27:02Z" end-time="2027-01-01 17:27:02Z" duration="0.1832486">
+  <test-suite type="TestSuite" id="1048" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="37" result="Failed" site="Child" start-time="2027-01-01 17:27:02Z" end-time="2027-01-01 17:27:02Z" duration="0.183249" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1043" name="RescueWorks.Tests.PlayMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.PlayMode.dll" runstate="Runnable" testcasecount="37" result="Failed" site="Child" start-time="2027-01-01 17:27:02Z" end-time="2027-01-01 17:27:02Z" duration="0.180910" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="72748" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1044" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="37" result="Failed" site="Child" start-time="2027-01-01 17:27:02Z" end-time="2027-01-01 17:27:02Z" duration="0.180661" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1045" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="37" result="Failed" site="Child" start-time="2027-01-01 17:27:02Z" end-time="2027-01-01 17:27:02Z" duration="0.180458" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="BuildTests" fullname="RescueWorks.Tests.BuildTests" classname="RescueWorks.Tests.BuildTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2027-01-01 17:27:02Z" end-time="2027-01-01 17:27:02Z" duration="0.179835" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1004" name="Gear_IsSolidToVehicles_AndTheReferencePulleyStandsClearOfTheTowedCar" fullname="RescueWorks.Tests.BuildTests.Gear_IsSolidToVehicles_AndTheReferencePulleyStandsClearOfTheTowedCar" methodname="Gear_IsSolidToVehicles_AndTheReferencePulleyStandsClearOfTheTowedCar" classname="RescueWorks.Tests.BuildTests" runstate="Runnable" seed="1710590148" result="Failed" start-time="2027-01-01 17:27:02Z" end-time="2027-01-01 17:27:02Z" duration="0.176568" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the truck's chassis does not go through the anchor
+  Expected: less than 0.150000006f
+  But was:  25.1634827f
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.BuildTests+<Gear_IsSolidToVehicles_AndTheReferencePulleyStandsClearOfTheTowedCar>d__17.MoveNext () [0x00402] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/BuildTests.cs:499
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=0.77
+[Game] Level L01_cliff_rescue ready in 130 ms  tris(terrain)=18880
+[Test] truck at an anchor 5 m ahead: fastest 10.06 m/s, the chassis front came 25.16 m past the post's near side at most, lowest up=0.843, ended at (1.95, 0.00, 16.59)
+    t=1.0 truck (0.90, 0.00, -14.35) speed=2.86
+    t=2.0 truck (0.89, 0.00, -10.46) speed=4.88
+    t=3.0 truck (1.12, 0.23, -4.50) speed=6.81
+    t=4.0 truck (1.13, 0.22, 2.73) speed=7.89
+    t=5.0 truck (1.69, 0.40, 11.72) speed=9.87
+
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

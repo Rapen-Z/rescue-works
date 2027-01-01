@@ -64,6 +64,10 @@ namespace RescueWorks
             HoldSeconds = 0f;
             Stars = 0;
             TargetInZone = false;
+            if (Target != null)
+            {
+                Target.ParkingBrake = false;
+            }
             Result = null;
             Attempts++;
             if (StateChanged != null)
@@ -121,6 +125,10 @@ namespace RescueWorks
             }
 
             TargetInZone = IsInSafeZone(Target);
+            // Once the car is wholly in the zone it is where it belongs: the winch stops pulling (see the
+            // winch's PullBlocked) and the crew puts its parking brake on, so it does not roll on through
+            // the zone and out the far side (measured: 6.4 m of free rolling from walking pace).
+            Target.ParkingBrake = TargetInZone;
             bool upright = Vector3.Dot(tb.rotation * Vector3.up, Vector3.up) > 0.85f;
             bool atRest = Target.Speed < Level.restSpeedMax && Target.Body.angularVelocity.magnitude < Level.restSpinMax;
             if (TargetInZone && upright && atRest)

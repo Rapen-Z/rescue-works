@@ -2,18 +2,18 @@
 
 原则：结论区分 **通过 / 失败 / 未测**；自动化优先（可重复、可归档）；手感、画面、多解法等主观项人工验证并如实记录。
 
-最新一轮（2026-12-26，构建 `evidence/logs/build_web_20261226-211430.json`，源码 `e900c06`）：**EditMode 20/20、PlayMode 35 通过 + 1 Ignore、浏览器冒烟 52/52**。被取代的中间结果在 `evidence/tests/iterations/` 与 `evidence/web_smoke/iterations/`，结论只引用下面列出的文件。S1（T02–T04）新增的测试和实测数字见 `evidence/T02/`、`evidence/T03/`、`evidence/T04/` 的 README；下面 §1.1、§1.2 的第一张表是 P0 基线（2026-12-19）的测试和当时的值，S1 改变了行为的行和新增的测试列在表后。
+最新一轮（2027-01-01，构建 `evidence/logs/build_web_20270101-112639.json`，G1 反馈的提交）：**EditMode 21/21、PlayMode 37 通过 + 1 Ignore、浏览器冒烟 52/52、失败与重试 24/24**。上一轮（2026-12-26，源码 `e900c06`）是 EditMode 20/20、PlayMode 35 通过 + 1 Ignore、冒烟 52/52。被取代的中间结果在 `evidence/tests/iterations/` 与 `evidence/web_smoke/iterations/`，结论只引用下面列出的文件。S1（T02–T04）新增的测试和实测数字见 `evidence/T02/`、`evidence/T03/`、`evidence/T04/` 的 README，G1 反馈（2027-01-01）新增的见 `evidence/T05/README.md` 开头一节；下面 §1.1、§1.2 的第一张表是 P0 基线（2026-12-19）的测试和当时的值，S1 改变了行为的行和新增的测试列在表后。
 
 ## 1. 自动化测试矩阵
 
-### 1.1 Unity EditMode（20 项，全部通过）
+### 1.1 Unity EditMode（21 项，全部通过）
 
 运行：
 ```sh
 tools/unity_headless.sh tests-editmode --no-quit -runTests -testPlatform EditMode \
   -testFilter "RescueWorks.Tests" -testResults "$PWD/evidence/tests/editmode.xml"
 ```
-最新结果：`evidence/tests/editmode-20.xml`（2026-12-26，20/20）。
+最新结果：`evidence/tests/editmode-21.xml`（2027-01-01，21/21）。
 
 | 测试 | 验证内容 |
 |---|---|
@@ -24,7 +24,7 @@ tools/unity_headless.sh tests-editmode --no-quit -runTests -testPlatform EditMod
 | `KitLibrary_ContainsEveryStandaloneAsset` | 资产库引用齐全 |
 | `Level_L01_DataIsValid` / `Level_L01_DragPathIsClimbable` | 关卡数据完整；救援拖拽路径坡度可爬 |
 | `Project_GameLayersExist` | Ground/Vehicle/Tool/Prop 图层存在 |
-| `ToolsAndSurfaceProps_HaveNoSolidColliders_VehiclesAndObstaclesDo` | 碰撞体归属正确 |
+| `RoadTilesTowHooksAndTheToolPrefabs_HaveNoSolidColliders_VehiclesAndObstaclesDo`（原名 `ToolsAndSurfaceProps_…`） | 碰撞体归属正确：路面板、拖钩、工具预制体没有碰撞体，车辆和障碍物有。工具的实心盒是放置时加的（D-033），预制体本身仍然没有 |
 | `Render_AllRendererDataAssetsKeepShadowsOffVariants` | 每个 RendererData 保留阴影关闭变体（WebGL 空场景缺陷的防线） |
 | `Render_WebTemplateFillsThePageAndHasNoFullscreenButton` | 模板 canvas 100%、无全屏按钮、无 alert、Brotli、无 splash |
 
@@ -41,13 +41,19 @@ S1 新增的 10 项（2026-12-26）：
 | `RampBox_StandsOnItsPoint_TurnedAndWithAir` | 放置检查用的盒子立在地面点上、随朝向转、带 2.5 cm 余量，净空查到 2.4 m |
 | `RampPrefab_IsASolidPart` | 套件的坡道板预制体有凸包碰撞体，尺寸 1.5 × 0.65 × 2.7 m |
 
-### 1.2 Unity PlayMode（36 项：35 通过 + 1 Ignore）
+G1 反馈新增的 1 项（2027-01-01）：
+
+| 测试 | 验证内容 |
+|---|---|
+| `ToolBoxes_MatchTheKitAndTheModels` | 放置时给器材加的实心盒与套件 `kit_physics.json` 的建议一致（锚点底板 0.52×0.22×0.52、滑轮 0.37×0.72×0.38）；立柱盒站在底板上、到吊环眼、不超过模型高度、不宽于模型；坡道板不另加盒 |
+
+### 1.2 Unity PlayMode（38 项：37 通过 + 1 Ignore）
 
 ```sh
 tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMode \
   -testFilter "RescueWorks.Tests" -testResults "$PWD/evidence/tests/playmode.xml"
 ```
-最新结果：`evidence/tests/playmode-19.xml`（2026-12-26）。机制：真实关卡 + `Physics.Simulate(0.02)` 确定性推进；`Vehicle_Realtime_*` 与 `Game_BootsInRealtimeAndRunsStable` 用真实玩家循环复核。同一解法的任务计时在多次运行间有 0.4 s 左右的波动（如 anchor_pulley 20.9–21.3 s；原因未查，推测与开机后真实帧里的初始微动有关）。
+最新结果：`evidence/tests/playmode-20.xml`（2027-01-01）。机制：真实关卡 + `Physics.Simulate(0.02)` 确定性推进；`Vehicle_Realtime_*` 与 `Game_BootsInRealtimeAndRunsStable` 用真实玩家循环复核。同一解法的任务计时在多次运行间有 0.4 s 左右的波动（如 anchor_pulley 20.9–21.3 s；原因未查，推测与开机后真实帧里的初始微动有关）。
 
 | 测试 | 最新实测值 |
 |---|---|
@@ -59,12 +65,12 @@ tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMod
 | `Cable_RidesOverObstaclesAndPullsAlongTheBentPath` | 绳越障：直弦 13.58 m vs 绳路 14.25 m，2 个接触点，力沿折线 |
 | `Pulley_RedirectsThePull` | 滑轮改向：车 −Z 5.89 m，卡车不动 |
 | `Winch_TensionIsClampedAndPullsTheTruck` | 峰值钳制 24.0 kN、过载标志、反力 −23,978 N 施加于卡车、驻车位移 ≤ 0.02 m |
-| `L01_ReferenceSolutions_CompleteTheRescue` | P0 基线：direct_pull 19.5 s、anchor_pulley 21.3 s。**S1 之后 23.8 s / 26.4 s**（入区保持 1.2 → 2 s、松绳卷速 2.0 → 1.5 m/s），均 3 星 |
+| `L01_ReferenceSolutions_CompleteTheRescue` | P0 基线：direct_pull 19.5 s、anchor_pulley 21.3 s。**S1 之后 23.8 s / 26.4 s**（入区保持 1.2 → 2 s、松绳卷速 2.0 → 1.5 m/s）；**2027-01-01 起 21.8 s / 21.7 s**（车入区即驻车制动，不再向前滑），均 3 星 |
 | `L01_ReelReleasedAtTheZoneEarnsThreeStars` | P0 基线：入区即松开 E 3 星、车损 2.3%；**按住 E 到结束 2 星、车损 8.4%**（车入区后被收绳拖到卡车车尾）。**S1（T03）之后两种操作都是 3 星、0 次碰撞**（D-BAL-1 已修） |
 | `L01_LazyPullFromSpawn_DoesNotComplete` | （S1 起改名为 `L01_LazyPullFromSpawn_JamsAtTheRailAndTheWinchLetsGo`，见下）直线硬拉 60 s 未通关 |
 | `Mission_FailsWhenTheCarFallsAndResetsInstantly` | 失败判定 + 重置 0.1 ms 回初始位姿 |
 | `Mission_RescueCountsOnlyInsideTheSafeZone` | 四轮入区并驻停才结算（S1 起保持时间 2 s、静止阈值 0.35 m/s） |
-| `Mission_RetryKeepsTheRigWithoutPulling` | P0 基线：direct_pull 的钢缆保留且松弛；anchor_pulley 的钢缆因 41 m > 40 m 被断开。**S1（T03）之后绳长 42 m，两条解法的钢缆都保留**：松弛 0.60 m、峰值张力 0 N、车 1–3 s 位移 0.001 m、重试 0.08–0.10 ms |
+| `Mission_RetryKeepsTheRigWithoutPulling` | P0 基线：direct_pull 的钢缆保留且松弛；anchor_pulley 的钢缆因 41 m > 40 m 被断开。**S1（T03）之后绳长 42 m，2027-01-01 起 46 m（锚点移远，D-034），两条解法的钢缆都保留**：松弛 0.60 m、峰值张力 0 N、车 1–3 s 位移 0.001 m、重试 0.08–0.10 ms |
 | `Game_BootsInRealtimeAndRunsStable` | 真实循环 3 s 无 NaN、无坠落、gameplayStart 恰 1 次；加载 76 ms |
 | `Hud_BarsShowTheirValues` | 张力条宽度 = 张力/额定（7.0 kN / 12 kN → 0.580），损伤条宽度 = 损伤比例（0.558 → 0.558；0.023 → 0.023）；静止时三条均为 0 |
 | `Rendering_ShadowKeywordsFollowTheRealShadowCasters` | 渲染一帧后主光阴影关键字跟随真实光源开/关；附加光阴影关键字保持关闭 |
@@ -89,10 +95,19 @@ S1 新增 / 改写的 PlayMode 测试（2026-12-26；实测数字见各任务的
 | `Winch_SlackLinePullsNothingUntilTaut` | T03 | 松索静置不受力；卡车开走后车走过的路 = 被收短的绳（3%） |
 | `Winch_TwentyConnectDisconnectResetCyclesLeaveNothingBehind` | T03 | 20 轮布线 → 牵引 → 四种方式收场，每轮后没有残留的钢缆、渲染器、刚体、关节 |
 | `Winch_FocusLossAndPauseReleaseHeldInputs` | T03 | 失焦 / 暂停时释放按住的键和屏幕按钮，恢复后不自行收绳 |
-| `L01_LazyPullFromSpawn_JamsAtTheRailAndTheWinchLetsGo` | T03 | 出生点直拉：25.5 s 起堵转在额定拉力，25.9 s 警告，30.2 s 松开钢缆 |
+| `L01_LazyPullFromSpawn_JamsAtTheRailAndTheWinchLetsGo` | T03 | 出生点直拉：25.5 s 起堵转在额定拉力，25.8 s 警告，30.2 s 松开钢缆（2027-01-01 起判定"卡住"时忽略 0.05 s 以内的张力毛刺，与绞盘自己的堵转计时一致） |
 | `Ramp_PreviewAndClickAgree_AndIllegalSpotsAreRefused` | T04 | 坡道板：8 个屏幕点位预览与点击一致；车下、陡坡、另一块板上、没有板了都被拒绝 |
 | `Ramp_IsSolidForWheelsAndRope_AndNothingIsLeftAfterUndoRemoveAndClear` | T04 | 钢缆从板上绕过（3.00 → 3.33 → 3.00 m）；两块板卡车升高 0.36 m；撤销 / 删除 / 清空后无残留 |
-| `L01_DirectVersusPulley_ComparedOnTheSameCar` | T04 | 直拉 vs 改向：卡车离缺口 3.7 对 14.0 m，钢缆 1 段对 2 段（折转 90.6°），拉卡车方向相差 93° |
+| `L01_DirectVersusPulley_ComparedOnTheSameCar` | T04 | 直拉 vs 改向：卡车离缺口 3.8 对 14.3 m，钢缆 1 段对 2 段（折转 100.2°），拉卡车方向相差 102.6°，22.8 s 对 22.7 s（2027-01-01 锚点移到路肩之后的数字；此前 3.7 对 14.0 m、90.6°、93°） |
+
+G1 反馈新增的 PlayMode 测试（2027-01-01）：
+
+| 测试 | 验证内容 |
+|---|---|
+| `Gear_IsSolidToVehicles_AndTheReferencePulleyStandsClearOfTheTowedCar` | 三段：① 卡车油门到底撞 5 m 前的锚点 + 滑轮——车头最多挤进立柱 0.04 m 停住、up ≥ 1.000、锚点不动、清掉后碰撞体数回基线；② 被绞盘以 12.0 kN 拉拽的车保险杠停在车道里的锚点前，4 s 后过载断开，任务仍进行；③ 参考解法（锚点在路肩 −4.0）：车入区时 1.483 m/s，0.5 s 后 0.02 m/s，停在 x 2.67，车头离锚点底板 4.56 m，22.3 s 3 星 |
+| `Mission_AfterAFallAndRetryTheCarStaysOnItsBench` | 车滚下碎石坡（掉线时车轮约 260 rpm）→ 任务失败 → 重试：一步后车轮 0 rpm、水平速度 0.000，7 s 内离开出生点最多 0.03 m，任务进行中 |
+
+G1 反馈的"红"证据：`evidence/tests/red_gear_not_solid.xml`（器材实心之前：卡车碾过锚点，驶出 25.16 m，最快 10.06 m/s）、`evidence/tests/red_reset_car_rolls_off.xml`（车轮落定之前：重试后 7 s 内车走出 14.3 m 并再次掉下）。
 
 S1 的"红"证据：`red_winch_no_fix.xml`（绞盘修复前：吞绳 2.292 m、按住 E 2 星、滑轮组重试断缆）、`red_teleport_kick_no_fix.xml`（防倾杆修复前：10.54 rad/s、翻车测试被弹回）。
 
@@ -107,23 +122,23 @@ python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --scenario fai
 ```
 机制：独立临时 profile 的 headless Chrome（DevTools 管道），真实 `Input.dispatchKeyEvent` 按键和 `Input.dispatchMouseEvent` 鼠标事件（移动、点击、右键）；URL 带 `?autotest=1`（自检遥测 + F8/F9 脚本化解法）。流程：驾驶 / 倒车 / 重试 → 工程模式：鼠标布线（绞盘 → 拖钩、锚点、被拒的锚点、滑轮、走滑轮的钢缆、撤销、删除）→ 鼠标放坡道板（预览、点击、三种被拒、右键转向、第二块、第三块被拒、撤销、删除）→ 两条解法各 3 次（按住 E 到底 2 次、到位后松开 E 1 次），每次之后 R 重试 → 连续 10 次重试 → 出生点直拉的过载保护 → 907×510 与 1920×510 → 帧率与传输。`failures` 场景按遥测闭环驾驶（URL 自动加 `&telemetry=0.25`）：从出生点开下碎石坡道冲崖，任务失败后 R，共 10 个循环。输出：`summary.json`（每项的实测值）、`console.jsonl`、`chrome_stderr.log`（不入库）、JPEG 截图。任何一项失败退出码非 0。
 
-最新结果：`evidence/web_smoke/2026-12-31_s1/summary.json`（2026-12-31，当前构建是 2026-12-26 的）和 `evidence/web_smoke/2026-12-31_l01_failures/summary.json`。数字的含义和截图在 `evidence/T05/README.md`。
+最新结果：`evidence/web_smoke/2027-01-01_g1/summary.json`（52/52）和 `evidence/web_smoke/2027-01-01_l01_failures/summary.json`（24/24），都在 2027-01-01 的构建上；2026-12-31 的两份（12-26 构建）原样保留。数字的含义和截图在 `evidence/T05/README.md`。
 
 | 检查（项号） | 最新实测 |
 |---|---|
-| 加载与遥测（1） | gameplayStart 431 ms（同一构建四轮 345–431 ms） |
-| 驾驶（2–4） | W：10.80 m，最高 22.3 km/h；S：5.90 m；R：卡车回出生点 0.00 m，重试 0.40 ms |
-| 真实鼠标布线（5–14） | 绞盘 → 拖钩连上钢缆；锚点放下；车下被拒；第三个被拒；滑轮挂上；钢缆走滑轮；撤销；删除工具 |
+| 加载与遥测（1） | gameplayStart 361 ms（同一天冒烟 361、失败场景 335、录屏 342 ms） |
+| 驾驶（2–4） | W：11.05 m，最高 22.3 km/h；S：6.14 m；R：卡车回出生点 0.00 m，重试 0.60 ms |
+| 真实鼠标布线（5–14） | 绞盘 → 拖钩连上钢缆；锚点在路肩上放下（`spot:anchor`）；车下被拒；第三个被拒；滑轮挂上；钢缆走滑轮；撤销；删除工具 |
 | 坡道板（15–24） | 预览有效 → 点击放下；车下 / 陡坡 / 第一块板上被拒（预览与点击一致）；右键转 15°；第二块放下；第三块被拒；撤销；删除工具 |
-| 解法 1 / 2，按住 E 到底（26–37） | 各 2 次：收绳 23.9 s / 26.6 s，**Won，3 星**；结算峰值张力 8.0 / 11.5–11.6 kN；之后 R：钢缆保留、器材保留、张力 0 |
-| 解法 1 / 2，到位后松开 E（38–43） | 各 1 次：19.6 s 松键，4.3 s / 7.0 s 后结算，**3 星**；重试同上 |
+| 解法 1 / 2，按住 E 到底（26–37） | 各 2 次：收绳 21.9 s / 21.8 s，**Won，3 星**；结算峰值张力 8.0 / 8.7 kN；之后 R：钢缆保留、器材保留、张力 0 |
+| 解法 1 / 2，到位后松开 E（38–43） | 各 1 次：19.7 s 松键，约 2 s 后结算，**3 星**；重试同上 |
 | 每条解法 3 次（44） | 3 / 3 |
-| 连续 10 次重试（45） | resets 7 → 17，最慢 1.00 ms，漏 0 次 |
-| 过载保护（46–47） | 鼠标从出生点连直线钢缆，按住 E：34 s 起过载倒计时，按 E 后 30.9 s 绞盘松开钢缆，峰值 12.0 kN |
+| 连续 10 次重试（45） | resets 7 → 17，最慢 0.50 ms，漏 0 次 |
+| 过载保护（46–47） | 鼠标从出生点连直线钢缆，按住 E：34 s 起过载倒计时，按 E 后 30.8 s 绞盘松开钢缆，峰值 12.0 kN |
 | 视口（48–49） | 907×510、1920×510 下画布铺满 |
 | 控制台（50–52） | 0 WebGL 错误、0 严重消息、无报错横幅 |
-| 帧率与传输 | 驾驶 56–63，救援 56–67；rAF 59.9 / 59.6 fps（两种尺寸，最差帧间隔 19 / 20 ms）；4 请求 / 10,716,031 B（≤ 50 MB 硬指标） |
-| 失败与重试（另一场景，24 项） | 10 个循环都由坠落导致任务失败（TruckFell 8、TargetFell 2）；10 次 R 后两辆车回到出生点、任务进行中，最慢 0.40 ms；自动驾驱共 14 次（4 次没冲下去，重置后再开） |
+| 帧率与传输 | 驾驶 56–59，救援 53–67；rAF 59.7 / 59.9 fps（两种尺寸，最差帧间隔 21 / 20 ms）；4 请求 / 10,713,231 B（≤ 50 MB 硬指标） |
+| 失败与重试（另一场景，24 项） | 10 个循环都由坠落导致任务失败（TargetFell 8、TruckFell 2），全部一次成功（共 10 次驾驶）；10 次 R 后两辆车回到出生点、停住、任务进行中，最慢 0.3 ms。路线：按朝向保持的右转对准坡道正中、直冲下去撞上被困车（D-037）；旧转向方式的第一轮是 22/24（17 次驾驶里 8 次搁住） |
 
 "红"证据：2026-12-12 构建的旧遥测（`evidence/web_smoke/2026-12-12_l01/console.jsonl`）按同一判据回放（`retry_defect_replay.json`）——重试后第一条遥测张力 12.0 kN，1.3 s 时车已离开起点 5.75 m，判据不通过。另一类教训（2026-12-26）：第一轮 52 项"全部通过"，但"到位后松开 E"的两遍其实一次也没有松键——松键判定还要求张力 > 0.2 kN，而到位那一刻张力是 0。读 `summary.json` 里的实测值（`releasedAfterS` 是空的）才发现。**只数通过项不够，要读实测值**；判定改正后（没松键就判失败）整轮重跑（`DECISIONS.md` D-029）。
 
@@ -166,6 +181,9 @@ S1（2026-12-26 / 12-31）逐张看截图记下的、自动化没有断言的画
 | D-HUD-5 | 低（HUD） | 行驶模式下仍画着连接点名称（Winch / Front tow hook / Rear tow hook） | 打磨清单（P3）；同上 |
 | D-HUD-6 | 低（HUD） | 任务失败、世界冻结后，右下角的速度表仍显示坠落瞬间的车速 | 打磨清单（P3）；`evidence/web_smoke/2026-12-31_l01_failures/F01_failure_panel.jpg` |
 | D-AUTO-1 | 低（发布） | `?autotest=1` 自测模式（遥测、F8 / F9 一键布线）随发布构建编译 | 未决；T17 / T21 |
+| D-PHYS-3 | 高（物理） | 摆下的锚点 / 滑轮对车辆不是实体：卡车以 10 m/s 从锚点上碾过；参考解法里被拖上来的车停在自己的滑轮顶上。用户在 G1 验收时指出 | **已修复（2027-01-01，T05 G1 反馈，D-033）**：放置时加实心盒；参考解法的锚点移到路肩 (−4.0, 0, 0)，绳长 46 m（D-034）。回归 `Gear_IsSolidToVehicles_AndTheReferencePulleyStandsClearOfTheTowedCar`（红 25.16 m → 绿 0.04 m）、EditMode `ToolBoxes_MatchTheKitAndTheModels` |
+| D-BAL-3 | 中（玩法） | 被困车四轮入区、绞盘停转后自由滑行 6.4 m，从安全区另一头滑出去，任务完不成（此前被"车压在滑轮上"掩盖，挪开锚点后暴露） | **已修复（2027-01-01，D-035）**：入区即驻车制动（220 N·m/轮），滑行 0.33 m 停住；HUD 提示同步。手感待试玩 |
+| D-RESET-2 | 高（玩法） | 车被撞下台地、失败、重试后：车回到出生点却以约 0.5 m/s 自己走、6.6 s 后再次掉下（重录时发现）。传送清不掉车轮转速，路面把转动变成车的前进 | **已修复（2027-01-01，D-036）**：传送时车轮在转才落定 0.12 s（制动 + 暂去抓地）。回归 `Mission_AfterAFallAndRetryTheCarStaysOnItsBench`（红 14.3 m → 绿 0.03 m）。此前的测试没抓到：失败场景每次都在 7 s 内又按了 R，Editor 的坠落重置测试只看 1 s、允许 0.5 m |
 
 ## 4. 后续阶段测试计划（纲要）
 

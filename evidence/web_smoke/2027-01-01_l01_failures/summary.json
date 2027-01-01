@@ -1,0 +1,372 @@
+{
+ "url": "http://127.0.0.1:8765/?autotest=1&telemetry=0.25",
+ "scenario": "failures",
+ "when": "2027-01-01 11:37:59 -0800",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "timingsMs": {
+  "loadEventMs": 45,
+  "unityReadyMs": 408,
+  "gameplayStartMs": 335
+ },
+ "checks": [
+  {
+   "name": "level loads and reports telemetry",
+   "ok": true,
+   "detail": "9 telemetry line(s); state=Running mode=Drive"
+  },
+  {
+   "name": "failure 1 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=14.2s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"; TargetFell, the stranded car is at y = -18.13 m in the first line after the loss (fail line -18 m), 1 attempt, 13.3 s in the last one"
+  },
+  {
+   "name": "retry 1 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=2, truck 0.00 m and car 0.00 m from their start poses, reset 0.2 ms"
+  },
+  {
+   "name": "failure 2 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=15.0s stars=0 fail=TruckFell tools=0 peakTension=0.0kN solution=\\n\"; TruckFell, the truck is at y = -18.26 m in the first line after the loss (fail line -18 m), 1 attempt, 14.2 s in the last one"
+  },
+  {
+   "name": "retry 2 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=4, truck 0.00 m and car 0.00 m from their start poses, reset 0.3 ms"
+  },
+  {
+   "name": "failure 3 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=14.6s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"; TargetFell, the stranded car is at y = -18.23 m in the first line after the loss (fail line -18 m), 1 attempt, 13.7 s in the last one"
+  },
+  {
+   "name": "retry 3 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=6, truck 0.03 m and car 0.02 m from their start poses, reset 0.2 ms"
+  },
+  {
+   "name": "failure 4 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=14.7s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"; TargetFell, the stranded car is at y = -18.18 m in the first line after the loss (fail line -18 m), 1 attempt, 14.0 s in the last one"
+  },
+  {
+   "name": "retry 4 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=8, truck 0.01 m and car 0.00 m from their start poses, reset 0.2 ms"
+  },
+  {
+   "name": "failure 5 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=13.5s stars=0 fail=TruckFell tools=0 peakTension=0.0kN solution=\\n\"; TruckFell, the truck is at y = -18.12 m in the first line after the loss (fail line -18 m), 1 attempt, 12.7 s in the last one"
+  },
+  {
+   "name": "retry 5 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=10, truck 0.00 m and car 0.00 m from their start poses, reset 0.1 ms"
+  },
+  {
+   "name": "failure 6 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=14.3s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"; TargetFell, the stranded car is at y = -18.17 m in the first line after the loss (fail line -18 m), 1 attempt, 13.5 s in the last one"
+  },
+  {
+   "name": "retry 6 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=12, truck 0.03 m and car 0.02 m from their start poses, reset 0.2 ms"
+  },
+  {
+   "name": "failure 7 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=14.7s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"; TargetFell, the stranded car is at y = -18.19 m in the first line after the loss (fail line -18 m), 1 attempt, 13.9 s in the last one"
+  },
+  {
+   "name": "retry 7 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=14, truck 0.00 m and car 0.01 m from their start poses, reset 0.2 ms"
+  },
+  {
+   "name": "failure 8 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=14.5s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"; TargetFell, the stranded car is at y = -18.16 m in the first line after the loss (fail line -18 m), 1 attempt, 13.7 s in the last one"
+  },
+  {
+   "name": "retry 8 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=16, truck 0.00 m and car 0.00 m from their start poses, reset 0.2 ms"
+  },
+  {
+   "name": "failure 9 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=14.0s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"; TargetFell, the stranded car is at y = -18.17 m in the first line after the loss (fail line -18 m), 1 attempt, 13.1 s in the last one"
+  },
+  {
+   "name": "retry 9 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=18, truck 0.00 m and car 0.00 m from their start poses, reset 0.2 ms"
+  },
+  {
+   "name": "failure 10 of 10: the truck driven off the cliff ends the mission",
+   "ok": true,
+   "detail": "\"[Game] mission Lost t=14.5s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"; TargetFell, the stranded car is at y = -18.19 m in the first line after the loss (fail line -18 m), 1 attempt, 13.6 s in the last one"
+  },
+  {
+   "name": "retry 10 of 10: R puts both vehicles back on their start poses and the mission running",
+   "ok": true,
+   "detail": "state=Running resets=20, truck 0.00 m and car 0.00 m from their start poses, reset 0.1 ms"
+  },
+  {
+   "name": "10 failures and 10 retries in a row",
+   "ok": true,
+   "detail": "10 of 10 cycles ended in the mission being lost by a fall (TruckFell 2, TargetFell 8); 10 of 10 retries put the mission back on its start pose; 10 attempt(s) in total, slowest reset 0.30 ms"
+  },
+  {
+   "name": "no rejected WebGL draw calls",
+   "ok": true,
+   "detail": "0 WebGL error(s)"
+  },
+  {
+   "name": "no uncaught exceptions or console errors",
+   "ok": true,
+   "detail": "0 serious message(s)"
+  }
+ ],
+ "passed": 24,
+ "failed": 0,
+ "console": {
+  "all": 766,
+  "webglErrors": 0,
+  "engineFormatProbes": 6,
+  "knownShaderNotices": 0,
+  "serious": 0
+ },
+ "screenshots": [
+  "F01_failure_panel.jpg",
+  "F01_after_retry.jpg",
+  "F10_failure_panel.jpg"
+ ],
+ "notes": {
+  "failures": [
+   {
+    "failure": 1,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 13.3,
+      "lost": "\"[Game] mission Lost t=14.2s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=14.2s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TargetFell",
+    "truckY": -16.09,
+    "carY": -18.13,
+    "resetMs": 0.2,
+    "truckOffStartM": 0.0,
+    "carOffStartM": 0.0
+   },
+   {
+    "failure": 2,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 14.2,
+      "lost": "\"[Game] mission Lost t=15.0s stars=0 fail=TruckFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=15.0s stars=0 fail=TruckFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TruckFell",
+    "truckY": -18.26,
+    "carY": -17.57,
+    "resetMs": 0.3,
+    "truckOffStartM": 0.0,
+    "carOffStartM": 0.0
+   },
+   {
+    "failure": 3,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 13.7,
+      "lost": "\"[Game] mission Lost t=14.6s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=14.6s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TargetFell",
+    "truckY": -16.31,
+    "carY": -18.23,
+    "resetMs": 0.2,
+    "truckOffStartM": 0.03,
+    "carOffStartM": 0.02
+   },
+   {
+    "failure": 4,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 14.0,
+      "lost": "\"[Game] mission Lost t=14.7s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=14.7s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TargetFell",
+    "truckY": -17.59,
+    "carY": -18.18,
+    "resetMs": 0.2,
+    "truckOffStartM": 0.01,
+    "carOffStartM": 0.0
+   },
+   {
+    "failure": 5,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 12.7,
+      "lost": "\"[Game] mission Lost t=13.5s stars=0 fail=TruckFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=13.5s stars=0 fail=TruckFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TruckFell",
+    "truckY": -18.12,
+    "carY": -17.56,
+    "resetMs": 0.1,
+    "truckOffStartM": 0.0,
+    "carOffStartM": 0.0
+   },
+   {
+    "failure": 6,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 13.5,
+      "lost": "\"[Game] mission Lost t=14.3s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=14.3s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TargetFell",
+    "truckY": -16.25,
+    "carY": -18.17,
+    "resetMs": 0.2,
+    "truckOffStartM": 0.03,
+    "carOffStartM": 0.02
+   },
+   {
+    "failure": 7,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 13.9,
+      "lost": "\"[Game] mission Lost t=14.7s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=14.7s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TargetFell",
+    "truckY": -16.5,
+    "carY": -18.19,
+    "resetMs": 0.2,
+    "truckOffStartM": 0.0,
+    "carOffStartM": 0.01
+   },
+   {
+    "failure": 8,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 13.7,
+      "lost": "\"[Game] mission Lost t=14.5s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=14.5s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TargetFell",
+    "truckY": -16.33,
+    "carY": -18.16,
+    "resetMs": 0.2,
+    "truckOffStartM": 0.0,
+    "carOffStartM": 0.0
+   },
+   {
+    "failure": 9,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 13.1,
+      "lost": "\"[Game] mission Lost t=14.0s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=14.0s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TargetFell",
+    "truckY": -15.4,
+    "carY": -18.17,
+    "resetMs": 0.2,
+    "truckOffStartM": 0.0,
+    "carOffStartM": 0.0
+   },
+   {
+    "failure": 10,
+    "ok": true,
+    "retryOk": true,
+    "attempts": [
+     {
+      "attempt": 1,
+      "seconds": 13.6,
+      "lost": "\"[Game] mission Lost t=14.5s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+      "stopped": null
+     }
+    ],
+    "line": "\"[Game] mission Lost t=14.5s stars=0 fail=TargetFell tools=0 peakTension=0.0kN solution=\\n\"",
+    "kind": "TargetFell",
+    "truckY": -16.26,
+    "carY": -18.19,
+    "resetMs": 0.1,
+    "truckOffStartM": 0.0,
+    "carOffStartM": 0.0
+   }
+  ]
+ },
+ "readyState": {
+  "done": true,
+  "progress": "Loading 100%",
+  "canvas": [
+   1920,
+   1080,
+   1920,
+   1080
+  ],
+  "inner": [
+   1920,
+   1080
+  ],
+  "dpr": 1,
+  "title": "Rescue Works",
+  "warning": ""
+ },
+ "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+}

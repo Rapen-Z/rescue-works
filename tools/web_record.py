@@ -10,7 +10,8 @@ level with real key and mouse events, in one take:
 
   cold start (the loading screen is part of the recording)
   -> driving on the road: forward, brake, reverse, steering left and right, a reverse turn
-  -> failure: the truck is driven through the broken guardrail and off the road, then retry (R)
+  -> failure: the truck is driven through the broken guardrail and straight down the debris ramp into the
+     stranded car, which is knocked off the bench (the truck goes over the edge with it), then retry (R)
   -> Build mode (B) and the line rigged with a real mouse: click the winch, click the tow hook
   -> scripted solution 1 (self-test key F8), winch with E held to the end, result panel, retry
   -> scripted solution 2 (F9), winch, result panel, retry.
@@ -80,6 +81,7 @@ class Recording(web_smoke.Smoke):
         self.mission_lines = []   # the game's end-of-mission console lines, in order
         self.failure = None
         self.ramps = 0
+        self.failure_tries = 0
 
     def start(self):
         self.profile = tempfile.mkdtemp(prefix="rw_record_")
@@ -196,25 +198,34 @@ class Recording(web_smoke.Smoke):
         return end, released
 
     # ---- closed-loop driving on the telemetry -----------------------------------------
-    def drive_to(self, tx, tz, timeout, stop_within=1.0):
-        """Hold W and steer toward a world point from the telemetry's heading (dead band of 8 degrees).
-        Stops at the point, or as soon as the mission ends (the game freezes its world then)."""
+    def drive_to(self, tx, tz, timeout, stop_within=1.0, limit_kmh=None, stuck_after=None, steer_below_kmh=None):
+        """Hold W and steer toward a world point by the telemetry's heading (dead band of 8 degrees).
+        Returns the last telemetry row, the game's end-of-mission line if the mission ended on the way
+        (None otherwise) and whether it gave up because the truck stopped moving. The route parameters
+        are those of web_smoke's failures scenario (drive_towards), which this take follows:
+        limit_kmh: hold the brake whenever the truck is faster than that and let it off 5 km/h below.
+        stuck_after: give up after this many seconds below 1.5 km/h (on its side, or against something).
+        steer_below_kmh: steer only while slower than that (a fast descent is driven straight).
+        Pumping the screencast drains the console, so the telemetry is read from collect(), not fresh()."""
         began = time.time()
-        steering, last = None, None
+        steering, braking, crawling, last, ended, stuck = None, False, 0.0, None, None, False
         seen = len(self.mission_lines)
         self.key_down("w")
         try:
             while time.time() - began < timeout:
                 self.pump(0.02)
                 if len(self.mission_lines) > seen:
+                    ended = self.mission_lines[-1]
                     break
                 if self.rows:
                     last = self.rows[-1]
-                    far = math.hypot(tx - last["tx"], tz - last["tz"])
-                    if far < stop_within:
+                if last:
+                    if math.hypot(tx - last["tx"], tz - last["tz"]) < stop_within:
                         break
                     # the game reports the heading as atan2(forward.x, forward.z): 0 = +Z, 90 = +X
                     err = (math.degrees(math.atan2(tx - last["tx"], tz - last["tz"])) - last["yaw"] + 540.0) % 360.0 - 180.0
+                    if steer_below_kmh is not None and last["speed"] > steer_below_kmh:
+                        err = 0.0
                     want = "d" if err > 8.0 else ("a" if err < -8.0 else None)
                     if want != steering:
                         if steering:
@@ -222,11 +233,67 @@ class Recording(web_smoke.Smoke):
                         if want:
                             self.key_down(want)
                         steering = want
+                    if limit_kmh is not None:
+                        hold = last["speed"] > limit_kmh if not braking else last["speed"] > limit_kmh - 5.0
+                        if hold != braking:
+                            (self.key_down if hold else self.key_up)(" ")
+                            braking = hold
+                    if stuck_after is not None:
+                        crawling = crawling + 0.02 if last["speed"] < 1.5 else 0.0
+                        if time.time() - began > 3.0 and crawling >= stuck_after:
+                            stuck = True
+                            break
         finally:
             if steering:
                 self.key_up(steering)
+            if braking:
+                self.key_up(" ")
             self.key_up("w")
-        return last
+        return last, ended, stuck
+
+    def turn_to_heading(self, heading_deg, timeout, limit_kmh=None, stuck_after=None, stop_when=None, dead_band_deg=6.0):
+        """Hold W and steer until the telemetry's heading is `heading_deg` (0 = +Z, 90 = +X), then hold it
+        there, until `stop_when` holds for a telemetry row (or the timeout). Same parameters as drive_to."""
+        began = time.time()
+        steering, braking, crawling, last, ended, stuck = None, False, 0.0, None, None, False
+        seen = len(self.mission_lines)
+        self.key_down("w")
+        try:
+            while time.time() - began < timeout:
+                self.pump(0.02)
+                if len(self.mission_lines) > seen:
+                    ended = self.mission_lines[-1]
+                    break
+                if self.rows:
+                    last = self.rows[-1]
+                if last:
+                    if stop_when and stop_when(last):
+                        break
+                    err = (heading_deg - last["yaw"] + 540.0) % 360.0 - 180.0
+                    want = "d" if err > dead_band_deg else ("a" if err < -dead_band_deg else None)
+                    if want != steering:
+                        if steering:
+                            self.key_up(steering)
+                        if want:
+                            self.key_down(want)
+                        steering = want
+                    if limit_kmh is not None:
+                        hold = last["speed"] > limit_kmh if not braking else last["speed"] > limit_kmh - 5.0
+                        if hold != braking:
+                            (self.key_down if hold else self.key_up)(" ")
+                            braking = hold
+                    if stuck_after is not None:
+                        crawling = crawling + 0.02 if last["speed"] < 1.5 else 0.0
+                        if time.time() - began > 3.0 and crawling >= stuck_after:
+                            stuck = True
+                            break
+        finally:
+            if steering:
+                self.key_up(steering)
+            if braking:
+                self.key_up(" ")
+            self.key_up("w")
+        return last, ended, stuck
 
     def brake_to(self, kmh, timeout=5.0):
         """Hold Space until the truck is slower than `kmh`."""
@@ -292,28 +359,42 @@ class Recording(web_smoke.Smoke):
         self.hold(" ", 1.2)
         self.mark("driving: stopped")
 
-        # failure: through the broken guardrail, down the debris ramp beside the stranded car and on over
-        # the edge of the bench it stands on. The road's shoulder itself is too steep to drive off (the
-        # truck grounds on its edge), so this is the way down. The mission is lost when the truck falls
-        # below the fail line (y < -18 m; the valley floor is at -24 m); then the player retries (T05).
-        # From the truck's start pose (a retry puts it there, so the run is the same every time): up the
-        # left side of the road, a slow right turn that ends pointing down the debris ramp inside the gap,
-        # down the ramp past the stranded car on its uphill side, and on over the edge of the bench.
+        # failure: through the broken guardrail and straight down the debris ramp into the stranded car,
+        # which is knocked off the bench it stands on (and the truck goes on over the edge with it). The
+        # road's shoulder itself is too steep to drive off (the truck grounds on its edge), so this is the
+        # way down. The mission is lost when a body falls below the fail line (y < -18 m; the valley floor
+        # is at -24 m): TargetFell when the car goes first, TruckFell when only the truck does; then the
+        # player retries (T05).
+        # The route is web_smoke.py's failures scenario (lose_the_mission): up the left side of the road at
+        # 16 km/h, a right turn held on the heading so that it ends pointing straight down the ramp, then
+        # neither brake nor steering. A turn steered at a point on the ramp top left the truck pointing
+        # 20-25 degrees up-slope, and it drifted to the ramp's +Z edge or stalled on the scree past the
+        # bench in about half of the drives. A drive that does not end in the loss is taken again from the
+        # start pose (R), at most three times; every try is marked.
         self.mark("failure: driving up to the broken guardrail (from the start pose)")
         self.tap("r")
         self.pump(2.0)
-        seen = len(self.mission_lines)
-        self.drive_to(-2.0, -6.0, 12)
-        self.brake_to(10)
-        self.mark("failure: down the debris ramp, past the stranded car")
-        self.drive_to(19.5, 3.0, 14)
-        if len(self.mission_lines) == seen:
-            self.brake_to(15)
-            self.mark("failure: on over the edge of the bench")
-            self.drive_to(34.0, 6.0, 25)
-        # the truck may be lost anywhere on the way down (measured: it reached 42 km/h on the ramp and
-        # went over the edge of the bench before the end of the ramp drive), so the whole run counts
-        self.failure = self.mission_lines[-1] if len(self.mission_lines) > seen else self.wait_mission_end_logged(12)
+        last, ended, stuck, tries = None, None, False, 0
+        for attempt in range(1, 4):
+            tries = attempt
+            last, ended, stuck = self.drive_to(-2.5, -6.0, 12, limit_kmh=16.0, stuck_after=4.0)
+            if not ended and not stuck:
+                self.brake_to(9)
+                last, ended, stuck = self.turn_to_heading(90.0, 10, limit_kmh=12.0, stuck_after=4.0,
+                                                          stop_when=lambda d: d["tx"] > 6.3, dead_band_deg=6.0)
+            if not ended and not stuck:
+                if attempt == 1:
+                    self.mark("failure: down the debris ramp, into the stranded car")
+                last, ended, stuck = self.drive_to(46.0, 2.6, 25, stuck_after=4.0, steer_below_kmh=22.0)
+            if ended or not stuck:
+                break
+            where = (" (x=%.1f y=%.1f z=%.1f)" % (last["tx"], last["ty"], last["tz"])) if last else ""
+            self.mark("failure run %d: the truck stopped on the way down%s - retry (R)" % (attempt, where))
+            self.tap("r")
+            self.pump(2.5)
+        self.failure_tries = tries
+        # the truck may be lost anywhere on the way down, so the whole run counts
+        self.failure = ended if ended else self.wait_mission_end_logged(12)
         off = self.rows[-1] if self.rows else None
         self.mark("failure: the truck is off the road (y=%s, %s)" % (("%.2f" % off["ty"]) if off else "?", off["state"] if off else "?"))
         self.pump(3.0)
@@ -494,7 +575,8 @@ def main(argv):
         analysis["rampsLaidByMouse"] = getattr(rec, "ramps", 0)
         analysis["checks"]["mouseLaidARamp"] = analysis["rampsLaidByMouse"] >= 1
         analysis["failureLine"] = rec.failure["text"].strip() if getattr(rec, "failure", None) else None
-        analysis["checks"]["missionWasLostWhenTheTruckFell"] = bool(analysis["failureLine"]) and "Won" not in analysis["failureLine"]
+        analysis["failureTries"] = getattr(rec, "failure_tries", 0)
+        analysis["checks"]["missionWasLostByAFall"] = bool(analysis["failureLine"]) and "Lost" in analysis["failureLine"] and "Fell" in analysis["failureLine"]
         analysis["checks"]["bothRescuesWon"] = bool(results) and all(r["missionEnd"] and "Won" in r["missionEnd"] for r in results)
         summary = {
             "url": args.url, "when": time.strftime("%Y-%m-%d %H:%M:%S"), "width": args.width, "height": args.height,

@@ -35,8 +35,39 @@ namespace RescueWorks
             return node;
         }
 
-        /// <summary>Turn a freshly instantiated kit tool prefab into a rigged placeable.</summary>
-        public static Placeable Setup(GameObject go, ToolType type, int index, bool fixture)
+        /// <summary>A solid box of a placed tool, in the prefab's own frame (centre and size in metres).</summary>
+        public struct SolidBox
+        {
+            public readonly Vector3 centre, size;
+
+            public SolidBox(Vector3 centre, Vector3 size)
+            {
+                this.centre = centre;
+                this.size = size;
+            }
+        }
+
+        /// <summary>
+        /// What a placed anchor and the pulley on it are solid with. The kit's prefabs carry no collider
+        /// (the importer leaves the tools without one), so until the owner's G1 feedback a vehicle drove
+        /// straight through both. The boxes are added here when a tool is placed; the winch line takes no
+        /// notice of them (it looks at the Ground and Prop layers only).
+        /// </summary>
+        public static readonly SolidBox AnchorPlate = new SolidBox(new Vector3(0f, 0.11f, 0f), new Vector3(0.52f, 0.22f, 0.52f));
+        /// <summary>
+        /// The anchor's post and eye, which the kit's box leaves out (it covers the base plate only): from
+        /// the top of the plate to the top of the eye, as wide as the cap under the eye. The model has a
+        /// 0.15 m post up to 0.65 m and a ring up to 0.93 m; a vehicle's underbody catches these.
+        /// </summary>
+        public static readonly SolidBox AnchorPost = new SolidBox(new Vector3(0f, 0.525f, 0f), new Vector3(0.40f, 0.81f, 0.40f));
+        /// <summary>The pulley's block: the kit's own suggestion, from the ground to the eye it hangs from.</summary>
+        public static readonly SolidBox PulleyBlock = new SolidBox(new Vector3(0f, 0.36f, 0f), new Vector3(0.37f, 0.72f, 0.38f));
+
+        /// <summary>
+        /// Turn a freshly instantiated kit tool prefab into a rigged placeable. A preview (the ghost under
+        /// the pointer) gets the nodes but no collision: it must not block the checks the placement makes.
+        /// </summary>
+        public static Placeable Setup(GameObject go, ToolType type, int index, bool fixture, bool preview = false)
         {
             var p = go.AddComponent<Placeable>();
             p.type = type;
@@ -56,8 +87,38 @@ namespace RescueWorks
                     "pulley" + index + ":attach", "Pulley " + (index + 1) + " mount", p));
             }
             p.nodes = list.ToArray();
+            if (!preview)
+            {
+                if (type == ToolType.Anchor)
+                {
+                    AddBox(go, AnchorPlate);
+                    AddBox(go, AnchorPost);
+                }
+                else if (type == ToolType.Pulley)
+                {
+                    AddBox(go, PulleyBlock);
+                }
+            }
             p.CacheVisuals();
             return p;
+        }
+
+        private static BoxCollider AddBox(GameObject go, SolidBox box)
+        {
+            BoxCollider c = go.AddComponent<BoxCollider>();
+            c.center = box.centre;
+            c.size = box.size;
+            return c;
+        }
+
+        /// <summary>The solid boxes a placed tool of this type is made of, outside-in: plate and post for an anchor, the block for a pulley.</summary>
+        public static SolidBox[] BoxesOf(ToolType type)
+        {
+            if (type == ToolType.Anchor)
+            {
+                return new[] { AnchorPlate, AnchorPost };
+            }
+            return type == ToolType.Pulley ? new[] { PulleyBlock } : new SolidBox[0];
         }
     }
 
@@ -1138,7 +1199,7 @@ namespace RescueWorks
             {
                 c.enabled = false;
             }
-            _ghost = ToolFactory.Setup(go, type, 0, true);
+            _ghost = ToolFactory.Setup(go, type, 0, true, preview: true);
             _ghost.enabled = false;
         }
 

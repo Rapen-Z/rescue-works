@@ -448,6 +448,171 @@ namespace RescueWorks.Tests
         }
 
         /// <summary>
+        /// The owner's G1 feedback: once the car had been towed up, a vehicle drove straight over the anchor
+        /// and pulley it had been towed past. Neither had a collider. Now a placed anchor and the pulley on
+        /// it are solid to vehicles, a towed car stops against a pulley that stands in its way, and the
+        /// pulley of the reference solution stands on the verge, clear of the car's run-out.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Gear_IsSolidToVehicles_AndTheReferencePulleyStandsClearOfTheTowedCar()
+        {
+            yield return Boot();
+            Sim(1f);
+            yield return EnterBuildView();
+            BuildSystem build = _game.Build;
+            int solid = SolidColliders();
+
+            // ---- the truck is stopped by an anchor that stands in its lane ------------------------
+            Vector3 spawn = _game.Truck.Body.position;          // on the road, facing +Z
+            Vector3 lanePos = new Vector3(spawn.x, 0f, spawn.z + 5f);
+            Placeable lane = build.PlaceAnchor(lanePos, 0f);
+            Assert.IsNotNull(lane, "an anchor in the truck's lane");
+            Placeable block = build.AttachPulley(lane.Attach);
+            Assert.IsNotNull(block, "with a pulley on it");
+            float face = lanePos.z - 0.20f;                      // the near side of the anchor's post
+            _game.SetBuildMode(false);
+            float lowestUp = 1f, fastest = 0f, deepest = float.MinValue;
+            bool sane = true;
+            var trace = new StringBuilder();
+            _game.Truck.Command = new DriveCommand { throttle = 1f, steer = 0f, brake = 0f };
+            for (int i = 0; i < 250; i++)
+            {
+                Sim(Dt);
+                Vector3 p = _game.Truck.Body.position;
+                deepest = Mathf.Max(deepest, p.z + 2.24f - face);
+                lowestUp = Mathf.Min(lowestUp, Vector3.Dot(_game.Truck.Body.rotation * Vector3.up, Vector3.up));
+                fastest = Mathf.Max(fastest, _game.Truck.Speed);
+                sane &= !float.IsNaN(p.x + p.y + p.z + p.sqrMagnitude) && p.sqrMagnitude < 1e6f && _game.Truck.Body.linearVelocity.sqrMagnitude < 400f;
+                if (i % 50 == 49)
+                {
+                    trace.Append("    t=").Append(((i + 1) * Dt).ToString("0.0")).Append(" truck ").Append(V(p)).Append(" speed=")
+                        .Append(_game.Truck.Speed.ToString("0.00")).Append('\n');
+                }
+            }
+            _game.Truck.Command = new DriveCommand { throttle = 0f, steer = 0f, brake = 1f };
+            Sim(1.5f);
+            _game.Truck.Command = DriveCommand.None;
+            Debug.Log("[Test] truck at an anchor 5 m ahead: fastest " + fastest.ToString("0.00") + " m/s, the chassis front came " + deepest.ToString("0.00")
+                      + " m past the post's near side at most, lowest up=" + lowestUp.ToString("0.000") + ", ended at " + V(_game.Truck.Body.position) + "\n" + trace);
+            Assert.IsTrue(sane, "nothing runs away");
+            Assert.Greater(lowestUp, 0.8f, "on its wheels");
+            Assert.Less(deepest, 0.15f, "the truck's chassis does not go through the anchor");
+            Assert.Less(_game.Truck.Body.position.z + 2.24f, face + 0.15f, "and the truck is still in front of the anchor");
+            Assert.Less(_game.Truck.Speed, 0.5f, "stopped");
+            Assert.Less((lane.transform.position - lanePos).magnitude, 0.001f, "the anchor stays where it was bolted");
+            int gearColliders = 0;
+            foreach (Collider c in lane.GetComponentsInChildren<Collider>(true))
+            {
+                gearColliders += c.enabled && !c.isTrigger ? 1 : 0;
+            }
+            Assert.GreaterOrEqual(gearColliders, 3, "the anchor's plate, its post and the pulley's block are solid boxes");
+            Assert.GreaterOrEqual(SolidColliders(), solid + 3, "the gear is part of the solid world");
+            build.ClearAll();
+            Assert.AreEqual(solid, SolidColliders(), "and clearing the gear takes its boxes away at once");
+
+            // ---- a towed car is stopped by gear that stands in its way, however hard the winch pulls ------
+            SolutionData redirected = null;
+            foreach (SolutionData s in _game.Level.solutions)
+            {
+                if (s.tools != null && s.tools.Length > 0)
+                {
+                    redirected = s;
+                }
+            }
+            Assert.IsNotNull(redirected, "the level has the redirected solution");
+            _game.ResetMission();
+            Sim(0.5f);
+            Assert.IsTrue(_game.ApplySolution(redirected), "the redirected solution applies: " + build.StatusMessage);
+            build.RemoveLink(_game.Winch.Link, false);
+            foreach (Placeable tool in new List<Placeable>(build.Tools))
+            {
+                build.RemoveTool(tool, false);
+            }
+            Assert.AreEqual(0, build.Tools.Count, "the solution's gear is gone; the truck keeps its pose");
+            // on the road, in the lane the car is towed along, just short of the zone: four wheels are not
+            // in yet, so nothing stops the winch - only the anchor does
+            Vector3 inTheWay = new Vector3(2.0f, 0f, 0f);
+            Placeable wrong = build.PlaceAnchor(inTheWay, 0f);
+            Assert.IsNotNull(wrong, "an anchor planted in the car's way");
+            Placeable wrongPulley = build.AttachPulley(wrong.Attach);
+            CableNode winchNode = build.FindNode("winch");
+            CableLink line = build.CreateLink(new List<CableNode> { winchNode, wrongPulley.Sheave, build.FindNode("target:rear") });
+            Assert.IsNotNull(line, "the line runs through it: " + build.StatusMessage);
+            float bumper = float.MaxValue, peak = 0f, t = 0f;
+            int releases = _game.Winch.OverloadReleases;
+            while (_game.Mission.State == MissionState.Running && _game.Winch.OverloadReleases == releases && t < 45f)
+            {
+                _game.Truck.Step(Dt);
+                _game.Target.Step(Dt);
+                _game.Winch.ReelIn = true;
+                _game.Winch.Step(Dt);
+                _game.Mission.Step(Dt);
+                Physics.Simulate(Dt);
+                t += Dt;
+                // the car is towed rear first towards -X: its rear bumper leads
+                bumper = Mathf.Min(bumper, _game.Target.Body.position.x - 1.885f);
+                peak = Mathf.Max(peak, line != null ? line.Tension : 0f);
+            }
+            MissionResult hit = _game.Mission.CurrentResult();
+            Debug.Log("[Test] an anchor with a pulley at " + V(inTheWay) + " in the towed car's lane: the car's bumper came to x=" + bumper.ToString("0.00")
+                      + " (the plate's near face is at x=" + (inTheWay.x + 0.26f).ToString("0.00") + "), " + t.ToString("0.0") + " s of pulling, peak "
+                      + (peak / 1000f).ToString("0.0") + " kN, overload releases +" + (_game.Winch.OverloadReleases - releases) + ", mission " + _game.Mission.State
+                      + ", car at " + V(_game.Target.Body.position));
+            Assert.GreaterOrEqual(bumper, inTheWay.x + 0.26f - 0.15f, "the car's bumper does not go through the anchor");
+            Assert.Less((wrong.transform.position - inTheWay).magnitude, 0.001f, "the anchor stays where it was bolted");
+            Assert.AreEqual(MissionState.Running, _game.Mission.State, "a car held short of the zone is not a rescue");
+            Assert.Greater(_game.Winch.OverloadReleases, releases, "pulling against the anchor ends in the overload cut-out");
+
+            // ---- the reference solution: the car ends clear of the pulley it was towed past ---------
+            _game.ResetMission();
+            Sim(0.5f);
+            Assert.IsTrue(_game.ApplySolution(redirected), "the redirected solution applies again");
+            line = _game.Winch.Link;
+            Vector3 anchorPos = Vector3.zero;
+            foreach (Placeable tool in build.Tools)
+            {
+                if (tool != null && tool.type == ToolType.Anchor)
+                {
+                    anchorPos = tool.transform.position;
+                }
+            }
+            float t3 = 0f, arrivedAt = -1f, speedAtArrival = 0f;
+            var runout = new StringBuilder();
+            while (_game.Mission.State == MissionState.Running && t3 < 60f)
+            {
+                _game.Truck.Step(Dt);
+                _game.Target.Step(Dt);
+                _game.Winch.ReelIn = true;
+                _game.Winch.Step(Dt);
+                _game.Mission.Step(Dt);
+                Physics.Simulate(Dt);
+                t3 += Dt;
+                if (arrivedAt < 0f && _game.Mission.TargetInZone)
+                {
+                    arrivedAt = t3;
+                    speedAtArrival = _game.Target.Speed;
+                }
+                if (arrivedAt >= 0f && (t3 - arrivedAt) % 0.5f < Dt * 0.5f)
+                {
+                    runout.Append("    +").Append((t3 - arrivedAt).ToString("0.0")).Append(" s  car ").Append(V(_game.Target.Body.position)).Append("  speed=")
+                        .Append(_game.Target.Speed.ToString("0.00")).Append("  inZone=").Append(_game.Mission.TargetInZone).Append("  winch=")
+                        .Append(_game.Winch.State.ToString()).Append('\n');
+                }
+            }
+            MissionResult result = _game.Mission.CurrentResult();
+            float clearance = (_game.Target.Body.position.x - 1.885f) - (anchorPos.x + 0.26f);
+            Debug.Log("[Test] " + redirected.name + ": " + result.state + " in " + R(result.elapsedSec) + " s, " + result.stars + " stars, car damage " + R(result.targetDamage)
+                      + ", car at " + V(_game.Target.Body.position) + ", anchor at " + V(anchorPos) + ", " + R(clearance) + " m between the car's nose and the anchor's plate, rope "
+                      + (line != null ? R(line.PathLength) + " m of " + R(_game.Winch.MaxRopeLength) : "gone")
+                      + "\n    in zone at t=" + R(arrivedAt) + " s doing " + R(speedAtArrival) + " m/s\n" + runout);
+            Assert.AreEqual(MissionState.Won, _game.Mission.State, "the redirected rescue succeeds");
+            Assert.AreEqual(3, result.stars, "with three stars");
+            Assert.Greater(clearance, 0.4f, "the car's run-out stops well short of its own pulley");
+            Assert.IsNotNull(line, "the line is still there");
+            Assert.LessOrEqual(line.PathLength, _game.Winch.MaxRopeLength, "and fits the rope");
+        }
+
+        /// <summary>
         /// T04-01: the same car, pulled directly from the winch and through an anchor and pulley. Both are
         /// played out to the end; what differs is written to evidence/T04/direct_vs_pulley.json: where the
         /// truck has to stand, how the rope runs (one straight span or two with a bend at the pulley), and
