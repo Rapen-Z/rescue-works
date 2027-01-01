@@ -1,13 +1,13 @@
 # PROJECT_STATUS — Rescue Works
 
-- Updated UTC: 2027-01-01 20:10 UTC（本机 2027-01-01 12:10 ）
+- Updated UTC: 2027-01-01 21:30 UTC（本机 2027-01-01 13:30 ）
 - Engine / version / platform: Unity 6000.3.30f1 LTS（arm64 macOS）/ URP 17.3.0 / 目标平台 WebGL（IL2CPP、Brotli）；产品版本 0.1.0
 - Stable branch / SHA: `main` / `d08315a0324b1b2fb24ba0029031f7ff76282697`（基线标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`；其后 `main` 上只有记录状态用的提交）
-- Working branch / SHA: `work/s1-core-physics`（从 `work/t01-audit` 的 `5ed26ea4a20e17901085b6625429b3be49bfb86a` 开出）。S1 的提交：T03 `2cd2fc195b6b346e9d3e6d8f3d4bf1ecb061f6c5`、T02 `5c3c9fd072b2a153027d8f1967b5a55235746a7b`、T04 `e900c06dd03fc3bf89b8798fa05acee1028b6aa8`、T05 `b268afa9d18d1b71ac41f2f0124e42b27f3169cc`、推送记录 `51a3c57d0e90ee4cf4e64de39ff6a12a69e74978`；2027-01-01 另有处理 G1 反馈的提交（`T05: …`，SHA 见"推送记录"）。`main` 合并等用户授权
-- Remote push: `main` **PASS**；`work/t01-audit` **PASS**；`work/s1-core-physics` **PASS**（2026-12-31 16:48 UTC 推到 `b268afa9…`；2027-01-01 的 G1 反馈提交见"推送记录"）。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
+- Working branch / SHA: `work/s1-core-physics`（从 `work/t01-audit` 的 `5ed26ea4a20e17901085b6625429b3be49bfb86a` 开出）。S1 的提交：T03 `2cd2fc195b6b346e9d3e6d8f3d4bf1ecb061f6c5`、T02 `5c3c9fd072b2a153027d8f1967b5a55235746a7b`、T04 `e900c06dd03fc3bf89b8798fa05acee1028b6aa8`、T05 `b268afa9d18d1b71ac41f2f0124e42b27f3169cc`、推送记录 `51a3c57d0e90ee4cf4e64de39ff6a12a69e74978`；2027-01-01 处理 G1 反馈的提交 `fe86b3baafbc3ed32ad5ae3bb0a1a5493b13c26a`（其后只有记录推送结果的提交）。`main` 合并等用户授权
+- Remote push: `main` **PASS**；`work/t01-audit` **PASS**；`work/s1-core-physics` **PASS**（2026-12-31 16:48 UTC 推到 `b268afa9…`；2027-01-01 21:24 UTC 推到 `fe86b3baafbc3ed32ad5ae3bb0a1a5493b13c26a`，远端 SHA 与本地一致）。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
 - Current stage / task / subtask: **S0 完成（T00 + T01），G0 通过；S1（T02–T05）完成，G1 通过（用户 2027-01-01 确认），G1 的反馈已处理并有证据。** 没有合并到 `main`，没有发布，没有公开部署。下一步：打开阶段包 S2（T06 起）
 - Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 **PASS**（用户确认）；T02、T03、T04、T05 **PASS（Editor + 浏览器自检）**；G1 **PASS**（用户 2027-01-01 确认，附反馈，已处理）
-- Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_20270101.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `c84e979518e1843c411a44d3a8a9c87d45f3ea8c28935d0ccaa9ba39202647ce` / G1 反馈的提交（SHA 见"推送记录"；构建之后 `Assets/` 没有再改动）。用户验收时试玩的是 2026-12-26 的构建（SHA-256 `6a0cdd63…0f62`）
+- Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_20270101.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `c84e979518e1843c411a44d3a8a9c87d45f3ea8c28935d0ccaa9ba39202647ce` / `fe86b3baafbc3ed32ad5ae3bb0a1a5493b13c26a`（G1 反馈的提交；构建之后 `Assets/` 没有再改动）。用户验收时试玩的是 2026-12-26 的构建（SHA-256 `6a0cdd63…0f62`）
 - Last verified playable version: 上述 2027-01-01 构建：Unity EditMode 21/21、PlayMode 37 通过 + 1 Ignored；浏览器冒烟 52/52、真实的失败与重试 24/24（Chrome 158，Apple M6，localhost）；录屏 121.0 s。**用户还没有试玩这个构建**（G1 的反馈是按物理事实处理的，改动手感要等用户下一次试玩）
 
 ## 现状一句话
@@ -22,7 +22,7 @@
 | 2026-12-19 08:13 | `work/t01-audit`（`436460f7dacdbbe1b5f90a3fbaa9f0e07d7eecf1`） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/t01-audit --jq '.commit.sha'` 与本地一致；其后推送的只改状态文件的提交同样核对一致，最终 SHA 见任务回报 |
 | 2026-12-31 16:48 | `work/s1-core-physics`（`b268afa9d18d1b71ac41f2f0124e42b27f3169cc`：T03 `2cd2fc1`、T02 `5c3c9fd`、T04 `e900c06`、T05 `b268afa9` 四个提交一起推上去；之前只在本地） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/s1-core-physics --jq '.commit.sha'` 与本地一致；其后只改本文件的提交 `51a3c57d…` 同样核对 |
 | 2026-12-27 02:52 | `work/t01-audit`（`6a482cefff80396da9238f266cf5f40c37ff8874`，路面闪烁修复 + 新构建的证据与文档） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/t01-audit --jq '.commit.sha'` 与本地一致；其后一个只改本文件的提交同样核对一致，最终 SHA 见任务回报 |
-| 2027-01-01 | `work/s1-core-physics`（G1 反馈：器材实心、锚点移位、驻车制动、车轮落定、新构建与全部证据） | 见本文件的下一次更新（推送后核对远端 SHA 再记） | `gh api repos/Rapen-Z/rescue-works/branches/work/s1-core-physics --jq '.commit.sha'` |
+| 2027-01-01 21:24 | `work/s1-core-physics`（`fe86b3baafbc3ed32ad5ae3bb0a1a5493b13c26a`：G1 反馈——器材实心、锚点移位、驻车制动、车轮落定、新构建与全部证据，89 个文件） | PASS（第一次推送在上传约 5 分钟后被代理以 HTTP 408 断开，远端未变；加大 `http.postBuffer` 后重试一次成功，约 8 分钟） | `gh api repos/Rapen-Z/rescue-works/branches/work/s1-core-physics --jq '.commit.sha'` = `fe86b3baafbc3ed32ad5ae3bb0a1a5493b13c26a`，与本地一致 |
 
 ## Task board
 
@@ -115,7 +115,7 @@
 - 资产：全部为 V0.1 套件程序化生成或 Unity 自带；TextMeshPro 字体 OFL 1.1。**名称商标（USPTO / WIPO）未查**，须人工完成后再做任何公开提交。
 - 付费生成服务（Meshy 按 Coding Plan 计费；Tripo 账号未授权）未使用，等待用户授权。
 - V0.2 及以后的美术尚未生产（Blender 已安装，目前只用来给录屏编码）。`游戏规划/RescueWorks_Stage_Packs_All/` 是用户提供的分阶段任务包：S0、S1 已解压到工程外的隔离目录（`rw_stage_packs/S0`、`S1`），两包里的素材包与交接包是同一个文件（SHA-256 相同），没有新素材可导入；S2–S7 的包（新 GLB / 图标 / 序列帧 / WAV）**未解包、未校验、未进工程**。
-- 推送：`main`、`work/t01-audit` 已 PASS；`work/s1-core-physics` 已 PASS（2026-12-31；2027-01-01 的提交见"推送记录"）。仓库 https://github.com/Rapen-Z/rescue-works 。构建 ZIP 和录屏 MP4 只在本地：要给外部审查者下载，需要作为 Release 附件发布（等用户确认）。
+- 推送：`main`、`work/t01-audit` 已 PASS；`work/s1-core-physics` 已 PASS（2026-12-31 与 2027-01-01，见"推送记录"）。仓库 https://github.com/Rapen-Z/rescue-works 。构建 ZIP 和录屏 MP4 只在本地：要给外部审查者下载，需要作为 Release 附件发布（等用户确认）。
 - 平台规则复核（2026-12-19）：硬性数值未变；ByteBrew 分析服务按总指令**没有接入**，要接需用户同意；名称商标仍未查。
 
 ## Uncommitted changes / unsaved artifacts
