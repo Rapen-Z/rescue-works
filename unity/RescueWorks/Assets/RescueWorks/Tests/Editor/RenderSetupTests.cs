@@ -29,6 +29,22 @@ namespace RescueWorks.Tests
             }
         }
 
+        /// <summary>
+        /// D-RENDER-2 (T06): the Web build rendered without any fog although the level switches a linear
+        /// fog on at runtime. No scene in the build has fog, so Unity's automatic fog stripping dropped
+        /// the FOG_LINEAR variants. The build script forces the policy below before BuildPlayer
+        /// (ProjectSetup.KeepLinearFogVariants); this reads it without changing it.
+        /// </summary>
+        [Test]
+        public void Render_PlayerBuildsKeepTheLinearFogVariants()
+        {
+            int[] policy = ProjectSetup.FogVariantPolicy();
+            Assert.AreEqual(ProjectSetup.FogStrippingManual, policy[0], "fog variant stripping is manual, not automatic");
+            Assert.AreEqual(1, policy[1], "linear fog variants are kept");
+            Assert.AreEqual(0, policy[2], "exponential fog variants are not compiled into builds");
+            Assert.AreEqual(0, policy[3], "exponential-squared fog variants are not compiled into builds");
+        }
+
         [Test]
         public void Render_WebTemplateFillsThePageAndHasNoFullscreenButton()
         {

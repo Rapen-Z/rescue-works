@@ -84,8 +84,19 @@ namespace RescueWorks
                         _telemetryPeriod = Mathf.Clamp(period, 0.1f, 5f);
                     }
                 }
+                // the art baseline steps through ArtShots' fixed camera poses, one every &shotdwell= seconds
+                _artShots = url.IndexOf("artshots=1", StringComparison.Ordinal) >= 0;
+                if (_artShots)
+                {
+                    int dwell = url.IndexOf("shotdwell=", StringComparison.Ordinal);
+                    float seconds;
+                    if (dwell >= 0 && float.TryParse(UrlValue(url, dwell + 10), NumberStyles.Float, CultureInfo.InvariantCulture, out seconds))
+                    {
+                        _artShotDwell = Mathf.Clamp(seconds, 1f, 30f);
+                    }
+                }
                 Debug.Log("[AutoTest] enabled: telemetry every " + _telemetryPeriod.ToString("0.00") + " s; F8/F9 apply scripted solution 1/2; "
-                          + "connection points on screen in Build mode");
+                          + "connection points on screen in Build mode" + (_artShots ? "; art shots every " + _artShotDwell.ToString("0.0") + " s" : ""));
             }
             Physics.defaultSolverIterations = Mathf.Max(12, Physics.defaultSolverIterations);
             Physics.defaultSolverVelocityIterations = Mathf.Max(6, Physics.defaultSolverVelocityIterations);
@@ -198,6 +209,11 @@ namespace RescueWorks
                 Ui = GameUI.Create(this);
                 Build.PointerOverUi = () => Ui != null && Ui.OverUi;
                 Rig.PointerOverUi = () => Ui != null && Ui.OverUi;
+                if (_artShots)
+                {
+                    // the art baseline compares the rendered scene; the HUD would cover part of it
+                    Ui.GetComponent<Canvas>().enabled = false;
+                }
             }
 
             Mission.Reset();
@@ -221,6 +237,12 @@ namespace RescueWorks
             Truck.Command = driving
                 ? new DriveCommand { throttle = InputRig.Throttle, steer = InputRig.Steer, brake = InputRig.Brake }
                 : DriveCommand.None;
+            LoaderArm arm = Truck != null ? Truck.GetComponent<LoaderArm>() : null;
+            if (arm != null)
+            {
+                arm.BoomCommand = driving ? InputRig.ArmBoom : 0f;
+                arm.BucketCommand = driving ? InputRig.ArmBucket : 0f;
+            }
             if (Winch != null)
             {
                 Winch.ReelIn = driving && InputRig.WinchIn;
@@ -231,6 +253,10 @@ namespace RescueWorks
             if (AutoTest)
             {
                 RunAutoTest();
+                if (_artShots)
+                {
+                    RunArtShots();
+                }
             }
         }
 
@@ -335,6 +361,41 @@ namespace RescueWorks
         public bool AutoTest { get; private set; }
         private float _telemetryAt;
         private float _telemetryPeriod = 1f;
+
+        /// <summary>Value of a page-address parameter up to the next &amp; or #.</summary>
+        private static string UrlValue(string url, int start)
+        {
+            string value = url.Substring(start);
+            int end = value.IndexOfAny(new[] { '&', '#' });
+            return end >= 0 ? value.Substring(0, end) : value;
+        }
+
+        /// <summary>
+        /// Art baseline of task T06: with <c>&amp;artshots=1</c> the camera steps through the fixed poses of
+        /// <see cref="ArtShots"/>, one every <see cref="_artShotDwell"/> seconds, and each is named in the
+        /// console, so a browser harness takes one screenshot per line and gets the same cameras as the
+        /// Editor test. The last pose is held afterwards.
+        /// </summary>
+        private bool _artShots;
+        private float _artShotDwell = 2.5f;
+        private int _artShot = -1;
+        private float _artShotAt;
+        public int ArtShotIndex { get { return _artShot; } }
+
+        private void RunArtShots()
+        {
+            if (Time.unscaledTime < _artShotAt)
+            {
+                return;
+            }
+            _artShot++;
+            int index = Mathf.Clamp(_artShot, 0, ArtShots.All.Length - 1);
+            ArtShots.Shot shot = ArtShots.All[index];
+            ArtShots.Apply(Rig, shot);
+            bool last = index == ArtShots.All.Length - 1;
+            _artShotAt = last ? float.PositiveInfinity : Time.unscaledTime + _artShotDwell;
+            Debug.Log("[AutoTest] artshot " + (index + 1) + "/" + ArtShots.All.Length + " name=" + shot.name + (last ? " last=1" : ""));
+        }
 
         private void RunAutoTest()
         {

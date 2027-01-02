@@ -1,0 +1,69 @@
+{
+  "entries": [
+    {
+      "id": "rw_heavy_recovery_6x6",
+      "hasMass": true,
+      "massKg": 6500,
+      "wheelRadius": 0.59,
+      "wheelWidth": 0.47,
+      "colliders": [
+        {"type": "box", "center": [0, 0.98, 0.3], "size": [2.3, 0.5, 6.9], "radius": 0, "height": 0},
+        {"type": "box", "center": [0, 1.7, 0.55], "size": [2.1, 1.25, 6.05], "radius": 0, "height": 0},
+        {"type": "box", "center": [0, 2.56, 2.05], "size": [2.13, 0.5, 1.54], "radius": 0, "height": 0}
+      ]
+    },
+    {
+      "id": "rw_wheel_loader_01",
+      "hasMass": true,
+      "massKg": 4800,
+      "wheelRadius": 0.62,
+      "wheelWidth": 0.48,
+      "colliders": [
+        {"type": "box", "center": [0, 0.87, 0], "size": [1.8, 0.45, 3.8], "radius": 0, "height": 0},
+        {"type": "box", "center": [0, 1.82, -1.0], "size": [1.74, 1.48, 2.36], "radius": 0, "height": 0},
+        {"type": "box", "center": [0, 2.56, -0.45], "size": [1.63, 0.12, 1.36], "radius": 0, "height": 0},
+        {"type": "box", "node": "boom", "center": [0, -0.06, 0.9], "size": [1.5, 0.37, 1.82], "radius": 0, "height": 0},
+        {"type": "box", "node": "bucket", "center": [0, -0.01, 0.48], "size": [2.04, 0.67, 1.25], "radius": 0, "height": 0}
+      ]
+    },
+    {
+      "id": "rw_bridge_deck",
+      "hasMass": false,
+      "massKg": 0,
+      "wheelRadius": 0,
+      "wheelWidth": 0,
+      "colliders": [
+        {"type": "box", "center": [0, 0.17, 0], "size": [3.1, 0.34, 4.0], "radius": 0, "height": 0}
+      ]
+    },
+    {
+      "id": "rw_support_stand",
+      "hasMass": false,
+      "massKg": 0,
+      "wheelRadius": 0,
+      "wheelWidth": 0,
+      "colliders": [
+        {"type": "box", "center": [0, 0.42, 0], "size": [0.95, 0.84, 0.95], "radius": 0, "height": 0},
+        {"type": "box", "center": [0, 0.85, 0], "size": [0.32, 0.12, 0.32], "radius": 0, "height": 0}
+      ]
+    },
+    {
+      "id": "rw_machinery_crate",
+      "hasMass": true,
+      "massKg": 900,
+      "wheelRadius": 0,
+      "wheelWidth": 0,
+      "colliders": [
+        {"type": "box", "center": [0, 0.68, 0], "size": [1.8, 1.37, 1.7], "radius": 0, "height": 0}
+      ]
+    },
+    {
+      "id": "rw_mud_patch",
+      "hasMass": false,
+      "massKg": 0,
+      "wheelRadius": 0,
+      "wheelWidth": 0,
+      "colliders": []
+    }
+  ]
+}

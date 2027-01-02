@@ -2,18 +2,18 @@
 
 原则：结论区分 **通过 / 失败 / 未测**；自动化优先（可重复、可归档）；手感、画面、多解法等主观项人工验证并如实记录。
 
-最新一轮（2027-01-01，构建 `evidence/logs/build_web_20270101-112639.json`，G1 反馈的提交）：**EditMode 21/21、PlayMode 37 通过 + 1 Ignore、浏览器冒烟 52/52、失败与重试 24/24**。上一轮（2026-12-26，源码 `e900c06`）是 EditMode 20/20、PlayMode 35 通过 + 1 Ignore、冒烟 52/52。被取代的中间结果在 `evidence/tests/iterations/` 与 `evidence/web_smoke/iterations/`，结论只引用下面列出的文件。S1（T02–T04）新增的测试和实测数字见 `evidence/T02/`、`evidence/T03/`、`evidence/T04/` 的 README，G1 反馈（2027-01-01）新增的见 `evidence/T05/README.md` 开头一节；下面 §1.1、§1.2 的第一张表是 P0 基线（2026-12-19）的测试和当时的值，S1 改变了行为的行和新增的测试列在表后。
+最新一轮（2027-01-01，最终构建 `evidence/logs/build_web_20270101-210623.json`，T06）：**EditMode 23/23、PlayMode 48/48（不再有 Ignore）、浏览器冒烟 52/52、失败与重试 24/24**。上一轮（同日，G1 反馈的构建）是 EditMode 21/21、PlayMode 37 通过 + 1 Ignore、冒烟 52/52、失败与重试 24/24。被取代的中间结果在 `evidence/tests/iterations/` 与 `evidence/web_smoke/iterations/`，结论只引用下面列出的文件。S1（T02–T04）新增的测试和实测数字见 `evidence/T02/`、`evidence/T03/`、`evidence/T04/` 的 README，G1 反馈（2027-01-01）新增的见 `evidence/T05/README.md` 开头一节，T06 新增的见 `evidence/T06/README.md`；下面 §1.1、§1.2 的第一张表是 P0 基线（2026-12-19）的测试和当时的值，S1 改变了行为的行和新增的测试列在表后。
 
 ## 1. 自动化测试矩阵
 
-### 1.1 Unity EditMode（21 项，全部通过）
+### 1.1 Unity EditMode（23 项，全部通过）
 
 运行：
 ```sh
 tools/unity_headless.sh tests-editmode --no-quit -runTests -testPlatform EditMode \
   -testFilter "RescueWorks.Tests" -testResults "$PWD/evidence/tests/editmode.xml"
 ```
-最新结果：`evidence/tests/editmode-21.xml`（2027-01-01，21/21）。
+最新结果：`evidence/tests/editmode-23.xml`（2027-01-01，23/23）。
 
 | 测试 | 验证内容 |
 |---|---|
@@ -47,13 +47,20 @@ G1 反馈新增的 1 项（2027-01-01）：
 |---|---|
 | `ToolBoxes_MatchTheKitAndTheModels` | 放置时给器材加的实心盒与套件 `kit_physics.json` 的建议一致（锚点底板 0.52×0.22×0.52、滑轮 0.37×0.72×0.38）；立柱盒站在底板上、到吊环眼、不超过模型高度、不宽于模型；坡道板不另加盒 |
 
-### 1.2 Unity PlayMode（38 项：37 通过 + 1 Ignore）
+T06 新增的 2 项（2027-01-01）：
+
+| 测试 | 验证内容 |
+|---|---|
+| `S2ModelsAndIcons_AreImportedAndIndexed` | 阶段包 S2 的 6 个 GLB 和 5 个新图标进了工程：清单里有来源包和 SHA-256，预制体存在，重型 6×6 有六个轮节点、装载机有 boom / bucket 节点和随节点的碰撞体 |
+| `Render_PlayerBuildsKeepTheLinearFogVariants` | Graphics Settings 的雾变体裁剪是"手动、只留线性"（D-RENDER-2：进包的场景没有雾，运行时才打开，"自动"裁剪会把线性雾变体裁掉）。只读，不改动设置；构建脚本每次构建前强制写入 |
+
+### 1.2 Unity PlayMode（48 项，全部通过）
 
 ```sh
 tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMode \
   -testFilter "RescueWorks.Tests" -testResults "$PWD/evidence/tests/playmode.xml"
 ```
-最新结果：`evidence/tests/playmode-20.xml`（2027-01-01）。机制：真实关卡 + `Physics.Simulate(0.02)` 确定性推进；`Vehicle_Realtime_*` 与 `Game_BootsInRealtimeAndRunsStable` 用真实玩家循环复核。同一解法的任务计时在多次运行间有 0.4 s 左右的波动（如 anchor_pulley 20.9–21.3 s；原因未查，推测与开机后真实帧里的初始微动有关）。
+最新结果：`evidence/tests/playmode-22.xml`（2027-01-01，48/48）。机制：真实关卡 + `Physics.Simulate(0.02)` 确定性推进；`Vehicle_Realtime_*` 与 `Game_BootsInRealtimeAndRunsStable` 用真实玩家循环复核。同一解法的任务计时在多次运行间有 0.4 s 左右的波动（如 anchor_pulley 20.9–21.3 s；原因未查，推测与开机后真实帧里的初始微动有关）。
 
 | 测试 | 最新实测值 |
 |---|---|
@@ -74,7 +81,7 @@ tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMod
 | `Game_BootsInRealtimeAndRunsStable` | 真实循环 3 s 无 NaN、无坠落、gameplayStart 恰 1 次；加载 76 ms |
 | `Hud_BarsShowTheirValues` | 张力条宽度 = 张力/额定（7.0 kN / 12 kN → 0.580），损伤条宽度 = 损伤比例（0.558 → 0.558；0.023 → 0.023）；静止时三条均为 0 |
 | `Rendering_ShadowKeywordsFollowTheRealShadowCasters` | 渲染一帧后主光阴影关键字跟随真实光源开/关；附加光阴影关键字保持关闭 |
-| `Rendering_PoleCastsAShadowOnTheRoad` | **Ignore（未决缺陷 D-SHADOW-1）**：立杆应在地面投下阴影（亮度差 ≥15%）。当前实测 Editor 与 Web 均无可见阴影，故以 Ignore 状态记录缺陷，修复后取消 Ignore |
+| `Rendering_PoleCastsAShadowOnTheRoad` | **通过（2027-01-01 起取消 Ignore，D-SHADOW-1 结案）**：灰色接收面上立杆的影子把亮度从 0.632 压到 0.498（暗 21%）。此前的"Ignore"是测试误判——取屏幕坐标时相机的渲染目标已被清空，按 Game 视图像素取点、却在另一尺寸的渲染目标上读像素 |
 | `Rendering_TerrainSeenUnderTheRoadTilesSitsBelowTheirTopFace` | 路面板下方的可见地形低于板面（中间 0.040 m、板边 0.013 m；要求 ≥ 0.025 m / 0.008 m），碰撞面保持真实高度（D-RENDER-1） |
 | `Rendering_RoadDoesNotChangeWhenTheCameraMovesByAFractionOfAPixel` | 镜头只移动 0.2–0.4 mm 后，变化超过 14/255 的像素占 0.04%（上限 0.1%）；修复前是 8.60% |
 
@@ -107,6 +114,23 @@ G1 反馈新增的 PlayMode 测试（2027-01-01）：
 | `Gear_IsSolidToVehicles_AndTheReferencePulleyStandsClearOfTheTowedCar` | 三段：① 卡车油门到底撞 5 m 前的锚点 + 滑轮——车头最多挤进立柱 0.04 m 停住、up ≥ 1.000、锚点不动、清掉后碰撞体数回基线；② 被绞盘以 12.0 kN 拉拽的车保险杠停在车道里的锚点前，4 s 后过载断开，任务仍进行；③ 参考解法（锚点在路肩 −4.0）：车入区时 1.483 m/s，0.5 s 后 0.02 m/s，停在 x 2.67，车头离锚点底板 4.56 m，22.3 s 3 星 |
 | `Mission_AfterAFallAndRetryTheCarStaysOnItsBench` | 车滚下碎石坡（掉线时车轮约 260 rpm）→ 任务失败 → 重试：一步后车轮 0 rpm、水平速度 0.000，7 s 内离开出生点最多 0.03 m，任务进行中 |
 
+T06 新增 / 改写的 PlayMode 测试（2027-01-01；实测数字在 `evidence/T06/measurements_playmode-t06.txt`）：
+
+| 测试 | 验证内容 |
+|---|---|
+| `Rendering_TheTruckCastsAShadowOnTheRoad_AtTheWebAndThePCQuality` | 04 镜头机位、Web 质量档和 PC 档各一遍：卡车旁路面上 20 个取样点与"关掉太阳阴影"时逐一比较，最暗的一点至少暗 15%、至少 4 个点暗 10% 以上（实测 0.2251 → 0.1706，13 个点；PC 档 0.2241 → 0.1627，14 个点） |
+| `Level_UnloadingTakesTheSunWithIt` | 卸载关卡后场景里没有太阳灯（修复前红：`red_sun_leak.xml`——太阳灯是独立场景对象，不随关卡销毁） |
+| `HeavyTruck_StandsOnSixWheelsAtTheModelsAxles` | 六个独立车轮节点在模型的轮轴上（x ±1.12，z 2.3 / −0.9 / −2.1 m，r 0.59），轮心离地 0.59 m；车身网格 2.25 × 2.10 × 6.88 m（离地 0.72–2.82 m）；静止时三轴载荷 0.44 / 0.31 / 0.25 |
+| `HeavyTruck_CollisionFollowsTheModel` | 三只车身碰撞盒（合计 2.30 × 2.08 × 6.90 m）与车身网格的六个面都对得上（余量 2 cm），不比车身更宽 / 更高 / 更长 |
+| `HeavyTruck_DrivesOnAllSixWheels_AndSteersWithTheFrontPair` | 全油门 4 s 到 7.01 m/s，六个轮都在地上、都有驱动力，平均转速 ≥ 车速对应值的 40%；前轮 22.7° 时车向右转 49.5°；满刹 2.5 s 后 < 0.3 m/s |
+| `Loader_BoomLifts_BucketCurls_AndBothHoldTheirAngle` | 臂升到 45° 上限刀刃抬高 ≥ 1.8 m 并向后收回；无指令保持角度（±0.01 m）；翻斗到 45° / −40° 上限；臂下限 −18° 时铲斗碰撞体不低于地面 |
+| `Loader_BucketPushesACrate_AndItsColliderTravelsWithTheArm` | 铲斗推着 60 kg 的箱子走 ≥ 0.5 m；臂升起后铲斗碰撞体中心升高 ≥ 1.5 m |
+| `Level_ParkedMachinesStandInTheLayBy_ClearOfRoadAndProps` | 两台支援车辆停在 L01 的路肩停车区：不可驾驶、驻车制动；2 s 横向位移 < 3 cm、全部车轮着地、车身范围内没有道具 / 地形、离路缘 0.6 m 以上、停车区里没有树 |
+| `ArtShots_EveryPoseShowsItsSubject_AndTheSetIsWrittenWhenAsked` | 7 个固定镜头每个都能看到自己的主体、不被地形或道具挡住；`-rwArtShots <目录>` 时按 Web 质量档和 PC 档各写一套 1920×1080 JPEG |
+| `Ui_ToolButtonsAndCountersShowTheirOwnIcons` | 滑轮 / 斜坡按钮和计数器显示自己的图标，REMOVE 没有图标（T06-05） |
+
+T06 的"红"证据：`evidence/tests/red_sun_leak.xml`（太阳灯挂到关卡根节点之前：卸载后仍剩一盏）、`red_fog_variants.xml`（雾裁剪改手动之前：Expected 2, But was 0）。
+
 G1 反馈的"红"证据：`evidence/tests/red_gear_not_solid.xml`（器材实心之前：卡车碾过锚点，驶出 25.16 m，最快 10.06 m/s）、`evidence/tests/red_reset_car_rolls_off.xml`（车轮落定之前：重试后 7 s 内车走出 14.3 m 并再次掉下）。
 
 S1 的"红"证据：`red_winch_no_fix.xml`（绞盘修复前：吞绳 2.292 m、按住 E 2 星、滑轮组重试断缆）、`red_teleport_kick_no_fix.xml`（防倾杆修复前：10.54 rad/s、翻车测试被弹回）。
@@ -122,7 +146,7 @@ python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --scenario fai
 ```
 机制：独立临时 profile 的 headless Chrome（DevTools 管道），真实 `Input.dispatchKeyEvent` 按键和 `Input.dispatchMouseEvent` 鼠标事件（移动、点击、右键）；URL 带 `?autotest=1`（自检遥测 + F8/F9 脚本化解法）。流程：驾驶 / 倒车 / 重试 → 工程模式：鼠标布线（绞盘 → 拖钩、锚点、被拒的锚点、滑轮、走滑轮的钢缆、撤销、删除）→ 鼠标放坡道板（预览、点击、三种被拒、右键转向、第二块、第三块被拒、撤销、删除）→ 两条解法各 3 次（按住 E 到底 2 次、到位后松开 E 1 次），每次之后 R 重试 → 连续 10 次重试 → 出生点直拉的过载保护 → 907×510 与 1920×510 → 帧率与传输。`failures` 场景按遥测闭环驾驶（URL 自动加 `&telemetry=0.25`）：从出生点开下碎石坡道冲崖，任务失败后 R，共 10 个循环。输出：`summary.json`（每项的实测值）、`console.jsonl`、`chrome_stderr.log`（不入库）、JPEG 截图。任何一项失败退出码非 0。
 
-最新结果：`evidence/web_smoke/2027-01-01_g1/summary.json`（52/52）和 `evidence/web_smoke/2027-01-01_l01_failures/summary.json`（24/24），都在 2027-01-01 的构建上；2026-12-31 的两份（12-26 构建）原样保留。数字的含义和截图在 `evidence/T05/README.md`。
+最新结果：`evidence/web_smoke/2027-01-01_t06/summary.json`（52/52）和 `evidence/web_smoke/2027-01-01_t06_failures/summary.json`（24/24），都在 2027-01-01 的最终构建上（六次救援 21.8–22.0 s、3 星；失败与重试 TargetFell 7、TruckFell 3，10 次全部一次成功）。同日的 `2027-01-01_g1/`、`2027-01-01_l01_failures/` 是 G1 反馈构建的（保留作对照）。数字的含义和截图在 `evidence/T05/README.md`、`evidence/T06/README.md`。
 
 | 检查（项号） | 最新实测 |
 |---|---|
@@ -165,7 +189,8 @@ S1（2026-12-26 / 12-31）逐张看截图记下的、自动化没有断言的画
 
 | ID | 严重度 | 描述 | 状态 |
 |---|---|---|---|
-| D-SHADOW-1 | 中（视觉） | 实时投射阴影不可见：Editor 与 Web 的阴影 pass 都在跑（GL 日志证实 caster 写入 1024² 深度图、Lit 以 LEQUAL 采样），13 项开关实验（soft/hard、强度、bias、cascade 数、阴影距离、store actions、SRP batcher、light layers、native render pass、renderer features、独立相机）均无效；Web 端强制所有深度比较失败画面会变暗，证明接收端确实读到贴图，但贴图内容为空 | **未决**，以 `Rendering_PoleCastsAShadowOnTheRoad`（Ignore）跟踪；不影响 P0 玩法验收 |
+| D-SHADOW-1 | 中（视觉） | ~~实时投射阴影不可见~~：2027-01-01 查明是测试读错了像素（取屏幕坐标时相机的渲染目标已被清空，按 Game 视图像素取点、在另一尺寸的渲染目标上读像素），阴影一直在渲染 | **已关闭（2027-01-01，T06，D-039）**：灰色面上杆影暗 21%，游戏路面上卡车影子暗 24%（Web 档）/ 27%（PC 档）；`Rendering_PoleCastsAShadowOnTheRoad` 取消 Ignore，新增两个质量档的卡车阴影测试 |
+| D-RENDER-2 | 中（画面） | 浏览器构建里没有雾（关卡在运行时打开线性雾，进包的场景里没有雾，构建按"自动"裁剪掉了线性雾变体）；浏览器远景 = Editor 关掉雾的样子 | **已修复（2027-01-01，T06，D-044）**：雾裁剪改为手动、只留线性，构建脚本每次构建前写入；EditMode `Render_PlayerBuildsKeepTheLinearFogVariants`（红 → 绿）。修复后浏览器远景与 Editor 一致（`evidence/T06/art/editor_vs_web/`）；数据文件 +552 KB。画面变化待用户验收 |
 | D-RESET-1 | 高（玩法） | 重试后钢缆保持上一局收短的长度并绷到 12 kN 额定拉力，无人操作就把复位的车和卡车拖走（浏览器：1.3 s 内车离开起点 5.75 m；Editor：3 s 内车 13.96 m、卡车 19.79 m）。2026-12-12 的冒烟"重试通过"只看了 `state=Running`，没看张力，所以漏过 | **已修复（2026-12-18）**：`CableLink.Reslack` 重放绳；放不下时断开并在 HUD 提示。回归：PlayMode + 冒烟两次"重试后无拉力" |
 | D-HUD-2 | 中（HUD） | 张力条与两条损伤条始终画满：无贴图的 `Image` 忽略 `fillAmount`。只有数字和颜色是对的，此前所有截图复核都没发现 | **已修复（2026-12-18）**：按值缩放矩形；`Hud_BarsShowTheirValues` |
 | D-HUD-3 | 低（HUD） | 车入区后仍按住 E 时，提示先命中"过载——改变拉力方向"或"收松绳"，而不是"松开 E 让它停稳"；重试断缆提示文字深色压深色底 | **已修复（2026-12-18）**：入区提示优先；提示改米白粗体 |

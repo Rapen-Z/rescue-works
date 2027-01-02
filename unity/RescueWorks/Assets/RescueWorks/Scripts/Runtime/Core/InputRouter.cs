@@ -33,6 +33,9 @@ namespace RescueWorks
         public float Brake { get; private set; }
         public bool WinchIn { get; private set; }
         public bool WinchOut { get; private set; }
+        /// <summary>Loader arm: -1 lower / dump, +1 raise / curl, 0 hold (I/K and J/L).</summary>
+        public float ArmBoom { get; private set; }
+        public float ArmBucket { get; private set; }
         /// <summary>False while engineering mode owns the WASD keys.</summary>
         public bool KeyboardDriveEnabled = true;
 
@@ -67,6 +70,7 @@ namespace RescueWorks
             _edge = 0;
             Throttle = Steer = Brake = 0f;
             WinchIn = WinchOut = false;
+            ArmBoom = ArmBucket = 0f;
         }
 
         // A window that loses focus never delivers the key-up events of the keys that were held, and a
@@ -120,6 +124,8 @@ namespace RescueWorks
                 Brake = brakeAmount;
                 WinchIn = ControlMap.Held(GameAction.WinchIn) || VirtualHeld(VButton.WinchIn);
                 WinchOut = ControlMap.Held(GameAction.WinchOut) || VirtualHeld(VButton.WinchOut);
+                ArmBoom = (ControlMap.Held(GameAction.ArmBoomUp) ? 1f : 0f) - (ControlMap.Held(GameAction.ArmBoomDown) ? 1f : 0f);
+                ArmBucket = (ControlMap.Held(GameAction.BucketCurl) ? 1f : 0f) - (ControlMap.Held(GameAction.BucketDump) ? 1f : 0f);
             }
             else
             {
@@ -127,6 +133,7 @@ namespace RescueWorks
                 Steer = Mathf.MoveTowards(Steer, 0f, 8f * dt);
                 Brake = 0f;
                 WinchIn = WinchOut = false;
+                ArmBoom = ArmBucket = 0f;
             }
 
             if (ControlMap.Pressed(GameAction.ToggleBuild) || Edge(VButton.Build))

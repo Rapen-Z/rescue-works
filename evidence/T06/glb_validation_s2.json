@@ -1,0 +1,935 @@
+{
+  "generated": "tools/validate_glb.py",
+  "models": [
+    {
+      "file": "rw_bridge_deck.glb",
+      "bytes": 53512,
+      "magic_ok": true,
+      "version": 2,
+      "length_ok": true,
+      "json_chunk": true,
+      "bin_chunk_bytes": 50160,
+      "nodes": 5,
+      "meshes": 3,
+      "materials": 3,
+      "textures": 0,
+      "images": 0,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 2052,
+      "primitives": 3,
+      "bounds_min": [
+        -1.55,
+        0.0,
+        -2.0
+      ],
+      "bounds_max": [
+        1.55,
+        0.34,
+        2.0
+      ],
+      "mesh_nodes_with_rotation_or_scale": [],
+      "material_names": [
+        "darksteel",
+        "orange_light",
+        "silver"
+      ],
+      "double_sided_materials": [],
+      "named_nodes": {
+        "rw_bridge_deck": {
+          "parent": "world",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            0,
+            0,
+            0
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "rw_bridge_deck__darksteel",
+            "rw_bridge_deck__orange_light",
+            "rw_bridge_deck__silver"
+          ]
+        }
+      },
+      "manifest_check": {
+        "in_manifest": true,
+        "shape": "list",
+        "diffs": []
+      }
+    },
+    {
+      "file": "rw_heavy_recovery_6x6.glb",
+      "bytes": 83724,
+      "magic_ok": true,
+      "version": 2,
+      "length_ok": true,
+      "json_chunk": true,
+      "bin_chunk_bytes": 63600,
+      "nodes": 56,
+      "meshes": 41,
+      "materials": 11,
+      "textures": 0,
+      "images": 0,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 7892,
+      "primitives": 41,
+      "bounds_min": [
+        -1.438,
+        0.0,
+        -3.125
+      ],
+      "bounds_max": [
+        1.438,
+        2.82,
+        3.76
+      ],
+      "mesh_nodes_with_rotation_or_scale": [],
+      "material_names": [
+        "darksteel",
+        "orange",
+        "orange_light",
+        "blackglass",
+        "glass",
+        "silver",
+        "amber",
+        "steel",
+        "orange_dark",
+        "rubber",
+        "tread"
+      ],
+      "double_sided_materials": [],
+      "named_nodes": {
+        "rw_heavy_recovery_6x6": {
+          "parent": "world",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            0,
+            0,
+            0
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "winch_drum",
+            "winch_exit",
+            "tow_rear",
+            "steer_FL",
+            "steer_FR",
+            "wheel_ML",
+            "wheel_MR",
+            "wheel_RL",
+            "wheel_RR",
+            "tow_front",
+            "camera_target",
+            "rw_heavy_recovery_6x6__darksteel",
+            "rw_heavy_recovery_6x6__orange",
+            "rw_heavy_recovery_6x6__orange_light",
+            "rw_heavy_recovery_6x6__blackglass",
+            "rw_heavy_recovery_6x6__glass",
+            "rw_heavy_recovery_6x6__silver",
+            "rw_heavy_recovery_6x6__amber",
+            "rw_heavy_recovery_6x6__steel",
+            "rw_heavy_recovery_6x6__orange_dark"
+          ]
+        },
+        "winch_drum": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            0.0,
+            1.5,
+            -2.75
+          ],
+          "world_position": [
+            0.0,
+            1.5,
+            -2.75
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "winch_drum__steel",
+            "winch_drum__darksteel"
+          ]
+        },
+        "winch_exit": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            0.0,
+            1.5,
+            -3.12
+          ],
+          "world_position": [
+            0.0,
+            1.5,
+            -3.12
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": []
+        },
+        "tow_rear": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            0.0,
+            1.32,
+            -3.17
+          ],
+          "world_position": [
+            0.0,
+            1.32,
+            -3.17
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": []
+        },
+        "steer_FL": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            -1.12,
+            0.59,
+            2.3
+          ],
+          "world_position": [
+            -1.12,
+            0.59,
+            2.3
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_FL"
+          ]
+        },
+        "wheel_FL": {
+          "parent": "steer_FL",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            -1.12,
+            0.59,
+            2.3
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "wheel_FL__rubber",
+            "wheel_FL__tread",
+            "wheel_FL__silver",
+            "wheel_FL__steel",
+            "wheel_FL__darksteel"
+          ]
+        },
+        "steer_FR": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            1.12,
+            0.59,
+            2.3
+          ],
+          "world_position": [
+            1.12,
+            0.59,
+            2.3
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_FR"
+          ]
+        },
+        "wheel_FR": {
+          "parent": "steer_FR",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            1.12,
+            0.59,
+            2.3
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "wheel_FR__rubber",
+            "wheel_FR__tread",
+            "wheel_FR__silver",
+            "wheel_FR__steel",
+            "wheel_FR__darksteel"
+          ]
+        },
+        "wheel_ML": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            -1.12,
+            0.59,
+            -0.9
+          ],
+          "world_position": [
+            -1.12,
+            0.59,
+            -0.9
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_ML__rubber",
+            "wheel_ML__tread",
+            "wheel_ML__silver",
+            "wheel_ML__steel",
+            "wheel_ML__darksteel"
+          ]
+        },
+        "wheel_MR": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            1.12,
+            0.59,
+            -0.9
+          ],
+          "world_position": [
+            1.12,
+            0.59,
+            -0.9
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_MR__rubber",
+            "wheel_MR__tread",
+            "wheel_MR__silver",
+            "wheel_MR__steel",
+            "wheel_MR__darksteel"
+          ]
+        },
+        "wheel_RL": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            -1.12,
+            0.59,
+            -2.1
+          ],
+          "world_position": [
+            -1.12,
+            0.59,
+            -2.1
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_RL__rubber",
+            "wheel_RL__tread",
+            "wheel_RL__silver",
+            "wheel_RL__steel",
+            "wheel_RL__darksteel"
+          ]
+        },
+        "wheel_RR": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            1.12,
+            0.59,
+            -2.1
+          ],
+          "world_position": [
+            1.12,
+            0.59,
+            -2.1
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_RR__rubber",
+            "wheel_RR__tread",
+            "wheel_RR__silver",
+            "wheel_RR__steel",
+            "wheel_RR__darksteel"
+          ]
+        },
+        "tow_front": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            0.0,
+            0.89,
+            3.82
+          ],
+          "world_position": [
+            0.0,
+            0.89,
+            3.82
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": []
+        },
+        "camera_target": {
+          "parent": "rw_heavy_recovery_6x6",
+          "local_position": [
+            0.0,
+            1.9,
+            0.0
+          ],
+          "world_position": [
+            0.0,
+            1.9,
+            0.0
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": []
+        }
+      },
+      "manifest_check": {
+        "in_manifest": true,
+        "shape": "list",
+        "diffs": []
+      }
+    },
+    {
+      "file": "rw_machinery_crate.glb",
+      "bytes": 13276,
+      "magic_ok": true,
+      "version": 2,
+      "length_ok": true,
+      "json_chunk": true,
+      "bin_chunk_bytes": 9888,
+      "nodes": 7,
+      "meshes": 3,
+      "materials": 3,
+      "textures": 0,
+      "images": 0,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 432,
+      "primitives": 3,
+      "bounds_min": [
+        -0.9,
+        -0.005,
+        -0.85
+      ],
+      "bounds_max": [
+        0.9,
+        1.365,
+        0.85
+      ],
+      "mesh_nodes_with_rotation_or_scale": [],
+      "material_names": [
+        "steel",
+        "orange_dark",
+        "darksteel"
+      ],
+      "double_sided_materials": [],
+      "named_nodes": {
+        "rw_machinery_crate": {
+          "parent": "world",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            0,
+            0,
+            0
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "attach",
+            "tow_front",
+            "rw_machinery_crate__steel",
+            "rw_machinery_crate__orange_dark",
+            "rw_machinery_crate__darksteel"
+          ]
+        },
+        "attach": {
+          "parent": "rw_machinery_crate",
+          "local_position": [
+            0.0,
+            1.4,
+            0.0
+          ],
+          "world_position": [
+            0.0,
+            1.4,
+            0.0
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": []
+        },
+        "tow_front": {
+          "parent": "rw_machinery_crate",
+          "local_position": [
+            0.0,
+            0.32,
+            0.85
+          ],
+          "world_position": [
+            0.0,
+            0.32,
+            0.85
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": []
+        }
+      },
+      "manifest_check": {
+        "in_manifest": true,
+        "shape": "list",
+        "diffs": []
+      }
+    },
+    {
+      "file": "rw_mud_patch.glb",
+      "bytes": 10212,
+      "magic_ok": true,
+      "version": 2,
+      "length_ok": true,
+      "json_chunk": true,
+      "bin_chunk_bytes": 7920,
+      "nodes": 4,
+      "meshes": 2,
+      "materials": 2,
+      "textures": 0,
+      "images": 0,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 324,
+      "primitives": 2,
+      "bounds_min": [
+        -2.8,
+        -0.07,
+        -3.0
+      ],
+      "bounds_max": [
+        2.8,
+        0.022,
+        3.0
+      ],
+      "mesh_nodes_with_rotation_or_scale": [],
+      "material_names": [
+        "mud",
+        "darkmud"
+      ],
+      "double_sided_materials": [],
+      "named_nodes": {
+        "rw_mud_patch": {
+          "parent": "world",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            0,
+            0,
+            0
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "rw_mud_patch__mud",
+            "rw_mud_patch__darkmud"
+          ]
+        }
+      },
+      "manifest_check": {
+        "in_manifest": true,
+        "shape": "list",
+        "diffs": []
+      }
+    },
+    {
+      "file": "rw_support_stand.glb",
+      "bytes": 11892,
+      "magic_ok": true,
+      "version": 2,
+      "length_ok": true,
+      "json_chunk": true,
+      "bin_chunk_bytes": 8640,
+      "nodes": 6,
+      "meshes": 3,
+      "materials": 3,
+      "textures": 0,
+      "images": 0,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 376,
+      "primitives": 3,
+      "bounds_min": [
+        -0.477,
+        0.0,
+        -0.476
+      ],
+      "bounds_max": [
+        0.477,
+        0.91,
+        0.476
+      ],
+      "mesh_nodes_with_rotation_or_scale": [],
+      "material_names": [
+        "steel",
+        "darksteel",
+        "orange"
+      ],
+      "double_sided_materials": [],
+      "named_nodes": {
+        "rw_support_stand": {
+          "parent": "world",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            0,
+            0,
+            0
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "saddle",
+            "rw_support_stand__steel",
+            "rw_support_stand__darksteel"
+          ]
+        },
+        "saddle": {
+          "parent": "rw_support_stand",
+          "local_position": [
+            0.0,
+            0.78,
+            0.0
+          ],
+          "world_position": [
+            0.0,
+            0.78,
+            0.0
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "saddle__orange"
+          ]
+        }
+      },
+      "manifest_check": {
+        "in_manifest": true,
+        "shape": "list",
+        "diffs": []
+      }
+    },
+    {
+      "file": "rw_wheel_loader_01.glb",
+      "bytes": 93836,
+      "magic_ok": true,
+      "version": 2,
+      "length_ok": true,
+      "json_chunk": true,
+      "bin_chunk_bytes": 75216,
+      "nodes": 45,
+      "meshes": 32,
+      "materials": 10,
+      "textures": 0,
+      "images": 0,
+      "skins": 0,
+      "animations": 0,
+      "triangles": 6288,
+      "primitives": 32,
+      "bounds_min": [
+        -1.343,
+        -0.0,
+        -2.18
+      ],
+      "bounds_max": [
+        1.343,
+        2.71,
+        3.48
+      ],
+      "mesh_nodes_with_rotation_or_scale": [],
+      "material_names": [
+        "darksteel",
+        "orange",
+        "orange_light",
+        "blackglass",
+        "glass",
+        "silver",
+        "amber",
+        "rubber",
+        "tread",
+        "steel"
+      ],
+      "double_sided_materials": [],
+      "named_nodes": {
+        "rw_wheel_loader_01": {
+          "parent": "world",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            0,
+            0,
+            0
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "steer_FL",
+            "steer_FR",
+            "wheel_RL",
+            "wheel_RR",
+            "boom",
+            "tow_front",
+            "tow_rear",
+            "camera_target",
+            "rw_wheel_loader_01__darksteel",
+            "rw_wheel_loader_01__orange",
+            "rw_wheel_loader_01__orange_light",
+            "rw_wheel_loader_01__blackglass",
+            "rw_wheel_loader_01__glass",
+            "rw_wheel_loader_01__silver",
+            "rw_wheel_loader_01__amber"
+          ]
+        },
+        "steer_FL": {
+          "parent": "rw_wheel_loader_01",
+          "local_position": [
+            -1.02,
+            0.62,
+            1.2
+          ],
+          "world_position": [
+            -1.02,
+            0.62,
+            1.2
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_FL"
+          ]
+        },
+        "wheel_FL": {
+          "parent": "steer_FL",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            -1.02,
+            0.62,
+            1.2
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "wheel_FL__rubber",
+            "wheel_FL__tread",
+            "wheel_FL__silver",
+            "wheel_FL__steel",
+            "wheel_FL__darksteel"
+          ]
+        },
+        "steer_FR": {
+          "parent": "rw_wheel_loader_01",
+          "local_position": [
+            1.02,
+            0.62,
+            1.2
+          ],
+          "world_position": [
+            1.02,
+            0.62,
+            1.2
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_FR"
+          ]
+        },
+        "wheel_FR": {
+          "parent": "steer_FR",
+          "local_position": [
+            0,
+            0,
+            0
+          ],
+          "world_position": [
+            1.02,
+            0.62,
+            1.2
+          ],
+          "stored_as": "trs",
+          "has_mesh": false,
+          "children": [
+            "wheel_FR__rubber",
+            "wheel_FR__tread",
+            "wheel_FR__silver",
+            "wheel_FR__steel",
+            "wheel_FR__darksteel"
+          ]
+        },
+        "wheel_RL": {
+          "parent": "rw_wheel_loader_01",
+          "local_position": [
+            -1.02,
+            0.62,
+            -1.3
+          ],
+          "world_position": [
+            -1.02,
+            0.62,
+            -1.3
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_RL__rubber",
+            "wheel_RL__tread",
+            "wheel_RL__silver",
+            "wheel_RL__steel",
+            "wheel_RL__darksteel"
+          ]
+        },
+        "wheel_RR": {
+          "parent": "rw_wheel_loader_01",
+          "local_position": [
+            1.02,
+            0.62,
+            -1.3
+          ],
+          "world_position": [
+            1.02,
+            0.62,
+            -1.3
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "wheel_RR__rubber",
+            "wheel_RR__tread",
+            "wheel_RR__silver",
+            "wheel_RR__steel",
+            "wheel_RR__darksteel"
+          ]
+        },
+        "boom": {
+          "parent": "rw_wheel_loader_01",
+          "local_position": [
+            0.0,
+            1.36,
+            0.55
+          ],
+          "world_position": [
+            0.0,
+            1.36,
+            0.55
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "bucket",
+            "boom__orange",
+            "boom__silver"
+          ]
+        },
+        "bucket": {
+          "parent": "boom",
+          "local_position": [
+            0.0,
+            -0.12,
+            1.82
+          ],
+          "world_position": [
+            0.0,
+            1.24,
+            2.37
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": [
+            "bucket__steel",
+            "bucket__darksteel",
+            "bucket__silver"
+          ]
+        },
+        "tow_front": {
+          "parent": "rw_wheel_loader_01",
+          "local_position": [
+            0.0,
+            0.74,
+            1.95
+          ],
+          "world_position": [
+            0.0,
+            0.74,
+            1.95
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": []
+        },
+        "tow_rear": {
+          "parent": "rw_wheel_loader_01",
+          "local_position": [
+            0.0,
+            0.74,
+            -2.04
+          ],
+          "world_position": [
+            0.0,
+            0.74,
+            -2.04
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": []
+        },
+        "camera_target": {
+          "parent": "rw_wheel_loader_01",
+          "local_position": [
+            0.0,
+            1.8,
+            0.0
+          ],
+          "world_position": [
+            0.0,
+            1.8,
+            0.0
+          ],
+          "stored_as": "matrix",
+          "has_mesh": false,
+          "children": []
+        }
+      },
+      "manifest_check": {
+        "in_manifest": true,
+        "shape": "list",
+        "diffs": []
+      }
+    }
+  ],
+  "total_triangles": 17364
+}

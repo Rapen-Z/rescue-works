@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "id": "rw_bridge_deck",
+      "file": "Assets/RescueWorks/Art/Models/rw_bridge_deck.glb",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_bridge_deck.glb",
+      "sha256": "c41caac95e74783ad649d3a63eabf8ed6780ad790e22dd94eb23c39d9c46ed5f",
+      "triangles": 2052,
+      "bytes": 53512
+    },
+    {
+      "id": "rw_heavy_recovery_6x6",
+      "file": "Assets/RescueWorks/Art/Models/rw_heavy_recovery_6x6.glb",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_heavy_recovery_6x6.glb",
+      "sha256": "6d9391816abaed80cb5bfe139626552ed11586cd57b56a140bd537fc0aecb8e1",
+      "triangles": 7892,
+      "bytes": 83724
+    },
+    {
+      "id": "rw_machinery_crate",
+      "file": "Assets/RescueWorks/Art/Models/rw_machinery_crate.glb",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_machinery_crate.glb",
+      "sha256": "c78db21365810c77821ee1a4a5f9e31e244c917becf22823f4643534ae7ede25",
+      "triangles": 432,
+      "bytes": 13276
+    },
+    {
+      "id": "rw_mud_patch",
+      "file": "Assets/RescueWorks/Art/Models/rw_mud_patch.glb",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_mud_patch.glb",
+      "sha256": "1a25133805c484824667533ca1e0188c980f2902e64c6c904d07f5c53765cd63",
+      "triangles": 324,
+      "bytes": 10212
+    },
+    {
+      "id": "rw_support_stand",
+      "file": "Assets/RescueWorks/Art/Models/rw_support_stand.glb",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_support_stand.glb",
+      "sha256": "3f4341b20f047defd5fa03258d27e7de7762d7adafc7059ed644d991bd551aa6",
+      "triangles": 376,
+      "bytes": 11892
+    },
+    {
+      "id": "rw_wheel_loader_01",
+      "file": "Assets/RescueWorks/Art/Models/rw_wheel_loader_01.glb",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_wheel_loader_01.glb",
+      "sha256": "8d96b636877e88a58efc6e1c37fc9bcc10d01a0cbb25c80a488dbd536cda9b87",
+      "triangles": 6288,
+      "bytes": 93836
+    },
+    {
+      "id": "button_primary",
+      "file": "Assets/RescueWorks/Art/UI/button_primary.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/button_primary.png",
+      "sha256": "1160bd8f338a5df59894162bb640b31e26b8b07f3e558f9ae144aea36ee5d55d",
+      "triangles": 0,
+      "bytes": 2950
+    },
+    {
+      "id": "button_secondary",
+      "file": "Assets/RescueWorks/Art/UI/button_secondary.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/button_secondary.png",
+      "sha256": "2f88e39e34e8075fb569f0aca0c6237596129ffb2b97883b3199c5af6cd639c5",
+      "triangles": 0,
+      "bytes": 3002
+    },
+    {
+      "id": "icon_anchor",
+      "file": "Assets/RescueWorks/Art/UI/icon_anchor.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_anchor.png",
+      "sha256": "0fbe310ef245241829d0164b1eda1d5f1e22a450d731408f6d4ee13cba501d1d",
+      "triangles": 0,
+      "bytes": 7234
+    },
+    {
+      "id": "icon_build",
+      "file": "Assets/RescueWorks/Art/UI/icon_build.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_build.png",
+      "sha256": "ad56866b48356fec9f27604e091163ad2c23c52490ad48151c46d98a109c37bb",
+      "triangles": 0,
+      "bytes": 4144
+    },
+    {
+      "id": "icon_camera",
+      "file": "Assets/RescueWorks/Art/UI/icon_camera.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_camera.png",
+      "sha256": "0af3aaabd217665f63b0688846199ebf4bfb5d83af3b281afb447fae76c1280d",
+      "triangles": 0,
+      "bytes": 4125
+    },
+    {
+      "id": "icon_check",
+      "file": "Assets/RescueWorks/Art/UI/icon_check.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_check.png",
+      "sha256": "3b96b3034d9b944149b332acd76feeae82eabd2d37988cb27244f7c87daae931",
+      "triangles": 0,
+      "bytes": 3023
+    },
+    {
+      "id": "icon_coin",
+      "file": "Assets/RescueWorks/Art/UI/icon_coin.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_coin.png",
+      "sha256": "fcc7eec3af3713f14f6f5b76f66c1ac0926f8bad814ff798eee27e56900926b4",
+      "triangles": 0,
+      "bytes": 12139
+    },
+    {
+      "id": "icon_pause",
+      "file": "Assets/RescueWorks/Art/UI/icon_pause.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_pause.png",
+      "sha256": "e6f1f212aa35dd2b5a621a56de55667bb7a4f858831f600b649aa375a92e3924",
+      "triangles": 0,
+      "bytes": 1058
+    },
+    {
+      "id": "icon_play",
+      "file": "Assets/RescueWorks/Art/UI/icon_play.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_play.png",
+      "sha256": "be9a21e75142c8e548611bd83e66259c1d273088ef1b3ced893330ad32ee5cf3",
+      "triangles": 0,
+      "bytes": 1928
+    },
+    {
+      "id": "icon_pulley",
+      "file": "Assets/RescueWorks/Art/UI/icon_pulley.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_pulley.png",
+      "sha256": "577c94641b72a9984d17eebb6aa5d998d2130c3bdcf2ec1a0d49323c90c4a1b8",
+      "triangles": 0,
+      "bytes": 9679
+    },
+    {
+      "id": "icon_retry",
+      "file": "Assets/RescueWorks/Art/UI/icon_retry.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_retry.png",
+      "sha256": "ffc9ee38d5bdde44afbdaf6a150df938b110dea449646a138d50e4a571284ea6",
+      "triangles": 0,
+      "bytes": 6088
+    },
+    {
+      "id": "icon_sound",
+      "file": "Assets/RescueWorks/Art/UI/icon_sound.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_sound.png",
+      "sha256": "e9d4c364a84f27b89dfbbc09acf7f82d8337496f6d6939863eb2305d299531c0",
+      "triangles": 0,
+      "bytes": 7409
+    },
+    {
+      "id": "icon_star",
+      "file": "Assets/RescueWorks/Art/UI/icon_star.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_star.png",
+      "sha256": "8ad21b833f8a95734ba1fdf97fc56672ab60b141037eb24cb6b939061ef5b765",
+      "triangles": 0,
+      "bytes": 5236
+    },
+    {
+      "id": "icon_steer",
+      "file": "Assets/RescueWorks/Art/UI/icon_steer.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_steer.png",
+      "sha256": "00bf0648c1f7df3199aacc75e930d7b74d1df82f9ae4113f2d9936aca92d8891",
+      "triangles": 0,
+      "bytes": 9493
+    },
+    {
+      "id": "icon_tension",
+      "file": "Assets/RescueWorks/Art/UI/icon_tension.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_tension.png",
+      "sha256": "a9623b52b4a9ad4e1796356ad8a9aebdfcb2b05795a4b079feeb5ea40ecf0029",
+      "triangles": 0,
+      "bytes": 7283
+    },
+    {
+      "id": "icon_touch",
+      "file": "Assets/RescueWorks/Art/UI/icon_touch.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_touch.png",
+      "sha256": "ebe0f4729e6c52d48b3a4542e766a396fe6be56415c2c72aff43aa6c64dfd468",
+      "triangles": 0,
+      "bytes": 6495
+    },
+    {
+      "id": "icon_warning",
+      "file": "Assets/RescueWorks/Art/UI/icon_warning.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_warning.png",
+      "sha256": "d059a86d0c1e74aba15673bba20e097be2ef8dc900cb34f4a0050adb3996e0c5",
+      "triangles": 0,
+      "bytes": 3401
+    },
+    {
+      "id": "icon_winch",
+      "file": "Assets/RescueWorks/Art/UI/icon_winch.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/icon_winch.png",
+      "sha256": "ac8bae32975390172870f9c731669233ec6a38f68a18987bbf57444d509883f4",
+      "triangles": 0,
+      "bytes": 5554
+    },
+    {
+      "id": "panel_nineslice",
+      "file": "Assets/RescueWorks/Art/UI/panel_nineslice.png",
+      "source": "RescueWorks_Stage_Packs_All/S2/art/ui/panel_nineslice.png",
+      "sha256": "3832402aa2fa6c477a1aef04675d3948271161a3a9ccdd38d9b3949b53cf352a",
+      "triangles": 0,
+      "bytes": 3105
+    }
+  ]
+}

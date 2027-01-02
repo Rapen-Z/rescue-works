@@ -7,7 +7,11 @@ namespace RescueWorks
     public enum VehicleRole
     {
         Truck,
-        Car
+        Car,
+        /// <summary>The S2 pack's 6x6 heavy recovery truck (six wheels on three axles).</summary>
+        HeavyTruck,
+        /// <summary>The S2 pack's wheel loader (four wheels, boom and bucket move).</summary>
+        Loader
     }
 
     public enum SurfaceType
@@ -225,6 +229,87 @@ namespace RescueWorks
                     }
                 };
                 return t;
+            }
+
+            /// <summary>
+            /// The 6x6 (task T06): 6.5 t on three axles 2.3 / -0.9 / -2.1 m from the model's origin, 0.59 m
+            /// wheels. All six are powered, the front pair steers. The wheels are listed axle by axle
+            /// (left, right), which is also how the anti-roll bars are paired.
+            /// </summary>
+            public static Tuning HeavyTruck()
+            {
+                return new Tuning
+                {
+                    massKg = 6500f,
+                    centerOfMass = new Vector3(0f, 1.2f, 0.2f),
+                    suspensionDistance = 0.32f,
+                    springStaticCompression = 0.12f,
+                    motorTorqueTotal = 6200f,
+                    stallTorqueFactor = 2f,
+                    brakeTorque = 9000f,
+                    holdBrakeTorque = 8000f,
+                    maxSteerDeg = 32f,
+                    maxForwardSpeed = 13f,
+                    maxReverseSpeed = 5f,
+                    wheelMass = 60f,
+                    wheels = new WheelSetup[]
+                    {
+                        new WheelSetup("wheel_FL", "steer_FL", true, true, 0.59f),
+                        new WheelSetup("wheel_FR", "steer_FR", true, true, 0.59f),
+                        new WheelSetup("wheel_ML", "", false, true, 0.59f),
+                        new WheelSetup("wheel_MR", "", false, true, 0.59f),
+                        new WheelSetup("wheel_RL", "", false, true, 0.59f),
+                        new WheelSetup("wheel_RR", "", false, true, 0.59f)
+                    }
+                };
+            }
+
+            /// <summary>
+            /// The wheel loader (task T06): 4.8 t, four 0.62 m wheels 1.2 / -1.3 m from the origin, the
+            /// engine at the back so the centre of mass sits behind it. It steers far and pulls hard from
+            /// rest (the bucket is its working tool, see LoaderArm) and is slower than the trucks.
+            /// </summary>
+            public static Tuning Loader()
+            {
+                return new Tuning
+                {
+                    massKg = 4800f,
+                    centerOfMass = new Vector3(0f, 0.95f, -0.3f),
+                    suspensionDistance = 0.26f,
+                    springStaticCompression = 0.1f,
+                    motorTorqueTotal = 5200f,
+                    stallTorqueFactor = 2.2f,
+                    brakeTorque = 8000f,
+                    holdBrakeTorque = 7000f,
+                    maxSteerDeg = 45f,
+                    highSpeedSteerDeg = 16f,
+                    maxForwardSpeed = 8f,
+                    maxReverseSpeed = 6f,
+                    wheelMass = 55f,
+                    wheels = new WheelSetup[]
+                    {
+                        new WheelSetup("wheel_FL", "steer_FL", true, true, 0.62f),
+                        new WheelSetup("wheel_FR", "steer_FR", true, true, 0.62f),
+                        new WheelSetup("wheel_RL", "", false, true, 0.62f),
+                        new WheelSetup("wheel_RR", "", false, true, 0.62f)
+                    }
+                };
+            }
+
+            /// <summary>The preset named in a level (<c>tuning</c> of a spawn): truck, car, heavy, loader.</summary>
+            public static Tuning ForName(string name)
+            {
+                switch (name)
+                {
+                    case "heavy":
+                        return HeavyTruck();
+                    case "loader":
+                        return Loader();
+                    case "car":
+                        return Car();
+                    default:
+                        return Truck();
+                }
             }
         }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -54,6 +55,8 @@ namespace RescueWorks
         public VehiclePhysics Target;
         public GameObject SafeZoneVisual;
         public WinchSystem Winch;
+        /// <summary>The level's parked machines, in level-data order.</summary>
+        public readonly List<VehiclePhysics> Parked = new List<VehiclePhysics>();
     }
 
     /// <summary>Assembles a playable scene from a LevelDefinition at load time.</summary>
@@ -73,6 +76,28 @@ namespace RescueWorks
             var built = new BuiltLevel { Level = level, Root = root };
             built.Terrain = BuildTerrain(level, root.transform);
             BuildProps(level, root.transform);
+            for (int i = 0; level.parked != null && i < level.parked.Length; i++)
+            {
+                SpawnData p = level.parked[i];
+                if (p == null)
+                {
+                    continue;
+                }
+                VehiclePhysics v = SpawnVehicle(p, RoleOf(p.tuning), VehiclePhysics.Tuning.ForName(p.tuning), root.transform, "parked" + i);
+                if (v != null)
+                {
+                    v.tuning.drivable = false;
+                    // a parked machine's brake holds its weight on a slope, unlike the stranded car's handbrake
+                    v.tuning.parkingBrakeTorque = 4000f;
+                    v.ParkingBrake = true;
+                    LoaderArm parkedArm = v.GetComponent<LoaderArm>();
+                    if (parkedArm != null)
+                    {
+                        parkedArm.enabled = false;
+                    }
+                    built.Parked.Add(v);
+                }
+            }
             built.Truck = SpawnVehicle(level.truck, VehicleRole.Truck, VehiclePhysics.Tuning.Truck(), root.transform, "truck");
             if (built.Truck != null)
             {
@@ -87,7 +112,7 @@ namespace RescueWorks
                 }
             }
             built.SafeZoneVisual = BuildSafeZone(level, root.transform);
-            ApplyEnvironment(level);
+            ApplyEnvironment(level, root.transform);
             return built;
         }
 
@@ -186,6 +211,11 @@ namespace RescueWorks
                     {
                         place.y = TerrainBuilder.SampleHeight(level.terrain, place.x, place.z);
                     }
+                    if (InKeepOut(level, place))
+                    {
+                        pos += p.Step;
+                        continue;       // cleared for a parked machine (see LevelDefinition.keepOut)
+                    }
                     var go = UnityEngine.Object.Instantiate(prefab, place, placeRot);
                     go.name = p.prefab + (count > 1 ? "_" + c : "");
                     go.transform.SetParent(parent, true);
@@ -227,6 +257,33 @@ namespace RescueWorks
             }
         }
 
+        /// <summary>True when a world point lies in one of the level's keep-out boxes (their height is not looked at).</summary>
+        public static bool InKeepOut(LevelDefinition level, Vector3 point)
+        {
+            if (level.keepOut == null)
+            {
+                return false;
+            }
+            foreach (BoxData b in level.keepOut)
+            {
+                if (b == null)
+                {
+                    continue;
+                }
+                Vector3 d = point - b.Center;
+                if (Mathf.Abs(b.yaw) > 0.01f)
+                {
+                    d = Quaternion.Euler(0f, -b.yaw, 0f) * d;
+                }
+                Vector3 h = b.Size * 0.5f;
+                if (Mathf.Abs(d.x) <= h.x && Mathf.Abs(d.z) <= h.z)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         /// <summary>Deterministic 0..1 scatter value for prop instance c.</summary>
         public static float Scatter(int seed, int c, int channel)
         {
@@ -263,11 +320,32 @@ namespace RescueWorks
             return w;
         }
 
+        /// <summary>The role a tuning preset name stands for (used for the parked machines).</summary>
+        public static VehicleRole RoleOf(string tuning)
+        {
+            switch (tuning)
+            {
+                case "heavy":
+                    return VehicleRole.HeavyTruck;
+                case "loader":
+                    return VehicleRole.Loader;
+                case "car":
+                    return VehicleRole.Car;
+                default:
+                    return VehicleRole.Truck;
+            }
+        }
+
         public static VehiclePhysics SpawnVehicle(SpawnData s, VehicleRole role, VehiclePhysics.Tuning tuning, Transform parent, string idPrefix)
         {
             if (s == null)
             {
                 return null;
+            }
+            if (!string.IsNullOrEmpty(s.tuning))
+            {
+                tuning = VehiclePhysics.Tuning.ForName(s.tuning);
+                role = RoleOf(s.tuning);
             }
             GameObject prefab = RwResources.Kit != null ? RwResources.Kit.GetPrefab(s.prefab) : null;
             if (prefab == null)
@@ -277,7 +355,7 @@ namespace RescueWorks
             }
             int layer = RwResources.Layer("Vehicle");
             var go = UnityEngine.Object.Instantiate(prefab, s.pose.Position, s.pose.Rotation);
-            go.name = role == VehicleRole.Truck ? "Truck" : "Car";
+            go.name = role == VehicleRole.Truck ? "Truck" : role == VehicleRole.Car ? "Car" : role == VehicleRole.HeavyTruck ? "HeavyTruck" : "Loader";
             go.transform.SetParent(parent, true);
             foreach (Transform tr in go.GetComponentsInChildren<Transform>(true))
             {
@@ -294,6 +372,10 @@ namespace RescueWorks
             v.role = role;
             v.tuning = tuning;
             go.AddComponent<DamageMonitor>();
+            if (role == VehicleRole.Loader)
+            {
+                go.AddComponent<LoaderArm>();
+            }
             // activating the prefab runs VehiclePhysics.Awake -> Setup with the tuning assigned above;
             // calling Setup() again here would leave a second wheel set alive until the end of the frame
             go.SetActive(true);
@@ -352,9 +434,16 @@ namespace RescueWorks
             return go;
         }
 
-        public static void ApplyEnvironment(LevelDefinition level)
+        /// <summary>
+        /// The sun is created under the level root, so unloading the level takes it away. It used to be a
+        /// separate scene object that survived Shutdown (found 2027-01-01): every level loaded into a running
+        /// game added another shadowless directional light, and a second one doubles the light on everything
+        /// outside the shadows.
+        /// </summary>
+        public static void ApplyEnvironment(LevelDefinition level, Transform parent)
         {
             var sunGo = new GameObject("Sun");
+            sunGo.transform.SetParent(parent, false);
             Light sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional;
             sun.color = new Color(1f, 0.95f, 0.86f);

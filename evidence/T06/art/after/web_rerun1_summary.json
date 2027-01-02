@@ -1,0 +1,172 @@
+{
+ "url": "http://127.0.0.1:8765/index.html?autotest=1&artshots=1&telemetry=0.5&shotdwell=6&autotest=1&artshots=1&telemetry=0.5&shotdwell=6",
+ "when": "2027-01-01 21:10:10 -0800",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "timingsMs": {
+  "loadEventMs": 54,
+  "unityReadyMs": 422,
+  "gameplayStartMs": 354
+ },
+ "readyState": {
+  "done": true,
+  "progress": "Loading 100%",
+  "canvas": [
+   1920,
+   1080,
+   1920,
+   1080
+  ],
+  "inner": [
+   1920,
+   1080
+  ],
+  "dpr": 1,
+  "title": "Rescue Works",
+  "warning": ""
+ },
+ "poses": [
+  {
+   "name": "01_spawn_follow",
+   "index": 1,
+   "total": 7,
+   "consoleAt": 0.36,
+   "file": "01_spawn_follow.jpg",
+   "bytes": 167093,
+   "gameFps": {
+    "min": 53.0,
+    "max": 63.0,
+    "rows": 11
+   }
+  },
+  {
+   "name": "02_site_orbit",
+   "index": 2,
+   "total": 7,
+   "consoleAt": 6.28,
+   "frames": {
+    "frames": 210,
+    "ms": 3516,
+    "worstGapMs": 21,
+    "fps": 59.73036008550183,
+    "sampleMs": 3500
+   },
+   "file": "02_site_orbit.jpg",
+   "bytes": 181110,
+   "gameFps": {
+    "min": 53.0,
+    "max": 67.0,
+    "rows": 12
+   }
+  },
+  {
+   "name": "03_truck_close",
+   "index": 3,
+   "total": 7,
+   "consoleAt": 12.3,
+   "file": "03_truck_close.jpg",
+   "bytes": 164364,
+   "gameFps": {
+    "min": 53.0,
+    "max": 59.0,
+    "rows": 12
+   }
+  },
+  {
+   "name": "04_road_shadow",
+   "index": 4,
+   "total": 7,
+   "consoleAt": 18.31,
+   "frames": {
+    "frames": 209,
+    "ms": 3500,
+    "worstGapMs": 22,
+    "fps": 59.714285714285715,
+    "sampleMs": 3500
+   },
+   "file": "04_road_shadow.jpg",
+   "bytes": 112511,
+   "gameFps": {
+    "min": 50.0,
+    "max": 59.0,
+    "rows": 12
+   }
+  },
+  {
+   "name": "05_car_cliff",
+   "index": 5,
+   "total": 7,
+   "consoleAt": 24.33,
+   "file": "05_car_cliff.jpg",
+   "bytes": 71016,
+   "gameFps": {
+    "min": 56.0,
+    "max": 63.0,
+    "rows": 12
+   }
+  },
+  {
+   "name": "06_ramp_debris",
+   "index": 6,
+   "total": 7,
+   "consoleAt": 30.35,
+   "file": "06_ramp_debris.jpg",
+   "bytes": 85829,
+   "gameFps": {
+    "min": 56.0,
+    "max": 67.0,
+    "rows": 12
+   }
+  },
+  {
+   "name": "07_lineup",
+   "index": 7,
+   "total": 7,
+   "consoleAt": 36.36,
+   "file": "07_lineup.jpg",
+   "bytes": 131887,
+   "gameFps": {
+    "min": 56.0,
+    "max": 63.0,
+    "rows": 7
+   }
+  }
+ ],
+ "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+ "build": [
+  {
+   "name": "Build/656ce6dd26ddf6320da748a90859c85f.loader.js",
+   "bytes": 27222,
+   "sha256": "9948a1efc89a1df03a0fb54e423489c2c8d6ffeb42ff269e064547593196c3da"
+  },
+  {
+   "name": "Build/c273c9f835308e20c2cf071dddcd4f52.data.br",
+   "bytes": 5565275,
+   "sha256": "367a0c5cfa76fa3ff329a078c0c2eaea16a4d6082690b9b9d81f56ecd7123648"
+  },
+  {
+   "name": "Build/cc3df015650d9a4b96a6215ab543121e.framework.js.br",
+   "bytes": 68874,
+   "sha256": "fc9e4f8b30eeed0200f71d5ad5c957dfc3d3bf2249a95eb86183f3bb3a62063c"
+  },
+  {
+   "name": "Build/e3925a910eb9a80e7cfcc04cfb52ca77.wasm.br",
+   "bytes": 5772715,
+   "sha256": "b0a234e9f5dc7a0d7422009f72ad0b00e2df54d25639930997b6c37cb62e14fc"
+  },
+  {
+   "name": "index.html",
+   "bytes": 4927,
+   "sha256": "8eb8fbc7c177bcc83bcb8695ab2384504e5471d6da267ea98e137ca21300107e"
+  }
+ ],
+ "console": {
+  "all": 154,
+  "webglErrors": 0,
+  "engineFormatProbes": 6,
+  "knownShaderNotices": 0,
+  "serious": 0
+ }
+}

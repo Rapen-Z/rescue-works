@@ -9,8 +9,13 @@ images are embedded. Optionally cross-checks against assets_manifest.json.
 Usage:
   python3 -I tools/validate_glb.py <artkit_dir> [--json out.json] [--compare]
 
+Two manifest shapes are understood: the V0.1 kit's (an object with "assets", bounds in
+bounds_min_m / bounds_max_m, named_nodes as a list) and the S2 stage pack's (a list of entries
+with bounds_m [[min], [max]], nodes as an object, and sha256, which is checked against the file).
+
 The script never executes or imports anything from the asset directory.
 """
+import hashlib
 import json
 import os
 import struct
@@ -50,7 +55,8 @@ def read_glb(path):
     return out, js
 
 
-def analyse(path):
+def analyse(path, wanted_nodes=()):
+    """Wanted nodes: names reported in named_nodes on top of the V0.1 list (the S2 manifest's node names)."""
     res = read_glb(path)
     if "magic_ok" in res and not res["magic_ok"]:
         return res
@@ -159,9 +165,10 @@ def analyse(path):
     out["double_sided_materials"] = [m.get("name", "?") for m in mats if m.get("doubleSided")]
 
     named = {}
+    report = set(NODE_ORDER) | set(wanted_nodes)
     for i, n in enumerate(nodes):
         nm = n.get("name")
-        if nm in NODE_ORDER:
+        if nm in report:
             chain = []
             j = i
             while j is not None:
@@ -183,19 +190,48 @@ def analyse(path):
     return out
 
 
-def compare_manifest(out, manifest):
+def manifest_entries(manifest):
+    """(entries, reference scene entry) for either manifest shape."""
+    if isinstance(manifest, list):
+        return manifest, None
+    return manifest.get("assets", []), manifest.get("reference_scene", {})
+
+
+def compare_manifest(out, manifest, path=None):
+    entries, ref = manifest_entries(manifest)
     entry = None
-    for a in manifest.get("assets", []):
+    for a in entries:
         if a.get("id") == os.path.splitext(out["file"])[0]:
             entry = a
             break
-    if entry is None:
-        ref = manifest.get("reference_scene", {})
-        if os.path.basename(ref.get("file", "")) == out["file"]:
-            entry = ref
+    if entry is None and ref and os.path.basename(ref.get("file", "")) == out["file"]:
+        entry = ref
     if entry is None:
         return {"in_manifest": False}
     diffs = []
+    if isinstance(manifest, list):
+        # the S2 shape: bounds_m = [[min], [max]], nodes = {name: {parent, local_position_m}}, sha256
+        bm = entry.get("bounds_m")
+        if bm and len(bm) == 2 and out.get("bounds_min"):
+            for which, actual in ((0, out["bounds_min"]), (1, out["bounds_max"])):
+                for d in range(3):
+                    if abs(bm[which][d] - actual[d]) > 0.02:
+                        diffs.append("bounds_m[%d][%d] manifest=%s actual=%s" % (which, d, bm[which][d], actual[d]))
+        for nm, spec in (entry.get("nodes") or {}).items():
+            if nm not in out.get("named_nodes", {}):
+                diffs.append("node missing in file: %s" % nm)
+                continue
+            have = out["named_nodes"][nm]
+            if have["parent"] != spec.get("parent"):
+                diffs.append("%s parent manifest=%s actual=%s" % (nm, spec.get("parent"), have["parent"]))
+            for d in range(3):
+                if abs(have["local_position"][d] - spec["local_position_m"][d]) > 0.005:
+                    diffs.append("%s local_position[%d] manifest=%s actual=%s" % (nm, d, spec["local_position_m"][d], have["local_position"][d]))
+        if entry.get("sha256") and path:
+            actual = hashlib.sha256(open(path, "rb").read()).hexdigest()
+            if actual != entry["sha256"]:
+                diffs.append("sha256 manifest=%s actual=%s" % (entry["sha256"][:16], actual[:16]))
+        return {"in_manifest": True, "shape": "list", "diffs": diffs}
     if entry.get("triangles") != out.get("triangles"):
         diffs.append("triangles manifest=%s actual=%s" % (entry.get("triangles"), out.get("triangles")))
     if entry.get("bytes") != out.get("bytes"):
@@ -244,10 +280,14 @@ def main(argv):
             manifest = json.load(fh)
     results = []
     total_tris = 0
+    entries, _ = manifest_entries(manifest) if manifest else ([], None)
     for f in models:
-        out = analyse(os.path.join(root, "models", f))
+        path = os.path.join(root, "models", f)
+        entry = next((a for a in entries if a.get("file", "").endswith("/" + f)), None)
+        wanted = list((entry or {}).get("nodes", {}).keys()) if entry else []
+        out = analyse(path, wanted)
         if do_compare and manifest and out.get("magic_ok"):
-            out["manifest_check"] = compare_manifest(out, manifest)
+            out["manifest_check"] = compare_manifest(out, manifest, path)
         total_tris += out.get("triangles", 0)
         results.append(out)
     print("%-44s %9s %6s %6s %4s %4s  %-22s %-22s" % ("file", "bytes", "tris", "nodes", "mesh", "mat", "min", "max"))
@@ -274,7 +314,7 @@ def main(argv):
             elif mc.get("diffs"):
                 print("      manifest DIFFS: %s" % mc["diffs"])
             else:
-                print("      manifest: matches (tris/bytes/bounds/named nodes)")
+                print("      manifest: matches (tris/bytes/bounds/named nodes%s)" % ("/sha256" if mc.get("shape") == "list" else ""))
     print("files=%d total_triangles=%d" % (len(results), total_tris))
     if json_out:
         with open(json_out, "w", encoding="utf-8") as fh:

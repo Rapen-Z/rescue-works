@@ -45,6 +45,7 @@ tools/unity_headless.sh tests-playmode --no-quit -runTests -testPlatform PlayMod
 python3 -I tools/serve_web.py release/web --port 8765 &
 python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --out evidence/web_smoke/<date>_s1
 python3 -I tools/web_smoke.py "http://127.0.0.1:8765/?autotest=1" --scenario failures --out evidence/web_smoke/<date>_l01_failures
+python3 -I tools/web_art_shots.py "http://127.0.0.1:8765/index.html" --out evidence/<task>/art/<when>/web --build release/web   # the art baseline poses + frame times
 
 # Browser console of a running build (no page scripts involved)
 tools/web_console.sh http://127.0.0.1:8765/ 20 evidence/logs/web_console.log
@@ -62,7 +63,7 @@ Latest results (2027-01-01): EditMode 21 / 21 passed, PlayMode 37 passed + 1 ign
 | `handoff/`, `RescueWorks_Developer_Handoff.zip` | The production brief, art roadmap and the kit archive the project started from. |
 | `游戏规划/` | The continuation manual added on 2026-12-15: 24 task cards (T00–T23), stage gates G0–G6, status template, per-stage packs. Not edited by the agent. |
 | `docs/` | Design, market, technical, test, performance and release documents. |
-| `tools/` | Build wrapper, local web server, browser smoke test, browser recording (`web_record.py` + `encode_recording.py`), GLB validator, kit preparation and kit-versus-project comparison scripts. |
+| `tools/` | Build wrapper, local web server, browser smoke test, browser recording (`web_record.py` + `encode_recording.py`), the art baseline in a browser (`web_art_shots.py`), GLB validator, kit preparation (V0.1 `prepare_artkit.py`, S2 `prepare_s2_art.py`), kit-versus-project comparison, the poly count / material report (`art_report.py`), and the Editor-versus-browser comparison of the art shots (`art_shots_compare.py`, run through Blender). |
 | `release/` | The tested Web build (`web/`, not versioned) and its ZIP with SHA-256. |
 | `evidence/` | Test results, build reports, browser smoke output, screenshots, logs. |
 

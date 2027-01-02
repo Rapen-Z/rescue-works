@@ -1041,10 +1041,43 @@ namespace RescueWorks.Tests
             Assert.IsTrue(mainRestored, "shadow-casting main light again: the keyword is back on");
         }
 
-        // Known failing on purpose: it states what the game should do and logs what it does.
-        // Remove the Ignore when the defect is fixed.
+        /// <summary>
+        /// Unloading a level takes its sun away (found 2027-01-01). The sun was a separate scene object that
+        /// GameBootstrap.Shutdown did not destroy, so every level loaded into a running game left a shadowless
+        /// directional light behind: the next level was lit by two suns, and the one without shadows filled
+        /// the shadows in. One level at a time means exactly one directional light.
+        /// </summary>
         [UnityTest]
-        [Ignore("Open defect (found 2026-12-12): cast shadows are not visible in the Editor or the Web build although the shadow pass runs; see PROJECT_STATUS.md")]
+        public IEnumerator Level_UnloadingTakesTheSunWithIt()
+        {
+            for (int round = 0; round < 2; round++)
+            {
+                if (_game != null)
+                {
+                    _game.Shutdown();
+                    UnityEngine.Object.Destroy(_game.gameObject);
+                    _game = null;
+                    yield return null;
+                }
+                int before = UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Length;
+                Assert.AreEqual(0, before, "no light survives the previous level (round " + round + ")");
+                yield return Boot();
+                Light[] lights = UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
+                Assert.AreEqual(1, lights.Length, "one light in the level (round " + round + ")");
+                Assert.AreEqual(LightType.Directional, lights[0].type);
+                Assert.AreSame(lights[0], RenderSettings.sun);
+                Assert.IsTrue(lights[0].transform.IsChildOf(_game.World.Root.transform), "the sun belongs to the level root");
+            }
+        }
+
+        /// <summary>
+        /// Cast shadows reach the ground (D-SHADOW-1, 2026-12-12 to 2027-01-01). The defect was in this test:
+        /// ReadShot took the screen point in Game-view pixels (640x480 in batch mode) and read it from the
+        /// 1280x720 target, so it never looked at the shadow. With that fixed the pole darkens the quad by
+        /// 21 percent under the game's sun; the test stays as the pipeline-only check (a plain receiver and
+        /// a plain caster, outside the game's art).
+        /// </summary>
+        [UnityTest]
         public IEnumerator Rendering_PoleCastsAShadowOnTheRoad()
         {
             yield return Boot();
@@ -1074,7 +1107,6 @@ namespace RescueWorks.Tests
             _game.Rig.enabled = false;
             cam.transform.position = basePos + Vector3.Cross(Vector3.up, alongGround) * 7.5f + Vector3.up * 4.5f;
             cam.transform.LookAt(basePos + Vector3.up * 1.5f);
-
             var shotRt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
             Render(cam, shotRt);
             float withShadow = Lum(ReadShot(shotRt, cam, shadowPoint));
@@ -1091,6 +1123,103 @@ namespace RescueWorks.Tests
                       + " without=" + withoutShadow.ToString("F3") + " at " + shadowPoint.ToString("F2") + " sunDir=" + sunDir.ToString("F3"));
             Assert.Less(withShadow, 0.85f * withoutShadow,
                 "the pole's shadow darkens the ground under it (" + withShadow.ToString("F3") + " vs " + withoutShadow.ToString("F3") + ")");
+        }
+
+        /// <summary>
+        /// The shadows on the game's own art (task T06): at the start of play the truck darkens the road
+        /// beside it, seen from the art baseline's "04_road_shadow" camera, at the quality level the Web
+        /// build runs and at the PC level. The samples lie in the band the sun's direction predicts for
+        /// the shadow of the cab's left side (the roof is 1.8 m up, so its outline lands about 2.2 m
+        /// along the light); the same samples have to be lit road when the sun's shadows are switched off.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Rendering_TheTruckCastsAShadowOnTheRoad_AtTheWebAndThePCQuality()
+        {
+            yield return Boot();
+            Camera cam = _game.Camera;
+            Light sun = RenderSettings.sun;
+            Vector3 sunDir = sun.transform.forward;
+            Vector3 flat = new Vector3(sunDir.x, 0f, sunDir.z).normalized;
+            Vector3 perp = Vector3.Cross(Vector3.up, flat);
+            Vector3 foot = _game.Truck.transform.position;
+            var points = new List<Vector3>();
+            foreach (float along in new[] { 1.7f, 2.0f, 2.3f, 2.6f })
+            {
+                foreach (float across in new[] { -1.2f, -0.6f, 0f, 0.6f, 1.2f })
+                {
+                    points.Add(Ground(foot + flat * along + perp * across) + Vector3.up * 0.05f);
+                }
+            }
+            int previous = QualitySettings.GetQualityLevel();
+            string[] levels = QualitySettings.names;
+            var sb = new System.Text.StringBuilder();
+            var shotRt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+            foreach (string level in new[] { "Mobile", "PC" })
+            {
+                int li = Array.IndexOf(levels, level);
+                if (li < 0)
+                {
+                    continue;
+                }
+                QualitySettings.SetQualityLevel(li);
+                foreach (ArtShots.Shot shot in ArtShots.All)
+                {
+                    if (shot.name == "04_road_shadow")
+                    {
+                        ArtShots.Apply(_game.Rig, shot);
+                    }
+                }
+                yield return null;
+                yield return null;
+                Render(cam, shotRt);
+                float[] with = points.ConvertAll(p => Lum(ReadShot(shotRt, cam, p))).ToArray();
+                LightShadows mode = sun.shadows;
+                sun.shadows = LightShadows.None;
+                Render(cam, shotRt);
+                float[] without = points.ConvertAll(p => Lum(ReadShot(shotRt, cam, p))).ToArray();
+                sun.shadows = mode;
+
+                // The road is not equally bright along it (asphalt, paint, distance), so every sample is
+                // compared with itself. The median of the samples without shadows stands for plain road;
+                // samples far from it are the truck (a few ground look-ups land under it) and are left out.
+                var sorted = (float[])without.Clone();
+                Array.Sort(sorted);
+                float road = sorted[sorted.Length / 2];
+                int best = -1, darkened = 0;
+                for (int i = 0; i < points.Count; i++)
+                {
+                    if (Mathf.Abs(without[i] - road) > 0.12f * road)
+                    {
+                        continue;
+                    }
+                    if (best < 0 || with[i] < with[best])
+                    {
+                        best = i;
+                    }
+                    if (with[i] < 0.9f * without[i])
+                    {
+                        darkened++;
+                    }
+                }
+                UnityEngine.Rendering.SphericalHarmonicsL2 probe = RenderSettings.ambientProbe;
+                sb.Append("[Shadow] quality ").Append(level).Append(" pipeline=").Append(UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline.name)
+                  .Append(" sun intensity=").Append(sun.intensity.ToString("F2")).Append(" strength=").Append(sun.shadowStrength.ToString("F2")).Append(" soft=").Append(sun.shadows)
+                  .Append(" ambient=").Append(RenderSettings.ambientMode).Append(" probe=").Append(probe[0, 0].ToString("F3")).Append('/').Append(probe[1, 0].ToString("F3")).Append('/').Append(probe[2, 0].ToString("F3"))
+                  .Append(" sky=").Append(RenderSettings.ambientSkyColor.ToString("F2"))
+                  .Append(" | plain road without shadows=").Append(road.ToString("F4"))
+                  .Append(" | darkest shadow sample ").Append(best >= 0 ? points[best].ToString("F2") : "none").Append(": with=").Append(best >= 0 ? with[best].ToString("F4") : "-")
+                  .Append(" without=").Append(best >= 0 ? without[best].ToString("F4") : "-").Append(" with/without=").Append(best >= 0 ? (with[best] / without[best]).ToString("F3") : "-")
+                  .Append(" | road samples darkened by 10 percent or more: ").Append(darkened).Append('\n');
+                Debug.Log(sb.ToString());
+                Assert.GreaterOrEqual(best, 0, level + ": some sample lies on plain road (plain road is " + road.ToString("F4") + " without shadows)");
+                Assert.Less(with[best], 0.85f * without[best],
+                    level + ": the truck's shadow darkens the road by at least 15 percent (" + with[best].ToString("F3") + " with shadows, " + without[best].ToString("F3") + " without)");
+                Assert.GreaterOrEqual(darkened, 4,
+                    level + ": the shadow is an area, not a pixel (road samples darker by 10 percent or more: " + darkened + ")");
+            }
+            QualitySettings.SetQualityLevel(previous);
+            UnityEngine.Object.Destroy(shotRt);
+            Debug.Log(sb.ToString());
         }
 
         /// <summary>
@@ -1269,8 +1398,13 @@ namespace RescueWorks.Tests
 
         private static Color[] ReadShot(RenderTexture rt, Camera cam, Vector3 world)
         {
-            // 7x7 patch around a world point as the camera sees it (screen origin is bottom-left, like ReadPixels)
+            // 7x7 patch around a world point as the camera sees it (screen origin is bottom-left, like ReadPixels).
+            // The screen point has to be taken with the render target set: with it cleared, WorldToScreenPoint
+            // answers in Game-view pixels and the patch is read from the wrong place (found 2027-01-01).
+            RenderTexture prevTarget = cam.targetTexture;
+            cam.targetTexture = rt;
             Vector3 sp = cam.WorldToScreenPoint(world);
+            cam.targetTexture = prevTarget;
             var tex = new Texture2D(7, 7, TextureFormat.RGBA32, false);
             RenderTexture prev = RenderTexture.active;
             RenderTexture.active = rt;

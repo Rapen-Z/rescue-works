@@ -307,6 +307,93 @@ namespace RescueWorks.Editor
             return kept;
         }
 
+        public const string GraphicsSettingsPath = "ProjectSettings/GraphicsSettings.asset";
+
+        /// <summary>Unity's fog-variant stripping mode "manual": only the variants the keep flags name survive a build.</summary>
+        public const int FogStrippingManual = 2;
+
+        private static UnityEngine.Object GraphicsSettingsObject()
+        {
+            foreach (UnityEngine.Object loaded in AssetDatabase.LoadAllAssetsAtPath(GraphicsSettingsPath))
+            {
+                if (loaded is GraphicsSettings)
+                {
+                    return loaded;
+                }
+            }
+            throw new Exception("Graphics settings not found at " + GraphicsSettingsPath);
+        }
+
+        /// <summary>
+        /// The fog-variant policy as Unity stores it: stripping mode (0 automatic, 1 custom, 2 manual),
+        /// then the keep flags for linear, exponential and exponential-squared fog (0 or 1).
+        /// </summary>
+        public static int[] FogVariantPolicy()
+        {
+            var settings = new SerializedObject(GraphicsSettingsObject());
+            return new[]
+            {
+                settings.FindProperty("m_FogStripping").intValue,
+                FlagValue(settings.FindProperty("m_FogKeepLinear")),
+                FlagValue(settings.FindProperty("m_FogKeepExp")),
+                FlagValue(settings.FindProperty("m_FogKeepExp2")),
+            };
+        }
+
+        private static int FlagValue(SerializedProperty property)
+        {
+            switch (property.propertyType)
+            {
+                case SerializedPropertyType.Boolean:
+                    return property.boolValue ? 1 : 0;
+                case SerializedPropertyType.Float:
+                    return property.floatValue > 0.5f ? 1 : 0;
+                case SerializedPropertyType.Integer:
+                case SerializedPropertyType.Enum:
+                    return property.intValue != 0 ? 1 : 0;
+                default:
+                    throw new Exception(property.propertyPath + " is a " + property.propertyType + ", expected a flag");
+            }
+        }
+
+        private static void SetFlag(SerializedProperty property, int value)
+        {
+            switch (property.propertyType)
+            {
+                case SerializedPropertyType.Boolean:
+                    property.boolValue = value != 0;
+                    break;
+                case SerializedPropertyType.Float:
+                    property.floatValue = value;
+                    break;
+                case SerializedPropertyType.Integer:
+                case SerializedPropertyType.Enum:
+                    property.intValue = value;
+                    break;
+                default:
+                    throw new Exception(property.propertyPath + " is a " + property.propertyType + ", expected a flag");
+            }
+        }
+
+        /// <summary>
+        /// Makes player builds keep the linear-fog shader variants. The level switches its fog on at
+        /// runtime (LevelBuilder.ApplyEnvironment) and no scene in the build has fog, so with Unity's
+        /// default "automatic" fog stripping the build drops the FOG_LINEAR variants and renders without
+        /// any fog (D-RENDER-2: in the browser the far cliff read exactly like an Editor render with the
+        /// fog switched off). The exponential modes are not kept; the game only uses linear fog.
+        /// </summary>
+        public static void KeepLinearFogVariants()
+        {
+            var settings = new SerializedObject(GraphicsSettingsObject());
+            settings.FindProperty("m_FogStripping").intValue = FogStrippingManual;
+            SetFlag(settings.FindProperty("m_FogKeepLinear"), 1);
+            SetFlag(settings.FindProperty("m_FogKeepExp"), 0);
+            SetFlag(settings.FindProperty("m_FogKeepExp2"), 0);
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            Debug.Log("[Setup] fog variants: stripping manual, linear kept, exponential and exp2 dropped ("
+                      + string.Join("/", FogVariantPolicy()) + ")");
+        }
+
         public static void EnsureScene()
         {
             ArtKitImporter.EnsureFolder("Assets/RescueWorks/Scenes");
@@ -488,6 +575,11 @@ namespace RescueWorks.Editor
             // decides which URP shader variants are stripped for this build
             int keptRenderers = ProjectSetup.KeepShadowOffVariants();
             settings.Add("shadowsOffVariantsKeptOn=" + keptRenderers + " renderers");
+
+            // the level's fog is switched on at runtime: keep its shader variants in the build
+            ProjectSetup.KeepLinearFogVariants();
+            int[] fog = ProjectSetup.FogVariantPolicy();
+            settings.Add("fogVariants=stripping " + fog[0] + " (2 = manual), keep linear " + fog[1] + " exp " + fog[2] + " exp2 " + fog[3]);
 
             var options = new BuildPlayerOptions
             {

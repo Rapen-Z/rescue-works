@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: KitLibrary
   m_EditorClassIdentifier: RescueWorks.Runtime::RescueWorks.KitLibrary
   prefabs:
+  - id: rw_bridge_deck
+    prefab: {fileID: 774810966100718159, guid: ef70d0d1b8c5d49c591036b1119b58bf, type: 3}
+    massKg: 0
+    hasMass: 0
   - id: rw_cliff_chunk
     prefab: {fileID: 1151333482282526753, guid: 51eb8503c0f67449e8ef58e225c7732e, type: 3}
     massKg: 0
@@ -29,8 +33,20 @@ MonoBehaviour:
     prefab: {fileID: 7751957609983538343, guid: f2e20f08a502f4f6bbcf51075105ea2b, type: 3}
     massKg: 0
     hasMass: 0
+  - id: rw_heavy_recovery_6x6
+    prefab: {fileID: 2044732543098396684, guid: 480e5c75bd1f74fc492cdc4d550f7045, type: 3}
+    massKg: 6500
+    hasMass: 1
+  - id: rw_machinery_crate
+    prefab: {fileID: 4828597669350123179, guid: 355e054f6ce3a45c28cc49f165404bee, type: 3}
+    massKg: 900
+    hasMass: 1
   - id: rw_modular_ramp
     prefab: {fileID: 5487262889265888466, guid: e7d99b39748f444f6bce8767c134fa2a, type: 3}
+    massKg: 0
+    hasMass: 0
+  - id: rw_mud_patch
+    prefab: {fileID: 7479670223144205954, guid: e43e2bad4d6f948059d6be128ed3085e, type: 3}
     massKg: 0
     hasMass: 0
   - id: rw_pine_01
@@ -77,6 +93,10 @@ MonoBehaviour:
     prefab: {fileID: 6050640222698630945, guid: 1a18547b8a43847e8a9509b69d08843a, type: 3}
     massKg: 60
     hasMass: 1
+  - id: rw_support_stand
+    prefab: {fileID: 676321327478173347, guid: ec473976a94e9467bbd678d0050c7f21, type: 3}
+    massKg: 0
+    hasMass: 0
   - id: rw_tow_hook
     prefab: {fileID: 694415088746009857, guid: f6e007322c9ee4f51832a27e8e387d5b, type: 3}
     massKg: 0
@@ -89,6 +109,10 @@ MonoBehaviour:
     prefab: {fileID: 390616268281125598, guid: 2fc72cc161ca543ddad526680af1df7c, type: 3}
     massKg: 0
     hasMass: 0
+  - id: rw_wheel_loader_01
+    prefab: {fileID: 7048132837664293008, guid: 2e0d03560ad3546e0a87771ac9c0cfa2, type: 3}
+    massKg: 4800
+    hasMass: 1
   sprites:
   - id: button_primary
     sprite: {fileID: 21300000, guid: 73142f66152864a4686b10efa1c0e400, type: 3}
@@ -96,6 +120,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 83a43092caac44869ab51594537a7e79, type: 3}
   - id: icon_anchor
     sprite: {fileID: 21300000, guid: 6b5684adbbe87470fa8cdc0557296d1e, type: 3}
+  - id: icon_build
+    sprite: {fileID: 21300000, guid: 29b5e3011ff2946a1b1fbc0421f7c7a8, type: 3}
   - id: icon_camera
     sprite: {fileID: 21300000, guid: 886e55f221e7d4605a236afe73614ad9, type: 3}
   - id: icon_check
@@ -106,12 +132,20 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: d9cfe815b4ec5475888c5cb9d1712d65, type: 3}
   - id: icon_play
     sprite: {fileID: 21300000, guid: 47600be69faf14b758ee2e714917872e, type: 3}
+  - id: icon_pulley
+    sprite: {fileID: 21300000, guid: 687b2192d5ae449db9ebeac2c283f3c4, type: 3}
   - id: icon_retry
     sprite: {fileID: 21300000, guid: f51b8277ca5c847ba8298ce58ca89029, type: 3}
+  - id: icon_sound
+    sprite: {fileID: 21300000, guid: 119c65726e88f4b1693279f98291ea6b, type: 3}
   - id: icon_star
     sprite: {fileID: 21300000, guid: cfa2d43dd1ec94cd2a20a6ba800b7a1c, type: 3}
   - id: icon_steer
     sprite: {fileID: 21300000, guid: c2302b8e02aae41948ef18b06e2005b1, type: 3}
+  - id: icon_tension
+    sprite: {fileID: 21300000, guid: 92e82f3f0c87b418ea514fd5f9da8637, type: 3}
+  - id: icon_touch
+    sprite: {fileID: 21300000, guid: 1018c8e5e86324a5c8b8339d679bd6d3, type: 3}
   - id: icon_warning
     sprite: {fileID: 21300000, guid: 892ab3ce3c70b40268bd8840735aac11, type: 3}
   - id: icon_winch

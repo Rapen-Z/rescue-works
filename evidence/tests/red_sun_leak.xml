@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2027-01-02 00:42:22Z" end-time="2027-01-02 00:42:22Z" duration="0.147854">
+  <test-suite type="TestSuite" id="1053" name="Rescue Works" fullname="Rescue Works" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2027-01-02 00:42:22Z" end-time="2027-01-02 00:42:22Z" duration="0.147854" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1048" name="RescueWorks.Tests.PlayMode.dll" fullname="~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Library/ScriptAssemblies/RescueWorks.Tests.PlayMode.dll" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2027-01-02 00:42:22Z" end-time="2027-01-02 00:42:22Z" duration="0.145410" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="40193" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1049" name="RescueWorks" fullname="RescueWorks" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2027-01-02 00:42:22Z" end-time="2027-01-02 00:42:22Z" duration="0.145134" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1050" name="Tests" fullname="RescueWorks.Tests" runstate="Runnable" testcasecount="41" result="Failed" site="Child" start-time="2027-01-02 00:42:22Z" end-time="2027-01-02 00:42:22Z" duration="0.144932" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1015" name="GameplayTests" fullname="RescueWorks.Tests.GameplayTests" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2027-01-02 00:42:22Z" end-time="2027-01-02 00:42:22Z" duration="0.144298" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1031" name="Level_UnloadingTakesTheSunWithIt" fullname="RescueWorks.Tests.GameplayTests.Level_UnloadingTakesTheSunWithIt" methodname="Level_UnloadingTakesTheSunWithIt" classname="RescueWorks.Tests.GameplayTests" runstate="Runnable" seed="1815216719" result="Failed" start-time="2027-01-02 00:42:22Z" end-time="2027-01-02 00:42:22Z" duration="0.140664" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the sun belongs to the level root
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at RescueWorks.Tests.GameplayTests+<Level_UnloadingTakesTheSunWithIt>d__30.MoveNext () [0x0012f] in ~/Downloads/zcode数据/Rescue Works/unity/RescueWorks/Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:1069
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@bd7f943e9647/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[[Render] shadows-off variants kept on 2 renderer data object(s)
+[Platform] loadingStart
+[Platform] loadingStop
+[Platform] gameplayStart #1 t=0.74
+[Game] Level L01_cliff_rescue ready in 127 ms  tris(terrain)=18880
+Saving results to: ~/Library/Application Support/Rescue Works/Rescue Works/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -354,5 +354,60 @@ namespace RescueWorks.Tests
             }
             Assert.IsTrue(json.Contains("\"status\": \"imported\""), "assets are marked imported (verified only after tests)");
         }
+
+        /// <summary>
+        /// The S2 stage pack's models and icons (task T06) are in the project like the V0.1 kit's: prefabs, sprites,
+        /// and an index entry each with the pack's SHA-256 of the source file.
+        /// </summary>
+        [Test]
+        public void S2ModelsAndIcons_AreImportedAndIndexed()
+        {
+            KitLibrary kit = RwResources.Kit;
+            Assert.IsNotNull(kit);
+            string[] models = { "rw_heavy_recovery_6x6", "rw_wheel_loader_01", "rw_bridge_deck", "rw_support_stand", "rw_machinery_crate", "rw_mud_patch" };
+            foreach (string id in models)
+            {
+                GameObject prefab = kit.GetPrefab(id);
+                Assert.IsNotNull(prefab, "prefab for " + id);
+                Assert.IsTrue(File.Exists("Assets/RescueWorks/Art/Models/" + id + ".glb"), "source GLB of " + id);
+            }
+            foreach (string sprite in new[] { "icon_pulley", "icon_build", "icon_sound", "icon_tension", "icon_touch" })
+            {
+                Assert.IsNotNull(kit.GetSprite(sprite), "sprite " + sprite);
+            }
+            const string path = "Assets/RescueWorks/ASSET_MANIFEST.json";
+            string json = File.ReadAllText(path);
+            Assert.IsTrue(json.Contains("\"sourcePack\": \"S2 stage pack\""), "the S2 models are told apart by pack");
+            Assert.IsTrue(json.Contains("6d9391816abaed80cb5bfe139626552ed11586cd57b56a140bd537fc0aecb8e1"), "the heavy 6x6's SHA-256 is the pack's");
+            Assert.IsTrue(json.Contains("8d96b636877e88a58efc6e1c37fc9bcc10d01a0cbb25c80a488dbd536cda9b87"), "the loader's SHA-256 is the pack's");
+            // the loader's arm parts carry their colliders; the index names them by node
+            Assert.IsTrue(json.Contains("BoxCollider@bucket") && json.Contains("BoxCollider@boom"), "the boom and bucket colliders are indexed");
+            GameObject loader = kit.GetPrefab("rw_wheel_loader_01");
+            Transform bucket = null, boom = null;
+            foreach (Transform t in loader.GetComponentsInChildren<Transform>(true))
+            {
+                if (t.name == "bucket") bucket = t;
+                if (t.name == "boom") boom = t;
+            }
+            Assert.IsNotNull(bucket, "bucket node");
+            Assert.IsNotNull(boom, "boom node");
+            Assert.IsNotNull(bucket.GetComponent<Collider>(), "the bucket has a collider");
+            Assert.IsNotNull(boom.GetComponent<Collider>(), "the boom has a collider");
+            Assert.AreEqual(6, CountWheels(kit.GetPrefab("rw_heavy_recovery_6x6")), "six wheel nodes on the heavy truck");
+            Assert.AreEqual(4, CountWheels(loader), "four wheel nodes on the loader");
+        }
+
+        private static int CountWheels(GameObject prefab)
+        {
+            int n = 0;
+            foreach (Transform t in prefab.GetComponentsInChildren<Transform>(true))
+            {
+                if (t.name.StartsWith("wheel_", System.StringComparison.Ordinal) && t.GetComponent<MeshFilter>() == null)
+                {
+                    n++;
+                }
+            }
+            return n;
+        }
     }
 }

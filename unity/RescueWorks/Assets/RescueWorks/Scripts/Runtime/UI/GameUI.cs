@@ -61,7 +61,7 @@ namespace RescueWorks
 
         private GameBootstrap _game;
         private Sprite _panel, _buttonPrimary, _buttonSecondary;
-        private Sprite _iconAnchor, _iconWinch, _iconRetry, _iconPause, _iconPlay, _iconStar, _iconCheck, _iconWarning, _iconCamera;
+        private Sprite _iconAnchor, _iconWinch, _iconRetry, _iconPause, _iconPlay, _iconStar, _iconCheck, _iconWarning, _iconCamera, _iconPulley, _iconRamp;
         private Sprite _marker;
 
         private TextMeshProUGUI _title, _objective, _hint, _tensionText, _overload, _timeText;
@@ -237,6 +237,10 @@ namespace RescueWorks
             _buttonSecondary = kit.GetSprite("button_secondary");
             _iconAnchor = kit.GetSprite("icon_anchor");
             _iconWinch = kit.GetSprite("icon_winch");
+            // S2 pack (task T06): the pulley has its own icon and the wedge stands for the ramp; until then both
+            // borrowed the winch icon and the anchor icon
+            _iconPulley = kit.GetSprite("icon_pulley") != null ? kit.GetSprite("icon_pulley") : _iconWinch;
+            _iconRamp = kit.GetSprite("icon_build") != null ? kit.GetSprite("icon_build") : _iconAnchor;
             _iconRetry = kit.GetSprite("icon_retry");
             _iconPause = kit.GetSprite("icon_pause");
             _iconPlay = kit.GetSprite("icon_play");
@@ -292,10 +296,10 @@ namespace RescueWorks
             Image aIcon = Panel(gear, "AnchorIcon", _iconAnchor, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -12f), new Vector2(44f, 44f));
             aIcon.type = Image.Type.Simple;
             _anchorText = Text(gear, "AnchorCount", "", 22, Cream, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(66f, -18f), new Vector2(200f, 30f));
-            Image pIcon = Panel(gear, "PulleyIcon", _iconWinch, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -62f), new Vector2(44f, 44f));
+            Image pIcon = Panel(gear, "PulleyIcon", _iconPulley, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -62f), new Vector2(44f, 44f));
             pIcon.type = Image.Type.Simple;
             _pulleyText = Text(gear, "PulleyCount", "", 22, Cream, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(66f, -68f), new Vector2(200f, 30f));
-            Image rIcon = Panel(gear, "RampIcon", _iconAnchor, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -112f), new Vector2(44f, 44f));
+            Image rIcon = Panel(gear, "RampIcon", _iconRamp, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(16f, -112f), new Vector2(44f, 44f));
             rIcon.type = Image.Type.Simple;
             _rampText = Text(gear, "RampCount", "", 22, Cream, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(66f, -118f), new Vector2(200f, 30f));
 
@@ -329,9 +333,10 @@ namespace RescueWorks
             _buildBar = Anchored(root, "BuildBar", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 94f), new Vector2(1040f, 58f)).gameObject;
             _toolButtons[0] = ToolButton(_buildBar.transform, "1  LINE", _iconWinch, -370f, 0);
             _toolButtons[1] = ToolButton(_buildBar.transform, "2  ANCHOR", _iconAnchor, -222f, 1);
-            _toolButtons[2] = ToolButton(_buildBar.transform, "3  PULLEY", _iconWinch, -74f, 2);
-            _toolButtons[3] = ToolButton(_buildBar.transform, "4  REMOVE", _iconRetry, 74f, 3);
-            _toolButtons[4] = ToolButton(_buildBar.transform, "5  RAMP", _iconAnchor, 222f, 4);
+            _toolButtons[2] = ToolButton(_buildBar.transform, "3  PULLEY", _iconPulley, -74f, 2);
+            // no icon of the kit stands for "remove", so the button is text only rather than borrow a wrong one
+            _toolButtons[3] = ToolButton(_buildBar.transform, "4  REMOVE", null, 74f, 3);
+            _toolButtons[4] = ToolButton(_buildBar.transform, "5  RAMP", _iconRamp, 222f, 4);
             Image undo = ToolButton(_buildBar.transform, "Z  UNDO", _iconRetry, 370f, -1);
             undo.GetComponent<Button>().onClick.AddListener(() => _game.Build.Undo());
 
@@ -382,9 +387,16 @@ namespace RescueWorks
         private Image ToolButton(Transform parent, string label, Sprite icon, float x, int toolIndex)
         {
             Image img = Panel(parent, "Tool" + toolIndex, _buttonSecondary, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(x, 0f), new Vector2(142f, 54f));
-            Image ic = Panel(img.transform, "Icon", icon, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(10f, 0f), new Vector2(30f, 30f));
-            ic.type = Image.Type.Simple;
-            Text(img.transform, "Label", label, 16, Cream, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-10f, 0f), new Vector2(96f, 36f), TextAlignmentOptions.Center, FontStyles.Bold);
+            if (icon != null)
+            {
+                Image ic = Panel(img.transform, "Icon", icon, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(10f, 0f), new Vector2(30f, 30f));
+                ic.type = Image.Type.Simple;
+                Text(img.transform, "Label", label, 16, Cream, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-10f, 0f), new Vector2(96f, 36f), TextAlignmentOptions.Center, FontStyles.Bold);
+            }
+            else
+            {
+                Text(img.transform, "Label", label, 16, Cream, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(130f, 36f), TextAlignmentOptions.Center, FontStyles.Bold);
+            }
             Button b = img.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             if (toolIndex >= 0)

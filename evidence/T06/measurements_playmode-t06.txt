@@ -1,0 +1,100 @@
+# T06 measured numbers, copied from the Unity log of the final PlayMode run
+# source: .tools_dl/logs/playmode-t06-final2.log (not in Git); result file evidence/tests/playmode-22.xml (48/48, started 2027-01-02 05:19:00Z)
+# lines: every [S2] / [Shadow] / [Test] Debug.Log line of the T06 tests, in run order, with the test-name markers
+[Test] truck at an anchor 5 m ahead: fastest 3.47 m/s, the chassis front came 0.04 m past the post's near side at most, lowest up=1.000, ended at (0.90, 0.00, -13.43)
+[Test] an anchor with a pulley at (2.00, 0.00, 0.00) in the towed car's lane: the car's bumper came to x=2.11 (the plate's near face is at x=2.26), 22.7 s of pulling, peak 12.0 kN, overload releases +1, mission Running, car at (4.01, -0.24, 0.00)
+[Test] anchor_pulley: Won in 22.26 s, 3 stars, car damage 0, car at (2.71, 0.00, 0.00), anchor at (-4.00, 0.00, 0.00), 4.565 m between the car's nose and the anchor's plate, rope 21.452 m of 46
+[Test] direct_pull: Won in 22.78 s, 3 stars, tools 0, peak 9.215 kN, rope 1 segment(s), bend at the pulley none deg, truck at (-2.48, 0.00, 3.50) pulling the truck towards (0.98, -0.18, -0.04), pulling the car towards (-0.92, 0.40, 0.04)
+[Test] anchor_pulley: Won in 22.74 s, 3 stars, tools 2, peak 9.706 kN, rope 2 segment(s), bend at the pulley 100.219 deg, truck at (-1.00, 0.00, -13.99) pulling the truck towards (-0.18, -0.06, 0.98), pulling the car towards (-0.93, 0.37, 0.00)
+[Test] the two solutions pull the truck 102.6 degrees apart; the truck starts 3.808 m (direct) and 14.318 m (pulley) from the gap, 25.283 m and 27.5 m from the car
+[Test] comparison written to ~/Downloads/zcode数据/Rescue Works/evidence/T04/direct_vs_pulley.json
+[Test] ramp Ramp0: its local +Z end is the high one (0.64 m against 0.11 m)
+[Test] rope over the ramp: path 3.33 m against a straight 3.00 m, 3 contacts; without the ramp 3.00 m
+[Test] truck wheel track 1.98 m against a ramp 1.50 m wide
+[Test] truck over two ramps: rose 0.36 m, lowest up=0.967, ended at (0.89, 0.00, -6.75) (start (0.90, 0.00, -16.00))
+[Test] ramp preview and click: 3 laid
+[Test] scripted 10 s drive at three frame rates (500 physics steps each), 60 Hz run: end (8.40, 0.00, 29.19), top speed 9.14 m/s, lowest up=0.998
+[Test] slope 15 deg: parked 5 s -> moved 0.003 m, pitch 15.6, wheels: 7.0kN/0rpm  7.0kN/0rpm  4.1kN/0rpm  4.1kN/0rpm
+[Test] slope: reverse uphill from standstill: 4.10 m in 4 s (1.06 m of height), speed 1.52 m/s
+[Test] slope: stopped, controls released: rolled 0.002 m in 3 s, speed 0.001 m/s
+[Test] slope: forward uphill from standstill: 5.84 m in 4 s (1.47 m of height), speed 1.94 m/s; climbable grade forward 39 %, reverse 33 % (tan 15 deg = 27 %)
+[Test] real player loop at three frame rates:
+[Test] tight turn at parking speed: 278 degrees over 26.80 m of arc (radius 5.5 m; chord 7.62 m), steer angle 28.2 degrees, speed 4.16 m/s, lowest up=1.000
+[Test] full lock at speed: entered at 11.07 m/s, turned -151 degrees in 2.5 s, top speed 11.39 m/s, lowest up=1.000, final (-34.01, 0.00, -16.86) heading=133 up=1.00
+[Test] flat road: full throttle from standstill 5.53 m in 2 s at 4.89 m/s, 10 m in 2.78 s, top speed 15.05 m/s (54 km/h); braked from 19.8 km/h to a stop in 1.14 m (0.44 s); crept 0.018 m in 2 s while standing; reversed 4.86 m in 2 s; (-0.18, 0.00, 134.38) heading=-1 up=1.00
+[Test] teleport from the road into mid-air on its side: angular velocity at most 0.00 rad/s, up=-0.174 (laid at -0.174), height 1.73 m, air/0rpm  air/0rpm  air/0rpm  air/0rpm
+[Test] rope over block: straight=13.58 path=14.25 contacts=2 T=21.0kN forceOnTruck=(-1, 7039, -19781) truckMoved=(0.00, 0.02, 0.00)
+[Test] camera occlusion: 120 pines; crown of rw_pine_01_8 at (-34.43, 28.49, -12.60) radius 1.78; camera at (-37.60, 31.41, -12.30) looking at the truck (0.90, 1.56, -16.00): 1 in the way
+[Test] realtime boot: loadMs=67 truck=(0.90, 0.00, -16.00) yaw=0 pitch=0 car=(20.50, -9.90, 0.00) yaw=90 pitch=0 timeScale=1
+[Test] hud bars at rest: tension 0.000 car 0.000 truck 0.000
+[Test] hud bars after the car dropped on its side from 3 m: car damage 0.558 -> bar 0.558
+[Test] hud bars while pulling: tension 6.9 kN of 12 -> bar 0.574; car damage 0.000 -> bar 0.000
+[Test] lazy pull: the winch let go of the line at t=30.2s; line at the rated pull to stay from t=25.5s, overload warning at t=25.8s, peak 12.0 kN, cut-outs 1, car=(4.95, -0.48, -17.47) yaw=88 pitch=26 state=Running
+[Test] lazy pull: 2 s after the cut-out with E still held: car (7.10, -2.53, -16.62) yaw=129 pitch=47 (was (4.95, -0.48, -17.47)), truck moved 0.006 m, tension 0 N
+[Test] tension log written to ~/Downloads/zcode数据/Rescue Works/evidence/logs/winch_tension_20270101-211923_L01_LazyPullFromSpawn_JamsAtTheRailAndTheWinchLetsGo.csv
+[Test] direct_pull, E released at the zone: state=Won after 23.2s stars=3 damageCar=0.000 tools=0 carImpacts=0
+[Test] E released at the zone: car (2.67, 0.00, 0.91) yaw=91 pitch=0 truck (-2.48, 0.00, 3.50) yaw=-1 pitch=0 gap=5.76m
+[Test] direct_pull, E held to the end: state=Won after 23.2s stars=3 damageCar=0.000 tools=0 carImpacts=0
+[Test] E held to the end: car (2.65, 0.00, 0.91) yaw=91 pitch=0 truck (-2.48, 0.00, 3.50) yaw=-1 pitch=0 gap=5.75m
+[Test] tension log written to ~/Downloads/zcode数据/Rescue Works/evidence/logs/winch_tension_20270101-211923_L01_ReelReleasedAtTheZoneEarnsThreeStars.csv
+[Test] direct_pull rig: winch@(-2.50, 1.30, 1.06)[Truck] target:rear@(18.51, -9.31, 0.00)[Car] | path=23.94 spool=24.52 contacts=7 limit=12000N
+[Test] direct_pull trace
+[Test] direct_pull: state=Won after 21.8s stars=3 peakTensionKN=9.2 damageCar=0.000 damageTruck=0.000 toolsUsed=0
+[Test] anchor_pulley rig: winch@(-1.00, 1.30, -16.44)[Truck] pulley0:sheave@(-4.00, 0.37, 0.00)[static] target:rear@(18.51, -9.31, 0.00)[Car] | path=42.04 spool=42.60 contacts=8 limit=12000N
+[Test] anchor_pulley trace
+[Test] anchor_pulley: state=Won after 21.7s stars=3 peakTensionKN=8.8 damageCar=0.000 damageTruck=0.000 toolsUsed=2
+[Test] tension log written to ~/Downloads/zcode数据/Rescue Works/evidence/logs/winch_tension_20270101-211923_L01_ReferenceSolutions_CompleteTheRescue.csv
+[Test] the car fell after 3.3 s; wheels 3.0kN/268rpm/0 3.1kN/268rpm/0 2.1kN/262rpm/0 2.0kN/261rpm/0
+[Test] right after the retry: car (20.50, -9.84, 0.00) yaw=90 pitch=0 v=(0.00, 0.00, 0.00) wheels 3.0kN/268rpm/0 3.1kN/268rpm/0 2.1kN/262rpm/0 2.0kN/261rpm/0
+[Test] one step on: wheels 3.8kN/0rpm/6000 3.9kN/0rpm/6000 2.5kN/0rpm/6000 2.6kN/0rpm/6000  v=(0.000, -0.698, 0.000)
+[Test] after the retry: furthest 0.03 m from the start pose; mission Running
+[Test] reset took 0.1 ms; car back at (20.50, -9.90, 0.00) yaw=90 pitch=0 (start (20.50, -9.90, 0.00))
+[Test] retry direct_pull: woundIn=4.64m carMoved=4.00m | after the retry: line=kept slack=0.60m peakTension=0N carSettle(0-1s)=0.061m carCreep(1-3s)=0.000m truckOffSpawn=0.061m toolsUsed=0 resetMs=0.08 state=Running
+[Test] retry anchor_pulley: woundIn=4.58m carMoved=4.01m | after the retry: line=kept slack=0.60m peakTension=0N carSettle(0-1s)=0.061m carCreep(1-3s)=0.000m truckOffSpawn=0.061m toolsUsed=2 resetMs=0.12 state=Running
+[Test] pulley redirect: carDelta=(0.00, -0.04, -5.89) truckDelta=(0.00, -0.01, 0.00) tension=32.0kN
+[Test] pole shadow: ground luminance with the sun's shadows=0.498 without=0.632 at (-3.25, 0.07, -14.02) sunDir=(-0.396, -0.766, 0.507)
+RescueWorks.Tests.GameplayTests/<Rendering_PoleCastsAShadowOnTheRoad>d__31:MoveNext () (at Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:1122)
+[Test] road stability: 385 of 921600 pixels changed by more than 14/255 after moving the camera by (-0.00040, -0.00010, 0.00030) m (0.04 %)
+[Test] shadow keywords with the truck in view: main=True additional=False soft=True quality=PC additionalMap=none
+[Test] shadow keyword with the sun's shadows off: main=False; switched back on: main=True
+[Test] road tiles 16: the terrain seen under them is 0.040 m below their top face in the middle and 0.013 m at the edges
+[Shadow] quality Mobile pipeline=Mobile_RPAsset sun intensity=1.25 strength=0.55 soft=Soft ambient=Trilight probe=0.167/0.188/0.212 sky=RGBA(0.50, 0.60, 0.74, 1.00) | plain road without shadows=0.2445 | darkest shadow sample (0.24, 0.05, -13.21): with=0.1706 without=0.2251 with/without=0.758 | road samples darkened by 10 percent or more: 13
+RescueWorks.Tests.GameplayTests/<Rendering_TheTruckCastsAShadowOnTheRoad_AtTheWebAndThePCQuality>d__32:MoveNext () (at Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:1213)
+[Shadow] quality Mobile pipeline=Mobile_RPAsset sun intensity=1.25 strength=0.55 soft=Soft ambient=Trilight probe=0.167/0.188/0.212 sky=RGBA(0.50, 0.60, 0.74, 1.00) | plain road without shadows=0.2445 | darkest shadow sample (0.24, 0.05, -13.21): with=0.1706 without=0.2251 with/without=0.758 | road samples darkened by 10 percent or more: 13
+[Shadow] quality PC pipeline=PC_RPAsset sun intensity=1.25 strength=0.55 soft=Soft ambient=Trilight probe=0.167/0.188/0.212 sky=RGBA(0.50, 0.60, 0.74, 1.00) | plain road without shadows=0.2445 | darkest shadow sample (-0.33, 0.05, -14.42): with=0.1627 without=0.2241 with/without=0.726 | road samples darkened by 10 percent or more: 14
+RescueWorks.Tests.GameplayTests/<Rendering_TheTruckCastsAShadowOnTheRoad_AtTheWebAndThePCQuality>d__32:MoveNext () (at Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:1213)
+[Shadow] quality Mobile pipeline=Mobile_RPAsset sun intensity=1.25 strength=0.55 soft=Soft ambient=Trilight probe=0.167/0.188/0.212 sky=RGBA(0.50, 0.60, 0.74, 1.00) | plain road without shadows=0.2445 | darkest shadow sample (0.24, 0.05, -13.21): with=0.1706 without=0.2251 with/without=0.758 | road samples darkened by 10 percent or more: 13
+[Shadow] quality PC pipeline=PC_RPAsset sun intensity=1.25 strength=0.55 soft=Soft ambient=Trilight probe=0.167/0.188/0.212 sky=RGBA(0.50, 0.60, 0.74, 1.00) | plain road without shadows=0.2445 | darkest shadow sample (-0.33, 0.05, -14.42): with=0.1627 without=0.2241 with/without=0.726 | road samples darkened by 10 percent or more: 14
+RescueWorks.Tests.GameplayTests/<Rendering_TheTruckCastsAShadowOnTheRoad_AtTheWebAndThePCQuality>d__32:MoveNext () (at Assets/RescueWorks/Tests/PlayMode/GameplayTests.cs:1222)
+[Test] rollover: on its side at (0.93, 0.92, -16.00) yaw=0 pitch=0 up=0.00, notice "Truck overturned - press R or the retry button to start again."
+[Test] rollover: retry took 0.03 ms; truck (0.90, 0.00, -16.00) yaw=0 pitch=0 (spawn (0.90, 0.06, -16.00))
+[Test] clamp: peak=23.3kN limit=24.0kN final=21.6kN truckDelta=(0.00, -0.01, 0.00) overload=True forceOnTruck=(-3, -933, -21587)
+[S2] heavy body meshes (2.25, 2.10, 6.88) colliders (2.30, 2.08, 6.90) collider count 9
+[S2] heavy after 4 s of full throttle: wheel_FL12.3kN/-10rpm/0.0deg xy=(1.12,2.30) wheel_FR12.3kN/176rpm/0.0deg xy=(-1.12,2.30) wheel_ML10.3kN/167rpm/0.0deg xy=(1.12,-0.90) wheel_MR10.3kN/195rpm/0.0deg xy=(-1.12,-0.90) wheel_RL9.3kN/205rpm/0.0deg xy=(1.12,-2.10) wheel_RR9.3kN/122rpm/0.0deg xy=(-1.12,-2.10)  speed=7.01 rpm averaged over 50 steps: 82 64 91 95 129 133
+[S2] heavy steering right: wheel_FL12.7kN/169rpm/22.7deg xy=(1.12,2.30) wheel_FR15.7kN/130rpm/22.7deg xy=(-1.12,2.30) wheel_ML8.8kN/137rpm/0.0deg xy=(1.12,-0.90) wheel_MR10.6kN/168rpm/0.0deg xy=(-1.12,-0.90) wheel_RL7.1kN/52rpm/0.0deg xy=(1.12,-2.10) wheel_RR8.9kN/98rpm/0.0deg xy=(-1.12,-2.10)  yaw 360.0 -> 49.5
+[S2] heavy: wheel_FL11.5kN/0rpm/0.0deg xy=(1.12,2.30) wheel_FR11.5kN/0rpm/0.0deg xy=(-1.12,2.30) wheel_ML8.2kN/0rpm/0.0deg xy=(1.12,-0.90) wheel_MR8.2kN/0rpm/0.0deg xy=(-1.12,-0.90) wheel_RL6.6kN/0rpm/0.0deg xy=(1.12,-2.10) wheel_RR6.6kN/0rpm/0.0deg xy=(-1.12,-2.10)  body=Center: (0.00, 1.77, 0.32), Extents: (1.13, 1.05, 3.44)
+[S2] heavy axle shares front/middle/rear = 0.44/0.31/0.25 (spring force 52586 N of 63765 N)
+[S2] parked HeavyTruck: wheel_FL11.5kN/0rpm/0.0deg xy=(1.12,2.30) wheel_FR11.5kN/0rpm/0.0deg xy=(-1.12,2.30) wheel_ML8.2kN/0rpm/0.0deg xy=(1.12,-0.90) wheel_MR8.2kN/0rpm/0.0deg xy=(-1.12,-0.90) wheel_RL6.6kN/0rpm/0.0deg xy=(1.12,-2.10) wheel_RR6.6kN/0rpm/0.0deg xy=(-1.12,-2.10)  moved 0.051 m (down -0.051)
+[S2] parked Loader: wheel_FL7.6kN/0rpm/0.0deg xy=(1.02,1.20) wheel_FR7.6kN/0rpm/0.0deg xy=(-1.02,1.20) wheel_RL11.4kN/0rpm/0.0deg xy=(1.02,-1.30) wheel_RR11.4kN/0rpm/0.0deg xy=(-1.02,-1.30)  moved 0.051 m (down -0.051)
+[S2] loader rest: edge=(0.00, 0.91, 3.47) bucket pivot=(0.00, 1.24, 2.37) wheel_FL7.7kN/0rpm/0.0deg xy=(1.02,1.20) wheel_FR7.7kN/0rpm/0.0deg xy=(-1.02,1.20) wheel_RL11.5kN/0rpm/0.0deg xy=(1.02,-1.30) wheel_RR11.5kN/0rpm/0.0deg xy=(-1.02,-1.30)
+[S2] loader boom up: 45.0 deg, edge=(0.00, 3.11, 2.93)
+[S2] loader dumped: edge=(0.00, 2.33, 3.05) bucketDeg=-40.0
+[S2] loader boom down: -18.0 deg, edge=(0.00, 0.01, 2.58) bucket collider min y=0.00
+[S2] loader push: crate at (0.00, 0.00, 4.30), bucket collider (-1.02, 0.90, 2.23)..(1.02, 1.57, 3.48)
+[S2] loader pushed: crate moved to (-0.02, 0.56, 5.00) (moved 0.89 m), loader z=3.62
+[S2] loader lifted: bucket collider centre (0.00, 1.23, 2.85) -> (0.05, 3.27, 5.53)
+[Test] ride height: truck y=-0.0008 pitch=0.0 car y=-0.0008 | with 4x springs: truck y=-0.0008 car y=-0.0008
+[Test] FL modelY=0.490 originY=0.629 ext=0.1392  FR modelY=0.490 originY=0.629 ext=0.1392  RL modelY=0.490 originY=0.629 ext=0.1392  RR modelY=0.490 originY=0.629 ext=0.1392
+[Test] realtime: truck dz=11.44 v=6.86 | car on a 25 degree slope moved 14.96 m in 3 s
+[Test] wheels: 6.28kN/161rpm/750Nm/0Nm 6.29kN/190rpm/750Nm/0Nm 7.93kN/-7rpm/750Nm/0Nm 7.93kN/230rpm/750Nm/0Nm
+[Test] released cars: 12 degree slope moved 0.001 m, 20 degree slope moved 13.18 m in 3 s
+[Test] towed car: moved 6.80 m in 5 s, truck moved 0.000 m, peak tension 14.2 kN
+[Test] drive: forward 5.54 m in 2 s (v 4.87), full brake from there: stopped (v 0.00) within 0.85 m, then reverse -4.88 m in 2 s
+[Test] overload: first stall at 0.46 s, warning at 0.98 s; E released, then held again: stall at 0.02 s, warning at 0.36 s, line released at 4.02 s (3.66 s after the warning); states: 0.02s Retracting, 0.98s Overload, 0.02s Attached, 0.02s Retracting, 0.36s Overload, 4.02s Detached
+[Test] tension log written to ~/Downloads/zcode数据/Rescue Works/evidence/logs/winch_tension_20270101-211930_Winch_OverloadWarnsBeforeTheCutOut_AndLettingGoInTimeKeepsTheLine.csv
+[Test] slack line: 3.60 m paid out; 3 s idle: tension peak 0 N, car moved 0.000 m, truck moved 0.000 m
+[Test] slack line tow: tension first rose with the truck 3.74 m from its start (3.60 m of slack); after 6 s: truck 27.28 m, car 24.30 m (path minus slack: 23.68 m), peak tension 12.0 kN; over the last second: car 8.04 m/s, truck 6.98 m/s; the car ran at most 3.49 m/s faster than the truck
+[Test] tension log written to ~/Downloads/zcode数据/Rescue Works/evidence/logs/winch_tension_20270101-211930_Winch_SlackLinePullsNothingUntilTaut.csv
+[Test] stall: rated pull 12 kN, stretch at the limit 0.046 m; spool when the limit was first reached 13.512, 8 s later 13.502 (path 13.545): 0.010 m wound in while the load was stuck; state Overload stalled=True drumSpeed=0.000 m/s
+[Test] tension log written to ~/Downloads/zcode数据/Rescue Works/evidence/logs/winch_tension_20270101-211930_Winch_StallsAtTheRatedPullInsteadOfEatingRope.csv
+[Test] twenty cycles done (baseline: 0 line renderers, 9 bodies, 0 joints, 1 winches)

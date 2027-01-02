@@ -1,0 +1,139 @@
+{
+ "url": "http://127.0.0.1:8765/index.html?autotest=1&artshots=1&telemetry=0.5&shotdwell=6",
+ "when": "2027-01-01 15:26:47 -0800",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "timingsMs": {
+  "loadEventMs": 43,
+  "unityReadyMs": 392,
+  "gameplayStartMs": 331
+ },
+ "readyState": {
+  "done": true,
+  "progress": "Loading 100%",
+  "canvas": [
+   1920,
+   1080,
+   1920,
+   1080
+  ],
+  "inner": [
+   1920,
+   1080
+  ],
+  "dpr": 1,
+  "title": "Rescue Works",
+  "warning": ""
+ },
+ "poses": [
+  {
+   "name": "01_spawn_follow",
+   "index": 1,
+   "total": 6,
+   "consoleAt": 0.34,
+   "file": "01_spawn_follow.jpg",
+   "bytes": 176348,
+   "gameFps": {
+    "min": 56.0,
+    "max": 63.0,
+    "rows": 11
+   }
+  },
+  {
+   "name": "02_site_orbit",
+   "index": 2,
+   "total": 6,
+   "consoleAt": 6.28,
+   "frames": {
+    "frames": 210,
+    "ms": 3516,
+    "worstGapMs": 21,
+    "fps": 59.72696245733788,
+    "sampleMs": 3500
+   },
+   "file": "02_site_orbit.jpg",
+   "bytes": 191755,
+   "gameFps": {
+    "min": 56.0,
+    "max": 63.0,
+    "rows": 12
+   }
+  },
+  {
+   "name": "03_truck_close",
+   "index": 3,
+   "total": 6,
+   "consoleAt": 12.28,
+   "file": "03_truck_close.jpg",
+   "bytes": 169706,
+   "gameFps": {
+    "min": 53.0,
+    "max": 63.0,
+    "rows": 12
+   }
+  },
+  {
+   "name": "04_road_shadow",
+   "index": 4,
+   "total": 6,
+   "consoleAt": 18.28,
+   "frames": {
+    "frames": 209,
+    "ms": 3500,
+    "worstGapMs": 21,
+    "fps": 59.71087366354859,
+    "sampleMs": 3500
+   },
+   "file": "04_road_shadow.jpg",
+   "bytes": 121311,
+   "gameFps": {
+    "min": 53.0,
+    "max": 71.0,
+    "rows": 12
+   }
+  },
+  {
+   "name": "05_car_cliff",
+   "index": 5,
+   "total": 6,
+   "consoleAt": 24.28,
+   "file": "05_car_cliff.jpg",
+   "bytes": 72993,
+   "gameFps": {
+    "min": 53.0,
+    "max": 62.0,
+    "rows": 12
+   }
+  },
+  {
+   "name": "06_ramp_debris",
+   "index": 6,
+   "total": 6,
+   "consoleAt": 30.3,
+   "file": "06_ramp_debris.jpg",
+   "bytes": 89107,
+   "gameFps": {
+    "min": 56.0,
+    "max": 63.0,
+    "rows": 7
+   }
+  }
+ ],
+ "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+ "build": [
+  {
+   "name": "index.html",
+   "bytes": 4927,
+   "sha256": "026a7c1753e3442e754e71d1be2176fd0ab556fa6985ebd2bfb03d11c36024f2"
+  }
+ ],
+ "console": {
+  "all": 141,
+  "webglErrors": 0,
+  "engineFormatProbes": 6,
+  "knownShaderNotices": 0,
+  "serious": 0
+ }
+}

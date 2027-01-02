@@ -23,7 +23,12 @@ namespace RescueWorks
         ToolAnchor,
         ToolPulley,
         ToolRemove,
-        ToolRamp
+        ToolRamp,
+        // the wheel loader's arm (only read while the loader is the player's machine)
+        ArmBoomUp,
+        ArmBoomDown,
+        BucketCurl,
+        BucketDump
     }
 
     /// <summary>
@@ -79,6 +84,10 @@ namespace RescueWorks
             new Binding(GameAction.ToolPulley, "pulley tool", new[] { KeyCode.Alpha3, KeyCode.Keypad3 }, InputRouter.VButton.None, "3 PULLEY button"),
             new Binding(GameAction.ToolRemove, "remove tool", new[] { KeyCode.Alpha4, KeyCode.Keypad4 }, InputRouter.VButton.None, "4 REMOVE button"),
             new Binding(GameAction.ToolRamp, "ramp tool", new[] { KeyCode.Alpha5, KeyCode.Keypad5 }, InputRouter.VButton.None, "5 RAMP button"),
+            new Binding(GameAction.ArmBoomUp, "loader: raise the boom", new[] { KeyCode.I }, InputRouter.VButton.None, "I"),
+            new Binding(GameAction.ArmBoomDown, "loader: lower the boom", new[] { KeyCode.K }, InputRouter.VButton.None, "K"),
+            new Binding(GameAction.BucketCurl, "loader: roll the bucket in", new[] { KeyCode.J }, InputRouter.VButton.None, "J"),
+            new Binding(GameAction.BucketDump, "loader: tip the bucket out", new[] { KeyCode.L }, InputRouter.VButton.None, "L"),
         };
 
         private static readonly Dictionary<GameAction, Binding> ByAction = Build();

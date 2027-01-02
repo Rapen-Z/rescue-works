@@ -4,9 +4,38 @@
     "coordinateSystem": "Unity (left-handed, Y up, +Z forward). glTF X mirrored, winding reversed.",
     "assets": [
         {
+            "id": "rw_bridge_deck",
+            "sourcePack": "S2 stage pack",
+            "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_bridge_deck.glb",
+            "prefab": "Assets/RescueWorks/Art/Prefabs/rw_bridge_deck.prefab",
+            "sha256": "c41caac95e74783ad649d3a63eabf8ed6780ad790e22dd94eb23c39d9c46ed5f",
+            "triangles": 2052,
+            "meshes": 3,
+            "materials": 3,
+            "boundsMin": [
+                -1.5499999523162842,
+                0.0,
+                -2.0
+            ],
+            "boundsMax": [
+                1.5499999523162842,
+                0.3400000035762787,
+                2.0
+            ],
+            "colliders": [
+                "BoxCollider"
+            ],
+            "namedNodes": [],
+            "status": "imported",
+            "license": "Procedural, generated for this project (see docs/ASSET_LICENSES.md)",
+            "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
+        },
+        {
             "id": "rw_cliff_chunk",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_cliff_chunk.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_cliff_chunk.prefab",
+            "sha256": "a3b061dc8512d85e60935eeb97328749ac40fbdd1be0312b41c61710400236ed",
             "triangles": 764,
             "meshes": 4,
             "materials": 4,
@@ -30,8 +59,10 @@
         },
         {
             "id": "rw_cliff_scene_reference",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_cliff_scene_reference.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_cliff_scene_reference.prefab",
+            "sha256": "f29c2cc45fdc454170c6a4bd1dcafed824598267bec392cbbfff46064a541ce6",
             "triangles": 32292,
             "meshes": 133,
             "materials": 26,
@@ -53,8 +84,10 @@
         },
         {
             "id": "rw_ground_anchor",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_ground_anchor.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_ground_anchor.prefab",
+            "sha256": "1597fac111b0e8228acbc8b67ce3c39842bf2e7d98a450fea28c223090d854fa",
             "triangles": 972,
             "meshes": 4,
             "materials": 4,
@@ -85,8 +118,10 @@
         },
         {
             "id": "rw_guardrail_4m",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_guardrail_4m.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_guardrail_4m.prefab",
+            "sha256": "4b8a6d04db3640b8f7177641004e1156a204d15b55848f291a222ad725b33683",
             "triangles": 540,
             "meshes": 3,
             "materials": 3,
@@ -109,9 +144,189 @@
             "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
         },
         {
+            "id": "rw_heavy_recovery_6x6",
+            "sourcePack": "S2 stage pack",
+            "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_heavy_recovery_6x6.glb",
+            "prefab": "Assets/RescueWorks/Art/Prefabs/rw_heavy_recovery_6x6.prefab",
+            "sha256": "6d9391816abaed80cb5bfe139626552ed11586cd57b56a140bd537fc0aecb8e1",
+            "triangles": 7892,
+            "meshes": 41,
+            "materials": 11,
+            "boundsMin": [
+                -1.125,
+                -0.5899999737739563,
+                -3.125
+            ],
+            "boundsMax": [
+                1.125,
+                2.819999933242798,
+                3.7599997520446779
+            ],
+            "colliders": [
+                "BoxCollider",
+                "BoxCollider",
+                "BoxCollider"
+            ],
+            "namedNodes": [
+                {
+                    "name": "winch_drum",
+                    "worldPosition": [
+                        0.0,
+                        1.5,
+                        -2.75
+                    ]
+                },
+                {
+                    "name": "winch_exit",
+                    "worldPosition": [
+                        0.0,
+                        1.5,
+                        -3.119999885559082
+                    ]
+                },
+                {
+                    "name": "tow_rear",
+                    "worldPosition": [
+                        0.0,
+                        1.3200000524520875,
+                        -3.1700000762939455
+                    ]
+                },
+                {
+                    "name": "steer_FL",
+                    "worldPosition": [
+                        1.1200000047683716,
+                        0.5899999737739563,
+                        2.299999952316284
+                    ]
+                },
+                {
+                    "name": "wheel_FL",
+                    "worldPosition": [
+                        1.1200000047683716,
+                        0.5899999737739563,
+                        2.299999952316284
+                    ]
+                },
+                {
+                    "name": "steer_FR",
+                    "worldPosition": [
+                        -1.1200000047683716,
+                        0.5899999737739563,
+                        2.299999952316284
+                    ]
+                },
+                {
+                    "name": "wheel_FR",
+                    "worldPosition": [
+                        -1.1200000047683716,
+                        0.5899999737739563,
+                        2.299999952316284
+                    ]
+                },
+                {
+                    "name": "wheel_ML",
+                    "worldPosition": [
+                        1.1200000047683716,
+                        0.5899999737739563,
+                        -0.8999999761581421
+                    ]
+                },
+                {
+                    "name": "wheel_MR",
+                    "worldPosition": [
+                        -1.1200000047683716,
+                        0.5899999737739563,
+                        -0.8999999761581421
+                    ]
+                },
+                {
+                    "name": "wheel_RL",
+                    "worldPosition": [
+                        1.1200000047683716,
+                        0.5899999737739563,
+                        -2.0999999046325685
+                    ]
+                },
+                {
+                    "name": "wheel_RR",
+                    "worldPosition": [
+                        -1.1200000047683716,
+                        0.5899999737739563,
+                        -2.0999999046325685
+                    ]
+                },
+                {
+                    "name": "tow_front",
+                    "worldPosition": [
+                        0.0,
+                        0.8899999856948853,
+                        3.819999933242798
+                    ]
+                },
+                {
+                    "name": "camera_target",
+                    "worldPosition": [
+                        0.0,
+                        1.899999976158142,
+                        0.0
+                    ]
+                }
+            ],
+            "status": "imported",
+            "license": "Procedural, generated for this project (see docs/ASSET_LICENSES.md)",
+            "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
+        },
+        {
+            "id": "rw_machinery_crate",
+            "sourcePack": "S2 stage pack",
+            "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_machinery_crate.glb",
+            "prefab": "Assets/RescueWorks/Art/Prefabs/rw_machinery_crate.prefab",
+            "sha256": "c78db21365810c77821ee1a4a5f9e31e244c917becf22823f4643534ae7ede25",
+            "triangles": 432,
+            "meshes": 3,
+            "materials": 3,
+            "boundsMin": [
+                -0.8999999761581421,
+                -0.004999995231628418,
+                -0.8500000238418579
+            ],
+            "boundsMax": [
+                0.8999999761581421,
+                1.3650000095367432,
+                0.8500000238418579
+            ],
+            "colliders": [
+                "BoxCollider"
+            ],
+            "namedNodes": [
+                {
+                    "name": "attach",
+                    "worldPosition": [
+                        0.0,
+                        1.399999976158142,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "tow_front",
+                    "worldPosition": [
+                        0.0,
+                        0.3199999928474426,
+                        0.8500000238418579
+                    ]
+                }
+            ],
+            "status": "imported",
+            "license": "Procedural, generated for this project (see docs/ASSET_LICENSES.md)",
+            "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
+        },
+        {
             "id": "rw_modular_ramp",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_modular_ramp.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_modular_ramp.prefab",
+            "sha256": "4ce757ea58a3546f5fc1959a25215bc75ce196d832c239b030d80e3f85673aee",
             "triangles": 1116,
             "meshes": 3,
             "materials": 3,
@@ -134,9 +349,36 @@
             "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
         },
         {
+            "id": "rw_mud_patch",
+            "sourcePack": "S2 stage pack",
+            "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_mud_patch.glb",
+            "prefab": "Assets/RescueWorks/Art/Prefabs/rw_mud_patch.prefab",
+            "sha256": "1a25133805c484824667533ca1e0188c980f2902e64c6c904d07f5c53765cd63",
+            "triangles": 324,
+            "meshes": 2,
+            "materials": 2,
+            "boundsMin": [
+                -2.799999952316284,
+                -0.07000000029802323,
+                -3.0
+            ],
+            "boundsMax": [
+                2.799999952316284,
+                0.02199999988079071,
+                3.0
+            ],
+            "colliders": [],
+            "namedNodes": [],
+            "status": "imported",
+            "license": "Procedural, generated for this project (see docs/ASSET_LICENSES.md)",
+            "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
+        },
+        {
             "id": "rw_pine_01",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_pine_01.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_pine_01.prefab",
+            "sha256": "eb13f451f4bed2c69da4de95c4a134e3e4fca9c5509c7f0b55cfe58e91d7053a",
             "triangles": 132,
             "meshes": 3,
             "materials": 3,
@@ -160,8 +402,10 @@
         },
         {
             "id": "rw_pine_02",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_pine_02.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_pine_02.prefab",
+            "sha256": "23b593e87ae0105d20a900605f438fa350e055375a20e9917aec0312f56a3608",
             "triangles": 132,
             "meshes": 3,
             "materials": 3,
@@ -185,8 +429,10 @@
         },
         {
             "id": "rw_pulley",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_pulley.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_pulley.prefab",
+            "sha256": "9080dce49479498b0608e80823695c6cac23a637b65839be5247de9bdde6644a",
             "triangles": 580,
             "meshes": 4,
             "materials": 4,
@@ -225,8 +471,10 @@
         },
         {
             "id": "rw_recovery_truck_01",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_recovery_truck_01.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_recovery_truck_01.prefab",
+            "sha256": "ea2fdd2bec6bb872b4101b4a733aec174ae85e0c637e4f23ab1fda2f6578930a",
             "triangles": 12248,
             "meshes": 35,
             "materials": 14,
@@ -340,8 +588,10 @@
         },
         {
             "id": "rw_road_barrier",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_road_barrier.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_road_barrier.prefab",
+            "sha256": "486bcf4e56e7e6c829d9f55ce7a75d078c6256a1279ce6154269f22b897e4c57",
             "triangles": 560,
             "meshes": 3,
             "materials": 3,
@@ -365,8 +615,10 @@
         },
         {
             "id": "rw_road_segment_8m",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_road_segment_8m.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_road_segment_8m.prefab",
+            "sha256": "fd004030a35b1d7e2219dd0dd52794666f5c2a01e60094fc90bc104deb6697e6",
             "triangles": 180,
             "meshes": 3,
             "materials": 3,
@@ -388,8 +640,10 @@
         },
         {
             "id": "rw_rock_01",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_rock_01.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_rock_01.prefab",
+            "sha256": "07ff6a642d3eac6e558a6d604ea47a882ca11507ea4530d0aa728ad87ed7036f",
             "triangles": 80,
             "meshes": 1,
             "materials": 1,
@@ -413,8 +667,10 @@
         },
         {
             "id": "rw_rock_02",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_rock_02.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_rock_02.prefab",
+            "sha256": "25956897cd860a6733a5dd40e496a501988c0c44519a7cfa58aa725645b810ba",
             "triangles": 80,
             "meshes": 1,
             "materials": 1,
@@ -438,8 +694,10 @@
         },
         {
             "id": "rw_rock_03",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_rock_03.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_rock_03.prefab",
+            "sha256": "b7e0be15b46c82ce477205308c4ad44ae6d5cb6edce5d49270590263f82dd1a8",
             "triangles": 80,
             "meshes": 1,
             "materials": 1,
@@ -463,8 +721,10 @@
         },
         {
             "id": "rw_stranded_car_01",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_stranded_car_01.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_stranded_car_01.prefab",
+            "sha256": "1bf4c2d204ade239624dffd8aa5e334475403edfd87bef471927e4a03a6b6e55",
             "triangles": 6112,
             "meshes": 29,
             "materials": 13,
@@ -562,8 +822,10 @@
         },
         {
             "id": "rw_supply_crate",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_supply_crate.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_supply_crate.prefab",
+            "sha256": "e06ddd79e61d335bda6310922dfe25c88d28b733cd063e7799cad8de63836fba",
             "triangles": 1620,
             "meshes": 3,
             "materials": 3,
@@ -586,9 +848,48 @@
             "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
         },
         {
+            "id": "rw_support_stand",
+            "sourcePack": "S2 stage pack",
+            "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_support_stand.glb",
+            "prefab": "Assets/RescueWorks/Art/Prefabs/rw_support_stand.prefab",
+            "sha256": "3f4341b20f047defd5fa03258d27e7de7762d7adafc7059ed644d991bd551aa6",
+            "triangles": 376,
+            "meshes": 3,
+            "materials": 3,
+            "boundsMin": [
+                -0.4767245352268219,
+                0.0,
+                -0.47592321038246157
+            ],
+            "boundsMax": [
+                0.4767245352268219,
+                0.8312579393386841,
+                0.47592321038246157
+            ],
+            "colliders": [
+                "BoxCollider",
+                "BoxCollider"
+            ],
+            "namedNodes": [
+                {
+                    "name": "saddle",
+                    "worldPosition": [
+                        0.0,
+                        0.7799999713897705,
+                        0.0
+                    ]
+                }
+            ],
+            "status": "imported",
+            "license": "Procedural, generated for this project (see docs/ASSET_LICENSES.md)",
+            "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
+        },
+        {
             "id": "rw_tow_hook",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_tow_hook.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_tow_hook.prefab",
+            "sha256": "0a6386bd3fed1b13eb614c8db554a8a9941b6a2953ef713f3949eaa58f77c143",
             "triangles": 464,
             "meshes": 2,
             "materials": 2,
@@ -619,8 +920,10 @@
         },
         {
             "id": "rw_traction_plate",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_traction_plate.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_traction_plate.prefab",
+            "sha256": "bb815a8216fce0b063d04301f2435fb1c06bea41888c04af26413a8e38f9481a",
             "triangles": 5724,
             "meshes": 3,
             "materials": 3,
@@ -644,8 +947,10 @@
         },
         {
             "id": "rw_warning_cone",
+            "sourcePack": "S1 art kit v0.1",
             "source": "artkit_v0.1/RescueWorks_ArtKit/models/rw_warning_cone.glb",
             "prefab": "Assets/RescueWorks/Art/Prefabs/rw_warning_cone.prefab",
+            "sha256": "04e7afb8dbb8fa571127b4f5d75d4e756ed813d8977344d51e67c21297379be0",
             "triangles": 288,
             "meshes": 3,
             "materials": 3,
@@ -666,6 +971,126 @@
             "status": "imported",
             "license": "Procedural, generated for this project (see docs/ASSET_LICENSES.md)",
             "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
+        },
+        {
+            "id": "rw_wheel_loader_01",
+            "sourcePack": "S2 stage pack",
+            "source": "RescueWorks_Stage_Packs_All/S2/art/models/rw_wheel_loader_01.glb",
+            "prefab": "Assets/RescueWorks/Art/Prefabs/rw_wheel_loader_01.prefab",
+            "sha256": "8d96b636877e88a58efc6e1c37fc9bcc10d01a0cbb25c80a488dbd536cda9b87",
+            "triangles": 6288,
+            "meshes": 32,
+            "materials": 10,
+            "boundsMin": [
+                -1.0199999809265137,
+                -0.6200000047683716,
+                -2.180000066757202
+            ],
+            "boundsMax": [
+                1.0199999809265137,
+                2.7100000381469728,
+                1.899999976158142
+            ],
+            "colliders": [
+                "BoxCollider",
+                "BoxCollider",
+                "BoxCollider",
+                "BoxCollider@boom",
+                "BoxCollider@bucket"
+            ],
+            "namedNodes": [
+                {
+                    "name": "steer_FL",
+                    "worldPosition": [
+                        1.0199999809265137,
+                        0.6200000047683716,
+                        1.2000000476837159
+                    ]
+                },
+                {
+                    "name": "wheel_FL",
+                    "worldPosition": [
+                        1.0199999809265137,
+                        0.6200000047683716,
+                        1.2000000476837159
+                    ]
+                },
+                {
+                    "name": "steer_FR",
+                    "worldPosition": [
+                        -1.0199999809265137,
+                        0.6200000047683716,
+                        1.2000000476837159
+                    ]
+                },
+                {
+                    "name": "wheel_FR",
+                    "worldPosition": [
+                        -1.0199999809265137,
+                        0.6200000047683716,
+                        1.2000000476837159
+                    ]
+                },
+                {
+                    "name": "wheel_RL",
+                    "worldPosition": [
+                        1.0199999809265137,
+                        0.6200000047683716,
+                        -1.2999999523162842
+                    ]
+                },
+                {
+                    "name": "wheel_RR",
+                    "worldPosition": [
+                        -1.0199999809265137,
+                        0.6200000047683716,
+                        -1.2999999523162842
+                    ]
+                },
+                {
+                    "name": "boom",
+                    "worldPosition": [
+                        0.0,
+                        1.3600000143051148,
+                        0.550000011920929
+                    ]
+                },
+                {
+                    "name": "bucket",
+                    "worldPosition": [
+                        0.0,
+                        1.2400000095367432,
+                        2.370000123977661
+                    ]
+                },
+                {
+                    "name": "tow_front",
+                    "worldPosition": [
+                        0.0,
+                        0.7400000095367432,
+                        1.9500000476837159
+                    ]
+                },
+                {
+                    "name": "tow_rear",
+                    "worldPosition": [
+                        0.0,
+                        0.7400000095367432,
+                        -2.0399999618530275
+                    ]
+                },
+                {
+                    "name": "camera_target",
+                    "worldPosition": [
+                        0.0,
+                        1.7999999523162842,
+                        0.0
+                    ]
+                }
+            ],
+            "status": "imported",
+            "license": "Procedural, generated for this project (see docs/ASSET_LICENSES.md)",
+            "notes": "Static composition reference only; rebuilt as separate objects by LevelBuilder"
         }
     ],
     "sprites": [
@@ -682,6 +1107,11 @@
         {
             "id": "icon_anchor",
             "path": "Assets/RescueWorks/Art/UI/icon_anchor.png",
+            "status": "imported"
+        },
+        {
+            "id": "icon_build",
+            "path": "Assets/RescueWorks/Art/UI/icon_build.png",
             "status": "imported"
         },
         {
@@ -710,8 +1140,18 @@
             "status": "imported"
         },
         {
+            "id": "icon_pulley",
+            "path": "Assets/RescueWorks/Art/UI/icon_pulley.png",
+            "status": "imported"
+        },
+        {
             "id": "icon_retry",
             "path": "Assets/RescueWorks/Art/UI/icon_retry.png",
+            "status": "imported"
+        },
+        {
+            "id": "icon_sound",
+            "path": "Assets/RescueWorks/Art/UI/icon_sound.png",
             "status": "imported"
         },
         {
@@ -722,6 +1162,16 @@
         {
             "id": "icon_steer",
             "path": "Assets/RescueWorks/Art/UI/icon_steer.png",
+            "status": "imported"
+        },
+        {
+            "id": "icon_tension",
+            "path": "Assets/RescueWorks/Art/UI/icon_tension.png",
+            "status": "imported"
+        },
+        {
+            "id": "icon_touch",
+            "path": "Assets/RescueWorks/Art/UI/icon_touch.png",
             "status": "imported"
         },
         {

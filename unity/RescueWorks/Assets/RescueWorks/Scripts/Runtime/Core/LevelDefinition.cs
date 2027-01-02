@@ -140,6 +140,8 @@ namespace RescueWorks
     {
         public string prefab = "rw_recovery_truck_01";
         public PoseData pose = new PoseData();
+        /// <summary>Tuning preset by name (truck, car, heavy, loader); empty keeps the role's default.</summary>
+        public string tuning = "";
 
         public SpawnData() { }
 
@@ -216,6 +218,10 @@ namespace RescueWorks
         public StarGoals stars = new StarGoals();
         public TerrainData terrain = new TerrainData();
         public PropData[] props = new PropData[0];
+        /// <summary>Vehicles standing on the scene (support machines): real bodies with their parking brake on, nobody drives them.</summary>
+        public SpawnData[] parked = new SpawnData[0];
+        /// <summary>Boxes (world space) where no scattered prop is placed: a lay-by cleared for the parked machines.</summary>
+        public BoxData[] keepOut = new BoxData[0];
         public SpawnData[] staticAnchors = new SpawnData[0];
         public SolutionData[] solutions = new SolutionData[0];
         public string[] hints = new string[0];

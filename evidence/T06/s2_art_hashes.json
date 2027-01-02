@@ -1,0 +1,181 @@
+{
+ "generated": "tools/prepare_s2_art.py",
+ "pack": "RescueWorks_Stage_Packs_All/S2/art",
+ "files": [
+  {
+   "source": "S2 stage pack art/models/rw_bridge_deck.glb",
+   "file": "rw_bridge_deck.glb",
+   "sha256": "c41caac95e74783ad649d3a63eabf8ed6780ad790e22dd94eb23c39d9c46ed5f",
+   "bytes": 53512,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/models/rw_heavy_recovery_6x6.glb",
+   "file": "rw_heavy_recovery_6x6.glb",
+   "sha256": "6d9391816abaed80cb5bfe139626552ed11586cd57b56a140bd537fc0aecb8e1",
+   "bytes": 83724,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/models/rw_machinery_crate.glb",
+   "file": "rw_machinery_crate.glb",
+   "sha256": "c78db21365810c77821ee1a4a5f9e31e244c917becf22823f4643534ae7ede25",
+   "bytes": 13276,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/models/rw_mud_patch.glb",
+   "file": "rw_mud_patch.glb",
+   "sha256": "1a25133805c484824667533ca1e0188c980f2902e64c6c904d07f5c53765cd63",
+   "bytes": 10212,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/models/rw_support_stand.glb",
+   "file": "rw_support_stand.glb",
+   "sha256": "3f4341b20f047defd5fa03258d27e7de7762d7adafc7059ed644d991bd551aa6",
+   "bytes": 11892,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/models/rw_wheel_loader_01.glb",
+   "file": "rw_wheel_loader_01.glb",
+   "sha256": "8d96b636877e88a58efc6e1c37fc9bcc10d01a0cbb25c80a488dbd536cda9b87",
+   "bytes": 93836,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/ui/button_primary.png",
+   "file": "button_primary.png",
+   "sha256": "1160bd8f338a5df59894162bb640b31e26b8b07f3e558f9ae144aea36ee5d55d",
+   "bytes": 2950,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/button_secondary.png",
+   "file": "button_secondary.png",
+   "sha256": "2f88e39e34e8075fb569f0aca0c6237596129ffb2b97883b3199c5af6cd639c5",
+   "bytes": 3002,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_anchor.png",
+   "file": "icon_anchor.png",
+   "sha256": "0fbe310ef245241829d0164b1eda1d5f1e22a450d731408f6d4ee13cba501d1d",
+   "bytes": 7234,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_build.png",
+   "file": "icon_build.png",
+   "sha256": "ad56866b48356fec9f27604e091163ad2c23c52490ad48151c46d98a109c37bb",
+   "bytes": 4144,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_camera.png",
+   "file": "icon_camera.png",
+   "sha256": "0af3aaabd217665f63b0688846199ebf4bfb5d83af3b281afb447fae76c1280d",
+   "bytes": 4125,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_check.png",
+   "file": "icon_check.png",
+   "sha256": "3b96b3034d9b944149b332acd76feeae82eabd2d37988cb27244f7c87daae931",
+   "bytes": 3023,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_coin.png",
+   "file": "icon_coin.png",
+   "sha256": "fcc7eec3af3713f14f6f5b76f66c1ac0926f8bad814ff798eee27e56900926b4",
+   "bytes": 12139,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_pause.png",
+   "file": "icon_pause.png",
+   "sha256": "e6f1f212aa35dd2b5a621a56de55667bb7a4f858831f600b649aa375a92e3924",
+   "bytes": 1058,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_play.png",
+   "file": "icon_play.png",
+   "sha256": "be9a21e75142c8e548611bd83e66259c1d273088ef1b3ced893330ad32ee5cf3",
+   "bytes": 1928,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_pulley.png",
+   "file": "icon_pulley.png",
+   "sha256": "577c94641b72a9984d17eebb6aa5d998d2130c3bdcf2ec1a0d49323c90c4a1b8",
+   "bytes": 9679,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_retry.png",
+   "file": "icon_retry.png",
+   "sha256": "ffc9ee38d5bdde44afbdaf6a150df938b110dea449646a138d50e4a571284ea6",
+   "bytes": 6088,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_sound.png",
+   "file": "icon_sound.png",
+   "sha256": "e9d4c364a84f27b89dfbbc09acf7f82d8337496f6d6939863eb2305d299531c0",
+   "bytes": 7409,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_star.png",
+   "file": "icon_star.png",
+   "sha256": "8ad21b833f8a95734ba1fdf97fc56672ab60b141037eb24cb6b939061ef5b765",
+   "bytes": 5236,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_steer.png",
+   "file": "icon_steer.png",
+   "sha256": "00bf0648c1f7df3199aacc75e930d7b74d1df82f9ae4113f2d9936aca92d8891",
+   "bytes": 9493,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_tension.png",
+   "file": "icon_tension.png",
+   "sha256": "a9623b52b4a9ad4e1796356ad8a9aebdfcb2b05795a4b079feeb5ea40ecf0029",
+   "bytes": 7283,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_touch.png",
+   "file": "icon_touch.png",
+   "sha256": "ebe0f4729e6c52d48b3a4542e766a396fe6be56415c2c72aff43aa6c64dfd468",
+   "bytes": 6495,
+   "state": "copied"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_warning.png",
+   "file": "icon_warning.png",
+   "sha256": "d059a86d0c1e74aba15673bba20e097be2ef8dc900cb34f4a0050adb3996e0c5",
+   "bytes": 3401,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/icon_winch.png",
+   "file": "icon_winch.png",
+   "sha256": "ac8bae32975390172870f9c731669233ec6a38f68a18987bbf57444d509883f4",
+   "bytes": 5554,
+   "state": "unchanged"
+  },
+  {
+   "source": "S2 stage pack art/ui/panel_nineslice.png",
+   "file": "panel_nineslice.png",
+   "sha256": "3832402aa2fa6c477a1aef04675d3948271161a3a9ccdd38d9b3949b53cf352a",
+   "bytes": 3105,
+   "state": "unchanged"
+  }
+ ]
+}

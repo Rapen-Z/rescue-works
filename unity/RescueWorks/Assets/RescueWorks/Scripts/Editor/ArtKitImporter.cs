@@ -17,6 +17,8 @@ namespace RescueWorks.Editor
         public float[] size;
         public float radius;
         public float height;
+        /// <summary>Name of the node the collider belongs to (S2: the loader's boom and bucket); empty = the prefab root.</summary>
+        public string node;
     }
 
     [Serializable]
@@ -50,11 +52,16 @@ namespace RescueWorks.Editor
         public const string UiDir = "Assets/RescueWorks/Art/UI";
         public const string ResourcesDir = "Assets/RescueWorks/Resources";
         public const string PhysicsPath = "Assets/RescueWorks/Art/Source/kit_physics.json";
+        /// <summary>Collider and mass data for the S2 stage pack's models (task T06), written for this project.</summary>
+        public const string S2PhysicsPath = "Assets/RescueWorks/Art/Source/s2_physics.json";
+        public const string S2IndexPath = "Assets/RescueWorks/Art/Source/s2_assets_index.json";
 
         /// <summary>Tools and thin surface props: no solid collision (placement rules prevent overlaps).</summary>
         private static readonly HashSet<string> NoCollider = new HashSet<string>
         {
-            "rw_road_segment_8m", "rw_pulley", "rw_ground_anchor", "rw_tow_hook"
+            "rw_road_segment_8m", "rw_pulley", "rw_ground_anchor", "rw_tow_hook",
+            // a flat decal-like surface; its grip effect is gameplay, not collision
+            "rw_mud_patch"
         };
 
         [MenuItem("Rescue Works/1. Import Art Kit (GLB -> Prefabs)")]
@@ -86,6 +93,88 @@ namespace RescueWorks.Editor
             Debug.Log("[Import] " + files.Length + " GLB -> prefabs, " + totalTris + " triangles\n" + string.Join("\n", report.ToArray()));
         }
 
+        /// <summary>
+        /// Imports only the S2 stage pack's models (task T06), then rebuilds the kit library and the
+        /// asset manifest. The S1 kit's prefabs are not touched, so re-running this leaves them as they are.
+        /// </summary>
+        [MenuItem("Rescue Works/1b. Import S2 Models (GLB -> Prefabs)")]
+        public static void ImportS2()
+        {
+            S2Index index = LoadS2Index();
+            KitPhysicsDoc physics = LoadPhysics();
+            var report = new List<string>();
+            int totalTris = 0, done = 0;
+            foreach (S2IndexEntry e in index.entries)
+            {
+                if (!e.file.EndsWith(".glb", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                string file = e.file;
+                if (!File.Exists(file))
+                {
+                    Debug.LogError("[Import] S2 model missing: " + file);
+                    continue;
+                }
+                totalTris += ImportOne(file, physics, report);
+                done++;
+            }
+            foreach (var png in Directory.GetFiles(UiDir, "*.png"))
+            {
+                AssetDatabase.ImportAsset(png.Replace('\\', '/'));
+            }
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            KitLibraryBuilder.Rebuild();
+            AssetManifestWriter.Write(physics, report);
+            Debug.Log("[Import] S2: " + done + " GLB -> prefabs, " + totalTris + " triangles\n" + string.Join("\n", report.ToArray()));
+        }
+
+        [Serializable]
+        public sealed class S2IndexEntry
+        {
+            public string id;
+            public string file;
+            public string source;
+            public string sha256;
+            public int triangles;
+            public int bytes;
+        }
+
+        [Serializable]
+        public sealed class S2Index
+        {
+            public List<S2IndexEntry> entries = new List<S2IndexEntry>();
+        }
+
+        /// <summary>The pack's manifest in project form (tools/prepare_s2_art.py); empty when the pack is not in the project.</summary>
+        public static S2Index LoadS2Index()
+        {
+            if (!File.Exists(S2IndexPath))
+            {
+                return new S2Index();
+            }
+            var index = JsonUtility.FromJson<S2Index>(File.ReadAllText(S2IndexPath));
+            if (index.entries == null)
+            {
+                index.entries = new List<S2IndexEntry>();
+            }
+            return index;
+        }
+
+        public static string Sha256OfFile(string path)
+        {
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                var sb = new System.Text.StringBuilder();
+                foreach (byte b in sha.ComputeHash(File.ReadAllBytes(path)))
+                {
+                    sb.Append(b.ToString("x2"));
+                }
+                return sb.ToString();
+            }
+        }
+
         public static void EnsureFolder(string path)
         {
             if (AssetDatabase.IsValidFolder(path))
@@ -101,17 +190,29 @@ namespace RescueWorks.Editor
             AssetDatabase.CreateFolder(parent, leaf);
         }
 
+        /// <summary>Collider and mass entries of the S1 kit and of the S2 pack, by model id.</summary>
         public static KitPhysicsDoc LoadPhysics()
         {
-            if (!File.Exists(PhysicsPath))
+            var doc = new KitPhysicsDoc { entries = new List<KitPhysicsEntry>() };
+            foreach (string path in new[] { PhysicsPath, S2PhysicsPath })
             {
-                Debug.LogWarning("[Import] kit_physics.json missing; colliders skipped");
-                return new KitPhysicsDoc { entries = new List<KitPhysicsEntry>() };
-            }
-            var doc = JsonUtility.FromJson<KitPhysicsDoc>(File.ReadAllText(PhysicsPath));
-            if (doc.entries == null)
-            {
-                doc.entries = new List<KitPhysicsEntry>();
+                if (!File.Exists(path))
+                {
+                    Debug.LogWarning("[Import] " + Path.GetFileName(path) + " missing; its colliders are skipped");
+                    continue;
+                }
+                KitPhysicsDoc part = JsonUtility.FromJson<KitPhysicsDoc>(File.ReadAllText(path));
+                if (part == null || part.entries == null)
+                {
+                    continue;
+                }
+                foreach (KitPhysicsEntry e in part.entries)
+                {
+                    if (e != null && doc.entries.Find(x => x.id == e.id) == null)
+                    {
+                        doc.entries.Add(e);
+                    }
+                }
             }
             return doc;
         }
@@ -276,23 +377,41 @@ namespace RescueWorks.Editor
                 {
                     continue;
                 }
+                GameObject owner = root;
+                if (!string.IsNullOrEmpty(c.node))
+                {
+                    // a collider on a moving part follows that node (S2: the loader's boom and bucket)
+                    owner = null;
+                    foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+                    {
+                        if (t.name == c.node)
+                        {
+                            owner = t.gameObject;
+                        }
+                    }
+                    if (owner == null)
+                    {
+                        Debug.LogWarning("[Import] " + doc.id + ": collider node '" + c.node + "' not found");
+                        continue;
+                    }
+                }
                 switch (c.type)
                 {
                     case "box":
-                        BoxCollider box = root.AddComponent<BoxCollider>();
+                        BoxCollider box = owner.AddComponent<BoxCollider>();
                         box.center = Mirror(c.center);
                         box.size = new Vector3(c.size != null && c.size.Length > 0 ? c.size[0] : 1f,
                             c.size != null && c.size.Length > 1 ? c.size[1] : 1f, c.size != null && c.size.Length > 2 ? c.size[2] : 1f);
                         break;
                     case "capsule":
-                        CapsuleCollider cap = root.AddComponent<CapsuleCollider>();
+                        CapsuleCollider cap = owner.AddComponent<CapsuleCollider>();
                         cap.center = Mirror(c.center);
                         cap.radius = c.radius;
                         cap.height = c.height;
                         cap.direction = 1;
                         break;
                     case "convex_mesh":
-                        MeshCollider mc = root.AddComponent<MeshCollider>();
+                        MeshCollider mc = owner.AddComponent<MeshCollider>();
                         mc.convex = true;
                         mc.sharedMesh = BuildCombinedCollisionMesh(root, doc.id);
                         break;
@@ -506,8 +625,10 @@ namespace RescueWorks.Editor
         public sealed class AssetEntry
         {
             public string id;
+            public string sourcePack;
             public string source;
             public string prefab;
+            public string sha256;
             public int triangles;
             public int meshes;
             public int materials;
@@ -550,6 +671,7 @@ namespace RescueWorks.Editor
             };
             string[] glbs = Directory.GetFiles(ArtKitImporter.ModelsDir, "*.glb");
             Array.Sort(glbs);
+            List<ArtKitImporter.S2IndexEntry> s2 = ArtKitImporter.LoadS2Index().entries;
             foreach (var glb in glbs)
             {
                 string id = Path.GetFileNameWithoutExtension(glb);
@@ -559,7 +681,9 @@ namespace RescueWorks.Editor
                 var entry = new AssetEntry
                 {
                     id = id,
-                    source = "artkit_v0.1/RescueWorks_ArtKit/models/" + id + ".glb",
+                    sourcePack = s2.Find(x => x.id == id) != null ? "S2 stage pack" : "S1 art kit v0.1",
+                    source = s2.Find(x => x.id == id) != null ? s2.Find(x => x.id == id).source : "artkit_v0.1/RescueWorks_ArtKit/models/" + id + ".glb",
+                    sha256 = ArtKitImporter.Sha256OfFile(glb),
                     prefab = prefab != null ? prefabPath : "",
                     triangles = doc.TotalTriangles,
                     meshes = doc.meshes.Count,
@@ -592,12 +716,26 @@ namespace RescueWorks.Editor
                             named.Add(new NamedNode { name = t.name, worldPosition = new[] { t.position.x, t.position.y, t.position.z } });
                         }
                     }
+                    // colliders on the root, then those on a moving part, named by their node (the loader's boom and bucket)
                     foreach (var c in prefab.GetComponents<Collider>())
                     {
                         string type = c.GetType().Name;
                         if (c is MeshCollider && ((MeshCollider)c).convex)
                         {
                             type = "convex_mesh";
+                        }
+                        cols.Add(type);
+                    }
+                    foreach (var c in prefab.GetComponentsInChildren<Collider>(true))
+                    {
+                        if (c.transform == prefab.transform)
+                        {
+                            continue;
+                        }
+                        string type = c.GetType().Name + "@" + c.transform.name;
+                        if (c is MeshCollider && ((MeshCollider)c).convex)
+                        {
+                            type = "convex_mesh@" + c.transform.name;
                         }
                         cols.Add(type);
                     }

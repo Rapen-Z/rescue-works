@@ -1,0 +1,10 @@
+# D-RENDER-2: pose 04_road_shadow rendered in the Editor (Mobile quality) with the fog switched on,
+# off and on again, by a temporary probe test (2027-01-01 16:55 local; log .tools_dl/logs/fogprobe.log,
+# not in Git). Each band is the mean sRGB (r,g,b) over the pixel rows named (top-based) and the x range
+# of tools/art_shots_compare.py's regions. Build C in the browser read (121.4, 106.2, 90.4) in rows 20-110:
+# the same as the Editor with the fog OFF, so that build rendered without fog. Build D keeps the
+# linear-fog shader variants (GraphicsSettings: fog stripping manual, linear kept).
+
+[FogProbe] fog=True mode=Linear start=55 end=260 color=RGBA(0.720, 0.790, 0.860, 1.000) camera far=700 pipeline=Mobile_RPAsset | 20-110 (131.5,124.4,118.8) | 120-220 (127.2,121.2,113.5) | 220-330 (110.9,107.1,96.3) | 640-800 (44.2,48.7,49.1) | 900-1060 (138.2,163.2,115.0) | 600-1000 (23.7,30.0,27.5)
+[FogProbe] fog=False mode=Linear start=55 end=260 color=RGBA(0.720, 0.790, 0.860, 1.000) camera far=700 pipeline=Mobile_RPAsset | 20-110 (120.8,105.9,90.2) | 120-220 (115.9,103.9,86.5) | 220-330 (100.8,94.6,75.6) | 640-800 (44.2,48.7,49.1) | 900-1060 (138.2,163.2,115.0) | 600-1000 (23.7,30.0,27.5)
+[FogProbe] fog=True mode=Linear start=55 end=260 color=RGBA(0.720, 0.790, 0.860, 1.000) camera far=700 pipeline=Mobile_RPAsset | 20-110 (131.5,124.4,118.8) | 120-220 (127.2,121.2,113.5) | 220-330 (110.9,107.1,96.3) | 640-800 (44.2,48.7,49.1) | 900-1060 (138.2,163.2,115.0) | 600-1000 (23.7,30.0,27.5)

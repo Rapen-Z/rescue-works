@@ -604,6 +604,13 @@
     }
   ],
   "staticAnchors": [],
+  "parked": [
+    { "prefab": "rw_heavy_recovery_6x6", "tuning": "heavy", "pose": { "position": [-5.4, 0.05, -25.5], "pitch": 0, "yaw": 0, "roll": 0 } },
+    { "prefab": "rw_wheel_loader_01", "tuning": "loader", "pose": { "position": [-5.4, 0.05, -34.5], "pitch": 0, "yaw": 0, "roll": 0 } }
+  ],
+  "keepOut": [
+    { "center": [-5.4, 1.0, -28.4], "size": [3.4, 3.0, 18.7], "yaw": 0 }
+  ],
   "solutions": [
     {
       "name": "direct_pull",
