@@ -3,8 +3,8 @@
 - Updated UTC: 2027-01-02 05:24 UTC（本机 2027-01-01 21:24 ）
 - Engine / version / platform: Unity 6000.3.30f1 LTS（arm64 macOS）/ URP 17.3.0 / 目标平台 WebGL（IL2CPP、Brotli）；产品版本 0.1.0
 - Stable branch / SHA: `main` / `d08315a0324b1b2fb24ba0029031f7ff76282697`（基线标签 `t00-baseline` = `ffcef990f7a241f404855e6f1d1c297d772ec5d4`；其后 `main` 上只有记录状态用的提交）
-- Working branch / SHA: `work/s2-vertical-slice`（从 `work/s1-core-physics` 的 `945ae45…` 开出；S2 的提交与推送结果见"推送记录"）。`main` 合并等用户授权
-- Remote push: `main` **PASS**；`work/t01-audit` **PASS**；`work/s1-core-physics` **PASS**（2027-01-01 21:24 UTC 推到 `fe86b3ba…`）；`work/s2-vertical-slice` 的 T06 提交见"推送记录"。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
+- Working branch / SHA: `work/s2-vertical-slice`（从 `work/s1-core-physics` 的 `945ae45…` 开出）。T06 的提交 `b220bdd9982bdff9e55bf1a7131b1c5ca45f9ea4`（369 个文件：美术基准、雾修复、S2 模型、两台新机器、新构建与证据）。`main` 合并等用户授权`main` 合并等用户授权
+- Remote push: `main` **PASS**；`work/t01-audit` **PASS**；`work/s1-core-physics` **PASS**（2027-01-01 21:24 UTC 推到 `fe86b3ba…`）；`work/s2-vertical-slice` **PASS**（2027-01-02 05:26 UTC 推到 `b220bdd9982bdff9e55bf1a7131b1c5ca45f9ea4`，远端 SHA 与本地一致）。仓库 https://github.com/Rapen-Z/rescue-works（公开，用户决定）
 - Current stage / task / subtask: **S0 完成（T00 + T01），G0 通过；S1（T02–T05）完成，G1 通过，G1 的反馈已处理；S2 进行中——T06 完成（开发方自检），下一步 T07。** 没有合并到 `main`，没有发布，没有公开部署
 - Task status: T00 **PASS**；T01 **PASS（开发方自检）**；G0 **PASS**（用户确认）；T02、T03、T04、T05 **PASS（Editor + 浏览器自检）**；G1 **PASS**（用户 2027-01-01 确认，附反馈，已处理）；T06 **PASS（Editor + 浏览器自检；画面还没有经人眼验收）**
 - Current playable entry / build SHA-256 / source commit: `release/RescueWorks_web_0.1.0_20270101_t06.zip`（`index.html` 在根目录；解压版 `release/web/`，不在 Git 里）/ `0cd2c56db5216d93ff0fab20c7e0dd1da6f2d878541beca6bbe77d9b5c7d5f30` / `work/s2-vertical-slice` 上的 T06 提交（见"推送记录"）。构建（最终构建 D）之后 `Assets/` 没有再改动
@@ -23,6 +23,7 @@
 | 2026-12-31 16:48 | `work/s1-core-physics`（`b268afa9d18d1b71ac41f2f0124e42b27f3169cc`：T03 `2cd2fc1`、T02 `5c3c9fd`、T04 `e900c06`、T05 `b268afa9` 四个提交一起推上去；之前只在本地） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/s1-core-physics --jq '.commit.sha'` 与本地一致；其后只改本文件的提交 `51a3c57d…` 同样核对 |
 | 2026-12-27 02:52 | `work/t01-audit`（`6a482cefff80396da9238f266cf5f40c37ff8874`，路面闪烁修复 + 新构建的证据与文档） | PASS | `gh api repos/Rapen-Z/rescue-works/branches/work/t01-audit --jq '.commit.sha'` 与本地一致；其后一个只改本文件的提交同样核对一致，最终 SHA 见任务回报 |
 | 2027-01-01 21:24 | `work/s1-core-physics`（`fe86b3baafbc3ed32ad5ae3bb0a1a5493b13c26a`：G1 反馈——器材实心、锚点移位、驻车制动、车轮落定、新构建与全部证据，89 个文件） | PASS（第一次推送在上传约 5 分钟后被代理以 HTTP 408 断开，远端未变；加大 `http.postBuffer` 后重试一次成功，约 8 分钟） | `gh api repos/Rapen-Z/rescue-works/branches/work/s1-core-physics --jq '.commit.sha'` = `fe86b3baafbc3ed32ad5ae3bb0a1a5493b13c26a`，与本地一致 |
+| 2027-01-02 05:26 UTC | `work/s2-vertical-slice`（新分支；`b220bdd9982bdff9e55bf1a7131b1c5ca45f9ea4`：T06——美术基准、软阴影与抗锯齿、雾修复、S2 的 6 个模型、重型 6×6 与装载机、新构建与全部证据，369 个文件，约 17 MB） | PASS（第 1 次尝试成功，17 秒；命令带 `http.postBuffer=524288000`、`lowSpeedLimit=0`） | `gh api repos/Rapen-Z/rescue-works/branches/work/s2-vertical-slice --jq '.commit.sha'` = `b220bdd9982bdff9e55bf1a7131b1c5ca45f9ea4`，与本地一致 |
 
 ## Task board
 
@@ -127,7 +128,7 @@
 - 资产：V0.1 套件（19 个模型、14 个 UI PNG）和 S2 阶段包（6 个 GLB、5 个新图标）都是包内脚本程序化生成，或 Unity 自带；TextMeshPro 字体 OFL 1.1。**名称商标（USPTO / WIPO）未查**，须人工完成后再做任何公开提交。
 - 付费生成服务（Meshy 按 Coding Plan 计费；Tripo 账号未授权）未使用，等待用户授权。
 - 阶段包：`游戏规划/RescueWorks_Stage_Packs_All/` 是用户提供的分阶段任务包。S0、S1、S2 已解压到工程外的隔离目录（`rw_stage_packs/S0`、`S1`、`S2`）；S2 包里的 6 个 GLB 和 5 个新图标进了工程（T06），其余（Logo、与 V0.1 相同的 14 个 UI PNG、设计文档等）没有使用。S3–S7 的包**未解包、未校验、未进工程**。付费生成服务没有使用。
-- 推送：`main`、`work/t01-audit`、`work/s1-core-physics` 已 PASS（见"推送记录"）；`work/s2-vertical-slice` 的推送结果见"推送记录"。仓库 https://github.com/Rapen-Z/rescue-works 。构建 ZIP 和录屏 MP4 只在本地：要给外部审查者下载，需要作为 Release 附件发布（等用户确认）。
+- 推送：`main`、`work/t01-audit`、`work/s1-core-physics` 已 PASS（见"推送记录"）；`work/s2-vertical-slice` 已 PASS（2027-01-02 05:26 UTC）。仓库 https://github.com/Rapen-Z/rescue-works 。构建 ZIP 和录屏 MP4 只在本地：要给外部审查者下载，需要作为 Release 附件发布（等用户确认）。
 - 平台规则复核（2026-12-19）：硬性数值未变；ByteBrew 分析服务按总指令**没有接入**，要接需用户同意；名称商标仍未查。
 
 ## Uncommitted changes / unsaved artifacts
